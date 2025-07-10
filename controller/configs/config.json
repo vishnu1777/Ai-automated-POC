@@ -1,0 +1,14 @@
+{
+    "regions": [
+        "peru",
+        "colombia",
+        "india",
+        "singapore",
+        "malaysia",
+        "cambodia",
+        "indonesia",
+        "vietnam",
+        "KH-Ferry"
+    ],
+    "LIBRARY_NAME": "rb-capi-automation"
+}

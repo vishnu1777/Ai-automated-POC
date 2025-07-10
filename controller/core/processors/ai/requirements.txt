@@ -1,0 +1,75 @@
+# AI Response Validator Requirements
+# Production-grade dependencies for enterprise API validation system
+
+# HTTP client with advanced features
+requests>=2.31.0,<3.0.0
+urllib3>=1.26.16,<3.0.0
+
+# Configuration management
+configparser>=5.3.0
+
+# YAML processing for schema files
+PyYAML>=6.0.1,<7.0.0
+
+# Data validation and type checking
+pydantic>=2.5.0,<3.0.0
+typing-extensions>=4.8.0
+
+# JSON schema validation
+jsonschema>=4.19.0,<5.0.0
+
+# Enhanced datetime handling
+python-dateutil>=2.8.2
+
+# Performance and monitoring
+psutil>=5.9.0  # For system metrics
+
+# Development and testing dependencies (optional)
+pytest>=7.4.0  # For testing
+pytest-cov>=4.1.0  # For coverage reports
+pytest-asyncio>=0.21.0  # For async testing
+black>=23.0.0  # Code formatting
+flake8>=6.0.0  # Linting
+mypy>=1.5.0  # Type checking
+
+# Documentation dependencies (optional)
+sphinx>=7.1.0  # Documentation generation
+sphinx-rtd-theme>=1.3.0  # Documentation theme
+
+# Date and time handling
+python-dateutil>=2.8.2
+
+# JSON handling (built-in, but specifying for completeness)
+# json - built-in module
+
+# Type hints support
+typing-extensions>=4.5.0
+
+# CSV handling (built-in)
+# csv - built-in module
+
+# Path handling
+pathlib>=1.0.0
+
+# Regular expressions (built-in)
+# re - built-in module
+
+# Optional: For enhanced JSON processing
+jsonschema>=4.17.0
+
+# Optional: For data validation
+pydantic>=2.0.0
+
+# Optional: For async support (if needed in future)
+# aiohttp>=3.8.0
+# asyncio - built-in module
+
+# Testing dependencies (for development)
+pytest>=7.0.0
+pytest-cov>=4.0.0
+pytest-mock>=3.10.0
+
+# Development dependencies
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.0.0

@@ -1,0 +1,162 @@
+api_name: ferry_routes
+description: Ferry routes API response schema
+version: 1.0.0
+
+response_schema:
+  type: object
+  required:
+    - status
+    - data
+  properties:
+    status:
+      type: string
+      enum: ["success", "error"]
+      description: "Response status indicator"
+    data:
+      type: object
+      required:
+        - routes
+        - total_routes
+        - page
+        - per_page
+      properties:
+        routes:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - name
+              - source
+              - destination
+              - departure_time
+              - arrival_time
+              - price
+              - available_seats
+            properties:
+              id:
+                type: integer
+                minimum: 1
+                description: "Unique identifier for the route"
+              name:
+                type: string
+                minLength: 1
+                maxLength: 100
+                description: "Name of the ferry route"
+              source:
+                type: string
+                minLength: 1
+                maxLength: 50
+                description: "Source port or location"
+              destination:
+                type: string
+                minLength: 1
+                maxLength: 50
+                description: "Destination port or location"
+              departure_time:
+                type: string
+                format: date-time
+                description: "Departure time in ISO 8601 format"
+              arrival_time:
+                type: string
+                format: date-time
+                description: "Arrival time in ISO 8601 format"
+              price:
+                type: number
+                minimum: 0
+                description: "Price of the ferry ticket"
+              available_seats:
+                type: integer
+                minimum: 0
+                description: "Number of available seats"
+        total_routes:
+          type: integer
+          minimum: 0
+          description: "Total number of routes available"
+        page:
+          type: integer
+          minimum: 1
+          description: "Current page number"
+        per_page:
+          type: integer
+          minimum: 1
+          maximum: 100
+          description: "Number of items per page"
+
+error_schema:
+  type: object
+  required:
+    - status
+    - error
+  properties:
+    status:
+      type: string
+      enum: ["error"]
+    error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          description: "Error code"
+        message:
+          type: string
+          description: "Human readable error message"
+        details:
+          type: object
+          description: "Additional error details"
+
+validation_rules:
+  - name: "Date Time Validation"
+    description: "Departure and arrival times must be valid ISO 8601 datetime strings"
+    severity: "high"
+  
+  - name: "Logical Time Validation"
+    description: "Arrival time must be after departure time"
+    severity: "high"
+  
+  - name: "Price Validation"
+    description: "Price must be a positive number"
+    severity: "medium"
+  
+  - name: "Seat Availability"
+    description: "Available seats must be a non-negative integer"
+    severity: "medium"
+  
+  - name: "Pagination Validation"
+    description: "Page and per_page must be positive integers, per_page should not exceed 100"
+    severity: "low"
+
+test_cases:
+  positive:
+    - description: "Valid ferry routes response"
+      expected_status: "pass"
+    
+  negative:
+    - description: "Missing required fields"
+      expected_status: "fail"
+      severity: "critical"
+    
+    - description: "Invalid date format"
+      expected_status: "fail"
+      severity: "high"
+    
+    - description: "Negative price values"
+      expected_status: "fail"
+      severity: "medium"
+    
+    - description: "Invalid pagination parameters"
+      expected_status: "fail"
+      severity: "low"
+
+  edge_cases:
+    - description: "Empty routes array"
+      expected_status: "warning"
+    
+    - description: "Maximum string lengths"
+      expected_status: "pass"
+    
+    - description: "Minimum valid values"
+      expected_status: "pass"

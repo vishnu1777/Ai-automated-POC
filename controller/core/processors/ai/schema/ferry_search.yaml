@@ -1,0 +1,151 @@
+openapi: 3.0.3
+info:
+  title: Ferry Search API
+  description: API for searching ferry routes
+  version: 1.0.0
+
+paths:
+  /ferry/search:
+    get:
+      summary: Search Ferry Routes
+      description: Search for available ferry routes
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success, error]
+                    description: Response status
+                  data:
+                    type: object
+                    properties:
+                      routes:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              minimum: 1
+                              description: Unique route identifier
+                            name:
+                              type: string
+                              minLength: 1
+                              maxLength: 100
+                              description: Route name
+                            source:
+                              type: string
+                              minLength: 1
+                              maxLength: 50
+                              description: Source port
+                            destination:
+                              type: string
+                              minLength: 1
+                              maxLength: 50
+                              description: Destination port
+                            departure_time:
+                              type: string
+                              format: date-time
+                              description: Departure time in ISO format
+                            arrival_time:
+                              type: string
+                              format: date-time
+                              description: Arrival time in ISO format
+                            price:
+                              type: number
+                              minimum: 0
+                              description: Ticket price
+                            available_seats:
+                              type: integer
+                              minimum: 0
+                              description: Number of available seats
+                          required:
+                            - id
+                            - name
+                            - source
+                            - destination
+                            - departure_time
+                            - arrival_time
+                            - price
+                            - available_seats
+                      total_routes:
+                        type: integer
+                        minimum: 0
+                        description: Total number of routes found
+                      page:
+                        type: integer
+                        minimum: 1
+                        description: Current page number
+                      per_page:
+                        type: integer
+                        minimum: 1
+                        maximum: 100
+                        description: Number of results per page
+                    required:
+                      - routes
+                  message:
+                    type: string
+                    description: Optional message
+                required:
+                  - status
+                  - data
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [error]
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        description: Error code
+                      message:
+                        type: string
+                        description: Error message
+                      details:
+                        type: array
+                        items:
+                          type: string
+                        description: Additional error details
+                    required:
+                      - code
+                      - message
+                required:
+                  - status
+                  - error
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [error]
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        enum: [INTERNAL_ERROR]
+                      message:
+                        type: string
+                        enum: [Internal server error]
+                    required:
+                      - code
+                      - message
+                required:
+                  - status
+                  - error

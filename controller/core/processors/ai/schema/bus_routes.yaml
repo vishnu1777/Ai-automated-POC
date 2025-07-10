@@ -1,0 +1,114 @@
+api_name: bus_routes
+description: Bus routes API response schema
+version: 1.0.0
+
+response_schema:
+  type: object
+  required:
+    - status
+    - data
+  properties:
+    status:
+      type: string
+      enum: ["success", "error"]
+      description: "Response status indicator"
+    data:
+      type: object
+      required:
+        - routes
+        - total_count
+        - page_info
+      properties:
+        routes:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - route_name
+              - from_city
+              - to_city
+              - departure
+              - arrival
+              - fare
+              - seats_available
+            properties:
+              id:
+                type: integer
+                minimum: 1
+                description: "Unique identifier for the route"
+              route_name:
+                type: string
+                minLength: 1
+                maxLength: 100
+                description: "Name of the bus route"
+              from_city:
+                type: string
+                minLength: 1
+                maxLength: 50
+                description: "Source city"
+              to_city:
+                type: string
+                minLength: 1
+                maxLength: 50
+                description: "Destination city"
+              departure:
+                type: string
+                format: date-time
+                description: "Departure time in ISO 8601 format"
+              arrival:
+                type: string
+                format: date-time
+                description: "Arrival time in ISO 8601 format"
+              fare:
+                type: number
+                minimum: 0
+                description: "Bus fare amount"
+              seats_available:
+                type: integer
+                minimum: 0
+                description: "Number of available seats"
+        total_count:
+          type: integer
+          minimum: 0
+          description: "Total number of routes available"
+        page_info:
+          type: object
+          required:
+            - current_page
+            - per_page
+          properties:
+            current_page:
+              type: integer
+              minimum: 1
+              description: "Current page number"
+            per_page:
+              type: integer
+              minimum: 1
+              maximum: 100
+              description: "Number of items per page"
+
+error_schema:
+  type: object
+  required:
+    - status
+    - error
+  properties:
+    status:
+      type: string
+      enum: ["error"]
+    error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          description: "Error code"
+        message:
+          type: string
+          description: "Human readable error message"
+        details:
+          type: object
+          description: "Additional error details"
