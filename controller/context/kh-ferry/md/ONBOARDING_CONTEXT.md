@@ -8,6 +8,7 @@ This document provides comprehensive context for onboarding new API flows into t
 ### Directory Structure Pattern
 Each region/country follows this standardized structure:
 ```
+controller/
 {REGION_NAME}/
 ├── config/
 │   ├── codebase_api_map.json      # Maps APIs to their respective codebases
@@ -36,20 +37,22 @@ Each region/country follows this standardized structure:
 #### 1. Configuration Files
 
 ##### codebase_api_map.json
-Maps APIs to their respective codebases for proper routing:
+Maps APIs to their respective codebases. The codebases listed here directly correspond to the conditional_env_switch entries in env.json:
 ```json
 {
     "codebases": {
         "pivot": ["seatlayout", "createorder", "orderinfo", "ticketv2info"],
         "search": ["routes", "oi"],
-        "core": ["payment", "v1cancel"],
+        "core": ["payment", "v1cancel", "refundstatus"],
         "neon": ["neon_users_pi_mapping", "neon-prod"]
     }
 }
 ```
 
+**Important**: Each codebase key (pivot, search, core, neon) must have a corresponding entry in the `conditional_env_switch` section of env.json for environment switching to work properly.
+
 ##### env.json
-Environment configurations with base URLs:
+Environment configurations with base URLs. **CRITICAL**: The environments section remains identical across all regions, only `conditional_env_switch` varies:
 ```json
 {
   "environments": {
@@ -62,10 +65,48 @@ Environment configurations with base URLs:
     "core_release_sanity": {
       "code_base": "core",
       "base_url": "https://capirelease.redbus.com"
+    },
+    "pivot_release_sanity": {
+      "code_base": "pivot",
+      "base_url": "https://capirelease.redbus.com"
+    },
+    "search_release_sanity": {
+      "code_base": "search",
+      "base_url": "https://capirelease.redbus.com"
     }
   }
 }
 ```
+
+**Note**: Only the `conditional_env_switch` section varies between regions. The `environments` section is identical across all regions.
+
+##### path_config.json
+**CRITICAL RULE**: Path configurations must match exactly with the stored data groups from global_config.json or dependency.json. This file has a consistent structure across all regions - only the parameter values change:
+
+```json
+{
+    "seatlayout": "/api/Bus/v2/SeatLayout/{inventory_data.routeId}/2025-07-10/{inventory_data.operatorId}",
+    "payment": "/api/Payment/v1/{store_orderId.orderId}",
+    "oi":"api/Bus/v3/OI/{inventory_data.srcId}/{inventory_data.dstId}/2025-07-10",
+    "dynamicfilter-returninguser":"/api/Bus/v4/Filters/{inv_src_dst_returninguser.srcId}/{inv_src_dst_returninguser.dstId}/2025-07-10",
+    "dynamicfilter-newuser":"/api/Bus/v4/Filters/{inv_src_dst_newuser.srcId}/{inv_src_dst_newuser.dstId}/2025-07-10",
+    "seatlayout-newuser": "/api/Bus/v2/SeatLayout/{inventory_data_newuser.routeId}/2025-07-10/{inventory_data_newuser.operatorId}",
+    "seatlayout-returninguser": "/api/Bus/v2/SeatLayout/{inventory_data_newuser.routeId}/2025-07-10/{inventory_data_newuser.operatorId}",
+    "oofarebreakup-newuser": "/api/Bus/v3/OOFareBreakUp/{inventory_data_newuser.routeId}/2025-07-10"
+}
+```
+
+**Path Parameter Mapping Rules**:
+1. **Data Group Name**: Must match exactly with store groups in global_config.json/dependency.json
+2. **Field Name**: Must match exactly with json_paths keys in the data groups
+3. **Format**: `{data_group_name.field_name}`
+
+**Examples from India Implementation**:
+- Store Group: `"inventory_data"` with field `"routeId"` → Path Param: `{inventory_data.routeId}`
+- Store Group: `"store_orderId"` with field `"orderId"` → Path Param: `{store_orderId.orderId}`
+- Store Group: `"inv_src_dst_newuser"` with fields `"srcId", "dstId"` → Path Params: `{inv_src_dst_newuser.srcId}/{inv_src_dst_newuser.dstId}`
+
+**Structure Consistency**: This file should have the same structure format across all regions. Only the API names and their corresponding stored value references change based on the region's API requirements.
 
 ##### global_config.json
 API-specific configurations for data extraction and processing. This is the heart of the framework's data flow management using `resolve_path_with_arrays` method:
@@ -77,9 +118,7 @@ API-specific configurations for data extraction and processing. This is the hear
             "inventory_data": {
                 "json_paths": {
                     "routeId": "inventories[*].routeId",
-                    "operatorId": "inventories[*].operatorId",
-                    "srcId": "parentSrcCityId",
-                    "dstId": "parentDstCityId"
+                    "operatorId": "inventories[*].operatorId"
                 }
             }
         }
@@ -87,11 +126,9 @@ API-specific configurations for data extraction and processing. This is the hear
     "seatlayout": {
         "replace_path_params": true,
         "store": {
-            "seat_level_data": {
+            "seatData": {
                 "json_paths": {
-                    "seatNo": "services[*].seatlist[*].Id",
-                    "isAvailable": "services[*].seatlist[*].IsAvailable",
-                    "seatType": "services[*].seatlist[*].seatType"
+                    "seatNo": "services[*].seatlist[*].Id"
                 },
                 "condition": [
                     {
@@ -100,19 +137,6 @@ API-specific configurations for data extraction and processing. This is the hear
                     }
                 ]
             },
-            "fare_level_data": {
-                "json_paths": {
-                    "currency": "services[*].seatlist[*].fares.currencyType",
-                    "totalFare": "services[*].seatlist[*].fares.totalFare",
-                    "baseFare": "services[*].seatlist[*].fares.baseFare"
-                }
-            },
-            "service_nested_data": {
-                "json_paths": {
-                    "serviceId": "services[*].seatlist[*].serviceDetails[*].id",
-                    "serviceName": "services[*].seatlist[*].serviceDetails[*].name"
-                }
-            },
             "source_destination_data": {
                 "json_paths": {
                     "srcId": "FromCityId",
@@ -120,19 +144,43 @@ API-specific configurations for data extraction and processing. This is the hear
                     "srcName": "FromCity",
                     "dstName": "ToCity"
                 }
+            },
+            "currency": {
+                "json_paths": {
+                    "currency": "services[*].seatlist[*].fares.currencyType"
+                }
             }
         }
     },
     "createorder": {
-        "replace_path_params": true,
-        "store": {
-            "order_data": {
+        "replace": {
+            "trip_update": {
                 "json_paths": {
-                    "orderId": "orderId",
-                    "bookingId": "bookingId",
-                    "totalAmount": "totalAmount"
+                    "source_destination_data.srcId": "items[*].itemInfo.Trip.srcLocationId",
+                    "source_destination_data.dstId": "items[*].itemInfo.Trip.dstLocationId",
+                    "inventory_data.routeId": "items[*].itemInfo.Trip.RouteId",
+                    "seatData.seatNo": "items[*].itemInfo.Trip.SelectedSeats"
+                }
+            },
+            "location": ["payload"]
+        },
+        "store": {
+            "store_orderId": {
+                "json_paths": {
+                    "orderId": "OrderUUId"
                 }
             }
+        }
+    },
+    "payment": {
+        "replace_path_params": true,
+        "replace": {
+            "replace_uuids": {
+                "json_paths": {
+                    "store_uuids.uuid": "orderId"
+                }
+            },
+            "location": ["payload"]
         }
     }
 }
@@ -161,10 +209,34 @@ The `store` configuration defines what data to extract from API responses using 
 }
 ```
 
-**Path Grouping Strategy**:
-Group paths by their depth level for optimal performance and logical organization:
+**CRITICAL Path Grouping Strategy**:
+Group paths by their depth level for optimal performance and logical organization. **Never mix different array traversal levels in the same data group**:
 
-1. **Same Level Paths** (Group together):
+1. **Root Level Paths** (Group together - no array traversal):
+   ```json
+   "basic_info": {
+       "json_paths": {
+           "srcId": "parentSrcCityId",
+           "dstId": "parentDstCityId",
+           "travelDate": "searchDate",
+           "currency": "baseCurrency"
+       }
+   }
+   ```
+
+2. **First Level Array Paths** (Group together - single [*]):
+   ```json
+   "inventory_data": {
+       "json_paths": {
+           "routeId": "inventories[*].routeId",
+           "operatorId": "inventories[*].operatorId",
+           "busType": "inventories[*].busType",
+           "departureTime": "inventories[*].departureTime"
+       }
+   }
+   ```
+
+3. **Second Level Array Paths** (Group together - nested [*][*]):
    ```json
    "seat_basic_info": {
        "json_paths": {
@@ -176,32 +248,122 @@ Group paths by their depth level for optimal performance and logical organizatio
    }
    ```
 
-2. **Deeper Level Paths** (Separate group):
+4. **Third Level Array Paths** (Separate group - deeper nesting [*][*][*]):
    ```json
-   "seat_service_details": {
+   "service_details": {
        "json_paths": {
-           "serviceId": "services[*].seatlist[*].serv[*].id",
-           "serviceName": "services[*].seatlist[*].serv[*].name"
+           "serviceId": "services[*].seatlist[*].serviceDetails[*].id",
+           "serviceName": "services[*].seatlist[*].serviceDetails[*].name",
+           "servicePrice": "services[*].seatlist[*].serviceDetails[*].price"
        }
    }
    ```
 
-**Example Flow**:
-1. `routes` API returns bus inventory data
-2. Framework extracts `routeId`, `operatorId` using resolve_path_with_arrays
-3. Stored values: `{routeId: "12345", operatorId: "67890"}`
-4. These values become available for use in subsequent APIs
+**WRONG PATH GROUPING - Never Do This**:
+```json
+"mixed_levels": {
+    "json_paths": {
+        "routeId": "inventories[*].routeId",                    // Level 1
+        "seatId": "inventories[*].services[*].seatlist[*].Id",  // Level 3 - WRONG!
+        "srcId": "parentSrcCityId"                              // Root level - WRONG!
+    }
+}
+```
+
+**CORRECT PATH GROUPING - Always Do This**:
+```json
+"route_level_data": {
+    "json_paths": {
+        "routeId": "inventories[*].routeId",
+        "operatorId": "inventories[*].operatorId",
+        "busType": "inventories[*].busType"
+    }
+},
+"seat_level_data": {
+    "json_paths": {
+        "seatId": "inventories[*].services[*].seatlist[*].Id",
+        "isAvailable": "inventories[*].services[*].seatlist[*].IsAvailable"
+    }
+},
+"root_level_data": {
+    "json_paths": {
+        "srcId": "parentSrcCityId",
+        "dstId": "parentDstCityId"
+    }
+}
+```
 
 ##### 2. The "replace_path_params" Mechanism
-When set to `true`, enables dynamic URL path parameter replacement:
+**CRITICAL**: When set to `true`, enables dynamic URL path parameter replacement and MUST have corresponding entries in path_config.json:
 
 **Purpose**: Replace URL path parameters with values extracted from previous API responses
-**Example**:
-- Original URL: `/api/seatlayout/{routeId}/{operatorId}`
-- After replacement: `/api/seatlayout/12345/67890`
-- Values come from stored data from previous `routes` API call
+**Rule**: The API name in path_config.json must match the API configuration name in global_config.json/dependency.json
 
-##### 3. Conditional Data Extraction
+**Example**:
+```json
+// In global_config.json
+"seatlayout": {
+    "replace_path_params": true,
+    "store": {
+        "inventory_data": {
+            "json_paths": {
+                "routeId": "routeId",
+                "operatorId": "operatorId"
+            }
+        }
+    }
+}
+
+// In path_config.json (MUST MATCH)
+{
+    "seatlayout": "/api/Bus/v2/SeatLayout/{inventory_data.routeId}/2025-07-10/{inventory_data.operatorId}"
+}
+```
+
+##### 3. The "replace" Mechanism - **CRITICAL MISSING KEY**
+**CRITICAL FINDING**: Many configurations are missing the "replace" key which is essential for parameter replacement in request bodies, headers, and query parameters.
+
+**Purpose**: Replace parameters in request payloads with stored values
+**Structure**:
+```json
+"replace": {
+    "replacement_group_name": {
+        "json_paths": {
+            "stored_data_group.field": "path.in.request.payload"
+        }
+    },
+    "location": ["payload", "headers", "query_params"]
+}
+```
+
+**Examples from India Implementation**:
+```json
+"createorder": {
+    "replace": {
+        "trip_update": {
+            "json_paths": {
+                "source_destination_data.srcId": "items[*].itemInfo.Trip.srcLocationId",
+                "inventory_data.routeId": "items[*].itemInfo.Trip.RouteId",
+                "seatData.seatNo": "items[*].itemInfo.Trip.SelectedSeats"
+            }
+        },
+        "location": ["payload"]
+    }
+},
+"oofarebreakup": {
+    "replace_path_params": true,
+    "replace": {
+        "replace_seatno": {
+            "json_paths": {
+                "seatData.seatNo": "seatCSV"
+            }
+        },
+        "location": ["query_params"]
+    }
+}
+```
+
+##### 4. Conditional Data Extraction
 Filter data based on conditions before storing using resolve_path_with_arrays:
 ```json
 "condition": [
@@ -223,10 +385,10 @@ The framework stitches APIs together through a sophisticated data flow mechanism
 2. **Data Extraction**: After each API call, the framework extracts data using `global_config.json` rules
 3. **Data Storage**: Extracted data is stored in a global store accessible to subsequent APIs
 4. **Parameter Replacement**: When the next API is called, stored values replace placeholders in:
-   - URL path parameters
-   - Request body parameters
-   - Query parameters
-   - Headers
+   - URL path parameters (via `replace_path_params: true` + path_config.json)
+   - Request body parameters (via `replace` configuration)
+   - Headers (via `replace` configuration)
+   - Query parameters (via `replace` configuration)
 
 ##### Example Complete Flow:
 
@@ -247,8 +409,7 @@ Response: {
     "inventories": [
         {
             "routeId": "RT123",
-            "operatorId": "OP456",
-            "serviceName": "Express Bus"
+            "operatorId": "OP456"
         }
     ],
     "parentSrcCityId": "SRC789",
@@ -283,10 +444,17 @@ Response: {
 ```bash
 POST /api/createorder
 Request Body: {
-    "routeId": "{routeId}",        # Replaced with "RT123"
-    "operatorId": "{operatorId}",  # Replaced with "OP456"
-    "seatNo": "{seatNo}",          # Replaced with "A1"
-    "currency": "{currency}"       # Replaced with "INR"
+    "items": [
+        {
+            "itemInfo": {
+                "Trip": {
+                    "RouteId": "{routeId}",        # Replaced with "RT123"
+                    "SelectedSeats": "{seatNo}",   # Replaced with "A1"
+                    "srcLocationId": "{srcId}"     # Replaced with "SRC789"
+                }
+            }
+        }
+    ]
 }
 ```
 
@@ -296,30 +464,30 @@ Request Body: {
 ```json
 "seatlayout": {
     "store": {
-        "seat_basic_data": {
+        "root_level_data": {
+            "json_paths": {
+                "srcId": "FromCityId",
+                "dstId": "ToCityId",
+                "srcName": "FromCity",
+                "dstName": "ToCity"
+            }
+        },
+        "service_level_data": {
+            "json_paths": {
+                "serviceType": "services[*].serviceType",
+                "totalSeats": "services[*].totalSeats"
+            }
+        },
+        "seat_level_data": {
             "json_paths": {
                 "seatNo": "services[*].seatlist[*].Id",
-                "isAvailable": "services[*].seatlist[*].IsAvailable",
-                "seatType": "services[*].seatlist[*].seatType"
+                "isAvailable": "services[*].seatlist[*].IsAvailable"
             }
         },
-        "fare_data": {
+        "fare_level_data": {
             "json_paths": {
                 "fare": "services[*].seatlist[*].fares.totalFare",
-                "currency": "services[*].seatlist[*].fares.currencyType",
-                "baseFare": "services[*].seatlist[*].fares.baseFare"
-            }
-        },
-        "service_nested_data": {
-            "json_paths": {
-                "serviceId": "services[*].seatlist[*].serviceDetails[*].id",
-                "serviceName": "services[*].seatlist[*].serviceDetails[*].name"
-            }
-        },
-        "location_data": {
-            "json_paths": {
-                "pickupPoints": "pickupPoints[*].id",
-                "dropPoints": "dropPoints[*].id"
+                "currency": "services[*].seatlist[*].fares.currencyType"
             }
         }
     }
@@ -351,31 +519,6 @@ Framework can handle:
 ]
 ```
 
-**Path Grouping Best Practices**:
-1. **Same Level Grouping**: Group paths that traverse the same array depth
-   ```json
-   // Good: All at services[*].seatlist[*] level
-   "basic_seat_info": {
-       "json_paths": {
-           "seatId": "services[*].seatlist[*].Id",
-           "isAvailable": "services[*].seatlist[*].IsAvailable",
-           "seatType": "services[*].seatlist[*].seatType",
-           "isBus": "services[*].seatlist[*].isBus"
-       }
-   }
-   ```
-
-2. **Separate Deep Level Paths**: Create separate groups for deeper nested paths
-   ```json
-   // Separate group for deeper nesting
-   "deep_service_data": {
-       "json_paths": {
-           "serviceId": "services[*].seatlist[*].serv[*].id",
-           "serviceName": "services[*].seatlist[*].serv[*].name"
-       }
-   }
-   ```
-
 #### 2. Test Flow Structure
 
 ##### execution_sequence.json
@@ -396,42 +539,38 @@ Defines the order of API execution in a flow:
 ```
 
 ##### dependency.json
-Serves as a child configuration that merges with global_config.json (parent configuration). This file contains scenario-specific overrides and additional configurations:
+Serves as a child configuration that merges with global_config.json (parent configuration). **CRITICAL**: Must follow the same path grouping and parameter mapping rules as global_config.json:
 
 **Configuration Merge Pattern**:
 - **Parent**: `global_config.json` - Contains common API configurations for all test scenarios
 - **Child**: `dependency.json` - Contains scenario-specific overrides and additional data
 - **Merge Behavior**: Child configurations override parent when the same keys exist
 
-**Purpose**:
+**Examples of Missing "replace_path_params" and "replace" Keys in Dependencies**:
 ```json
-{
-    "ferry_routes": {
-        "store": {
-            "scenario_specific_data": {
-                "json_paths": {
-                    "customField": "$.custom.path.for.this.scenario"
-                }
+// Current (INCOMPLETE)
+"seatlayout-newuser": {
+    "store": {
+        "seatData_newuser": {
+            "json_paths": {
+                "seatNo": "services[*].seatlist[*].Id"
             }
         }
-    },
-    "ferry_seatlayout": {
-        "store": {
-            "route_data": {
-                "json_paths": {
-                    "routeId": "$.different.path.for.this.scenario"  // Overrides global_config
-                }
+    }
+}
+
+// Should be (COMPLETE)
+"seatlayout-newuser": {
+    "replace_path_params": true,
+    "store": {
+        "seatData_newuser": {
+            "json_paths": {
+                "seatNo": "services[*].seatlist[*].Id"
             }
         }
     }
 }
 ```
-
-**Examples of Child Overrides**:
-- Different JSONPath expressions for specific test scenarios
-- Additional data extraction rules for edge cases
-- Scenario-specific conditional logic
-- Custom validation requirements
 
 ##### requests/ folder
 Contains cURL files for each API call. Example structure:
@@ -542,8 +681,7 @@ The framework uses a sophisticated configuration merge system to handle both com
             "seat_basic_info": {
                 "json_paths": {
                     "seatNo": "services[*].seatlist[*].Id",
-                    "isAvailable": "services[*].seatlist[*].IsAvailable",
-                    "seatType": "services[*].seatlist[*].seatType"
+                    "isAvailable": "services[*].seatlist[*].IsAvailable"
                 }
             }
         }
@@ -565,6 +703,7 @@ The framework uses a sophisticated configuration merge system to handle both com
         }
     },
     "ferry_payment": {
+        "replace_path_params": true,
         "store": {
             "payment_scenario": {
                 "json_paths": {
@@ -595,14 +734,14 @@ The framework uses a sophisticated configuration merge system to handle both com
         "store": {
             "seat_basic_info": {
                 "json_paths": {
-                    "seatNo": "services[*].seatlist[*].Id",  // From parent
-                    "isAvailable": "services[*].seatlist[*].IsAvailable",  // From parent
-                    "seatType": "services[*].seatlist[*].seatType"  // From parent
+                    "seatNo": "services[*].seatlist[*].Id",        // From parent
+                    "isAvailable": "services[*].seatlist[*].IsAvailable"  // From parent
                 }
             }
         }
     },
     "ferry_payment": {
+        "replace_path_params": true,  // Added by child
         "store": {
             "payment_scenario": {
                 "json_paths": {
@@ -641,16 +780,7 @@ The framework uses a sophisticated configuration merge system to handle both com
 
 3. **Conditional Logic Changes with Path Grouping**:
    ```json
-   // Parent: Extract available seats (same level grouping)
-   "seat_basic_data": {
-       "json_paths": {
-           "seatId": "services[*].seatlist[*].Id",
-           "isAvailable": "services[*].seatlist[*].IsAvailable"
-       },
-       "condition": [{"flag_path": "services[*].seatlist[*].IsAvailable", "expected_values": [true]}]
-   }
-   
-   // Child: Extract premium available seats (same level + additional condition)
+   // Child: Enhanced conditions for premium seats
    "seat_basic_data": {
        "json_paths": {
            "seatId": "services[*].seatlist[*].Id",
@@ -672,7 +802,8 @@ The framework uses a sophisticated configuration merge system to handle both com
            "json_paths": {
                "route_data.routeId": "items[*].customRouteField"
            }
-       }
+       },
+       "location": ["payload"]
    }
    ```
 
@@ -700,6 +831,31 @@ The framework uses a sophisticated configuration merge system to handle both com
 - Merged reports across multiple test runs
 - Error tracking and debugging information
 
+## Configuration Checklist for New Regions
+
+### 1. path_config.json Requirements
+- [ ] **Exact Data Group Matching**: Every `{data_group.field}` must correspond to a store group in global_config.json/dependency.json
+- [ ] **API Name Matching**: API names must match exactly with configuration names that have `replace_path_params: true`
+- [ ] **Consistent Structure**: Use same structure format across all regions, only change parameter values
+
+### 2. global_config.json Requirements
+- [ ] **Path Grouping**: Separate different array traversal levels into different data groups
+- [ ] **replace_path_params**: Add `"replace_path_params": true` for APIs that need path parameter replacement
+- [ ] **replace Configuration**: Add complete "replace" blocks for request body/header/query parameter replacement
+- [ ] **Store Groups**: Ensure store group names match those used in path_config.json
+
+### 3. dependency.json Requirements
+- [ ] **Path Grouping Consistency**: Follow same path grouping rules as global_config.json
+- [ ] **Missing replace_path_params**: Add missing `"replace_path_params": true` for scenario-specific APIs
+- [ ] **Complete replace Blocks**: Ensure all parameter replacements have proper "replace" configuration
+- [ ] **Data Group Alignment**: Ensure scenario-specific data groups align with path_config.json entries
+
+### 4. Common Issues to Fix
+1. **Missing replace_path_params**: Many APIs that use path parameters are missing `"replace_path_params": true`
+2. **Incomplete replace blocks**: APIs that modify request payloads need complete "replace" configurations
+3. **Path parameter mismatches**: Data group names in path_config.json don't match store group names in configs
+4. **Mixed traversal levels**: Different array depths mixed in same data group
+
 ## Onboarding Process
 
 ### Step 1: Prepare Input Files
@@ -722,14 +878,15 @@ Create the following structure:
 └── reports/
 ```
 
-### Configuration Generation
+### Step 3: Configuration Generation
 Based on your inputs, generate:
-1. `codebase_api_map.json` - Map APIs to codebases
-2. `env.json` - Environment configurations
-3. `global_config.json` - Common API configurations for all scenarios (parent configuration)
-4. `execution_sequence.json` - API execution order
-5. `dependency.json` - Scenario-specific overrides and additional configurations (child configuration)
-6. Validation CSV files for each platform
+1. `codebase_api_map.json` - Map APIs to codebases (ensure codebases match conditional_env_switch in env.json)
+2. `env.json` - Environment configurations (environments section stays identical across regions, customize only conditional_env_switch)
+3. `path_config.json` - Path parameter configurations (maintain consistent structure, change only values)
+4. `global_config.json` - Common API configurations for all scenarios (parent configuration with strict path grouping)
+5. `execution_sequence.json` - API execution order
+6. `dependency.json` - Scenario-specific overrides and additional configurations (child configuration maintaining path grouping rules)
+7. Validation CSV files for each platform
 
 ### Step 4: Schema Generation
 Generate Pydantic models from OpenAPI specs for each platform.
@@ -745,31 +902,54 @@ Convert cURL commands to the framework's expected format.
 - Test case names should be descriptive and unique
 
 ### 2. Configuration Management
-- Keep environment-specific configurations in env.json
+- Keep environment-specific configurations in env.json (environments section stays identical, only conditional_env_switch varies)
+- Ensure codebase_api_map.json codebases align with conditional_env_switch entries in env.json
+- Use path_config.json with consistent structure across regions, only parameter values change
 - Store **common, reusable** data extraction patterns in global_config.json (parent)
 - Store **scenario-specific overrides** and customizations in dependency.json (child)
 - Use meaningful path expressions with resolve_path_with_arrays (no $ prefix)
-- **Path Grouping Strategy**:
-  - Group paths by their array traversal depth for optimal performance
-  - Same level paths: `services[*].seatlist[*].field1`, `services[*].seatlist[*].field2`
-  - Deep level paths: `services[*].seatlist[*].nested[*].field` (separate group)
+- **Critical Path Grouping Rules**:
+  - **NEVER mix different array traversal levels** in the same data group
+  - Group by traversal depth: root level, first level [*], second level [*][*], etc.
+  - Same level paths: `services[*].field1`, `services[*].field2` (group together)
+  - Deep level paths: `services[*].nested[*].field` (separate group)
   - Root level paths: `fieldName`, `anotherField` (separate group)
 - **Global Config Guidelines**:
   - Include standard data extraction patterns used across multiple scenarios
   - Define baseline API behaviors that most test cases will use
   - Keep configurations generic and widely applicable
+  - Follow strict path grouping by traversal levels
 - **Dependency Config Guidelines**:
   - Override global patterns only when scenario requires different behavior
   - Add new data extraction rules specific to the test scenario
   - Include edge case handling and custom validation logic
   - Keep scenario-specific business logic separate from global patterns
+  - Maintain same path grouping principles as global config
 
-### 3. Validation Strategy
+### 3. Configuration Consistency Rules
+- **ALWAYS** ensure path_config.json parameter names match store group names exactly
+- **ALWAYS** add `"replace_path_params": true` when API needs path parameter replacement
+- **ALWAYS** separate different array traversal levels into different data groups
+- **ALWAYS** include complete "replace" blocks for request body modifications
+
+### 4. Parameter Replacement Verification
+```json
+// Verify this flow works:
+// Store: "inventory_data.routeId" → path_config: "{inventory_data.routeId}" → URL replacement
+// Store: "seatData.seatNo" → replace: "seatData.seatNo": "items[*].Trip.SelectedSeats" → Body replacement
+```
+
+### 5. Data Flow Validation
+- Trace data from store → path_config → API call
+- Trace data from store → replace → request payload
+- Ensure no broken references between configurations
+
+### 6. Validation Strategy
 - Define comprehensive validation rules for critical fields
 - Use platform-specific validations where responses differ
 - Include both positive and negative test cases
 
-### 4. Error Handling
+### 7. Error Handling
 - Define proper error scenarios in validation files
 - Include timeout and retry configurations
 - Handle dependent API failures gracefully
@@ -831,94 +1011,6 @@ curl --header 'X-Route-ID: {routeId}' \
      --header 'X-Operator-ID: {operatorId}'
 ```
 
-### Data Extraction Strategies
-
-#### 1. Simple Field Extraction
-```json
-"json_paths": {
-    "orderId": "orderId"  // Direct field access using resolve_path_with_arrays
-}
-```
-
-#### 2. Nested Field Extraction
-```json
-"json_paths": {
-    "totalFare": "booking.payment.totalAmount"
-}
-```
-
-#### 3. Array Element Extraction with Proper Grouping
-```json
-"same_level_paths": {
-    "json_paths": {
-        "firstSeatId": "seatLayout.seats[0].id",           // First element
-        "allSeatIds": "seatLayout.seats[*].id",            // All elements  
-        "seatTypes": "seatLayout.seats[*].type"            // Same level as seat IDs
-    }
-},
-"deep_level_paths": {
-    "json_paths": {
-        "availableSeats": "seatLayout.seats[*].availability[*].status"  // Deeper nesting level
-    }
-}
-```
-
-#### 4. Conditional Extraction with Complex Logic and Path Grouping
-```json
-"store": {
-    "premium_seats_basic": {
-        "json_paths": {
-            "premiumSeatId": "services[*].seatlist[*].Id",
-            "isAvailable": "services[*].seatlist[*].IsAvailable",
-            "seatType": "services[*].seatlist[*].seatType"
-        },
-        "condition": [
-            {
-                "flag_path": "services[*].seatlist[*].IsAvailable",
-                "expected_values": [true]
-            },
-            {
-                "flag_path": "services[*].seatlist[*].seatType", 
-                "expected_values": ["premium", "luxury"]
-            }
-        ]
-    },
-    "premium_seats_deep": {
-        "json_paths": {
-            "serviceDetails": "services[*].seatlist[*].serviceInfo[*].details"
-        }
-    }
-}
-```
-
-### Error Handling in Data Flow
-
-#### 1. Missing Data Handling
-When stored data is not available:
-```json
-// If {routeId} is not in global store
-// Framework can:
-// - Use default values
-// - Skip the API call
-// - Raise validation error
-```
-
-#### 2. Data Type Conversion
-```json
-"json_paths": {
-    "fareAmount": "$.fare.amount",  // Extracted as string "150.50"
-    // Framework converts to appropriate type based on usage
-}
-```
-
-#### 3. Array Index Handling with resolve_path_with_arrays
-```json
-// For arrays, framework supports:
-"seatNo": "seats[0].id",        // First element
-"seatNo": "seats[-1].id",       // Last element  
-"seatNo": "seats[random].id"    // Random element (if supported)
-```
-
 ### Real-World Booking Flow Example with Configuration Merge
 
 **Global Config (Common for all scenarios)**:
@@ -930,8 +1022,7 @@ When stored data is not available:
                 "json_paths": {
                     "routeId": "inventories[*].routeId",
                     "operatorId": "inventories[*].operatorId",
-                    "departureTime": "inventories[*].departureTime",
-                    "arrivalTime": "inventories[*].arrivalTime"
+                    "departureTime": "inventories[*].departureTime"
                 }
             }
         }
@@ -950,11 +1041,6 @@ When stored data is not available:
                         "expected_values": [true]
                     }
                 ]
-            },
-            "fare_data": {
-                "json_paths": {
-                    "seatFare": "services[*].seatlist[*].fares.totalFare"
-                }
             }
         }
     }
@@ -975,6 +1061,7 @@ When stored data is not available:
         }
     },
     "seatlayout": {
+        "replace_path_params": true,
         "store": {
             "seat_basic_data": {
                 "json_paths": {
@@ -998,89 +1085,4 @@ When stored data is not available:
 }
 ```
 
-**Merged Result Used by Framework**:
-```json
-{
-    "routes": {
-        "store": {
-            "search_results": {
-                "json_paths": {
-                    "routeId": "inventories[0].routeId",           // From child (override)
-                    "operatorId": "inventories[*].operatorId",     // From parent
-                    "departureTime": "inventories[*].departureTime", // From parent
-                    "arrivalTime": "inventories[*].arrivalTime",     // From parent
-                    "premiumFeatures": "inventories[0].premiumServices[*]" // From child (addition)
-                }
-            }
-        }
-    },
-    "seatlayout": {
-        "replace_path_params": true,  // From parent
-        "store": {
-            "seat_basic_data": {
-                "json_paths": {
-                    "seatNo": "services[*].seatlist[*].Id",        // From child (inherited + enhanced)
-                    "isAvailable": "services[*].seatlist[*].IsAvailable", // From child
-                    "seatType": "services[*].seatlist[*].seatType"  // From child (addition)
-                },
-                "condition": [  // From child (override)
-                    {
-                        "flag_path": "services[*].seatlist[*].IsAvailable",
-                        "expected_values": [true]
-                    },
-                    {
-                        "flag_path": "services[*].seatlist[*].seatType",
-                        "expected_values": ["premium", "luxury"]
-                    }
-                ]
-            },
-            "fare_data": {
-                "json_paths": {
-                    "seatFare": "services[*].seatlist[*].fares.totalFare" // From parent (unchanged)
-                }
-            }
-        }
-    }
-}
-```
-
-**Execution Impact**:
-- Routes API: Will extract only the first route instead of all routes
-- Routes API: Will also extract premium features data
-- Seatlayout API: Will only select premium/luxury available seats instead of any available seats
-- Other configurations remain unchanged from global config
-
-### Data Persistence Across Test Runs
-
-#### 1. Session Storage
-Data persists throughout a single test execution:
-```
-Test Start → routes → seatlayout → createorder → payment → Test End
-Global Store: Available throughout the entire flow
-```
-
-#### 2. Cross-API Data Sharing
-```json
-// Data from routes API used in multiple subsequent APIs
-"routes" → stores: {routeId, operatorId}
-"seatlayout" → uses: {routeId, operatorId} → stores: {seatNo, bpId}  
-"createorder" → uses: {routeId, operatorId, seatNo, bpId} → stores: {orderId}
-"payment" → uses: {orderId} → stores: {transactionId}
-```
-
-#### 3. Data Validation Integration with Configuration Merge
-```csv
-# Validation files can reference stored data from merged configuration
-FieldPath,Valuematch
-orderId,{orderId}  # Validates response orderId matches stored orderId
-totalAmount,{seatFare}  # Validates calculated amount matches seat fare
-premiumFeatures,{premiumFeatures}  # Validates premium features (if added by child config)
-```
-
-**Configuration Priority in Validation**:
-- Framework uses merged configuration for data extraction
-- Validation references the final merged data store
-- Child overrides affect what data is available for validation
-- Scenario-specific validations can reference child-added data fields
-
-This configuration merge mechanism ensures seamless API integration while maintaining flexibility for scenario-specific requirements, enabling complex end-to-end testing scenarios with both common and customized data passing between API calls.
+This comprehensive onboarding context integrates all the critical corrections and provides complete guidance for implementing new regions while maintaining consistency with the existing framework architecture.
