@@ -1,0 +1,2 @@
+curl --location 'http://10.166.1.220:9999/api/Ferry/v1/SeatLayout/12811708/2025-07-08/32442?preferdCurrency=MYR' \
+--header 'Content-Type: application/json'

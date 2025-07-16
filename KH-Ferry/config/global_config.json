@@ -1,0 +1,203 @@
+{
+    "routes": {
+        "store": {
+            "inventory_data": {
+                "json_paths": {
+                    "routeId": "$.inventories[*].routeId",
+                    "operatorId": "$.inventories[*].operatorId",
+                    "bpId": "$.inventories[*].standardBpIdentifier",
+                    "dpId": "$.inventories[*].standardDpIdentifier"
+                }
+            }
+        }
+    },
+    "routeList": {
+        "replace_path_params": true
+    },
+    "busDetails": {
+        "replace_path_params": true
+    },
+    "seatlayout": {
+        "replace_path_params": true,
+        "store": {
+            "source_destination_data": {
+                "json_paths": {
+                    "srcId": "$.FromCityId",
+                    "dstId": "$.ToCityId",
+                    "srcName": "$.FromCity",
+                    "dstName": "$.ToCity"
+                }
+            },
+            "bp_data": {
+                "json_paths": {
+                    "bpId": "$.BPInformationList[*].Id"
+                }
+            },
+            "dp_data": {
+                "json_paths": {
+                    "dpId": "$.DPInformationList[*].Id"
+                }
+            }
+        }
+    },
+    "createOrder": {
+        "replace": {
+            "trip_update": {
+                "json_paths": {
+                    "source_destination_data.srcId": "items[*].itemInfo.Trip.srcLocationId",
+                    "source_destination_data.dstId": "items[*].itemInfo.Trip.dstLocationId",
+                    "source_destination_data.srcName": "items[*].itemInfo.Trip.srcLocationName",
+                    "source_destination_data.dstName": "items[*].itemInfo.Trip.dstLocationName",
+                    "inventory_data.routeId": "items[*].itemInfo.Trip.RouteId",
+                    "bp_data.bpId": "items[*].itemInfo.Trip.BoardingPointId",
+                    "dp_data.dpId": "items[*].itemInfo.Trip.DroppingPointId",
+                    "inventory_data.operatorId": "items[*].itemInfo.Trip.OperatorId",
+                    "doj": "items[*].itemInfo.Trip.DateOfJourney"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        },
+        "store": {
+            "store_orderId": {
+                "json_paths": {
+                    "orderId": "$.OrderUUId"
+                }
+            },
+            "store_uuids": {
+                "json_paths": {
+                    "uuid": "$.OrderItemDetails[*].uuid"
+                }
+            }
+        }
+    },
+    "orderinfo": {
+        "replace": {
+            "replace_orderId": {
+                "json_paths": {
+                    "store_orderId.orderId": "$.OrderUUId"
+                }
+            },
+            "replace_uuids": {
+                "json_paths": {
+                    "store_uuids.uuid": "$.OrderItemDetails[*].uuid"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        }
+    },
+    "payment": {
+        "replace_path_params": true,
+        "replace": {
+            "replace_uuids": {
+                "json_paths": {
+                    "store_uuids.uuid": "$.orderId"
+                }
+            },
+            "replace_onwarditem_uuid": {
+                "json_paths": {
+                    "store_uuids.uuid": "$.onwardItemuuId"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        },
+        "store": {
+            "payment_data": {
+                "json_paths": {
+                    "tin": "$.PaymentUrl[?query:tin]",
+                    "emailId": "$.PaymentUrl[?query:emailId]"
+                }
+            }
+        }
+    },
+    "ticketv2info": {
+        "replace": {
+            "replace_tin_and_uuid": {
+                "json_paths": {
+                    "payment_data.tin": "$.tin",
+                    "store_uuids.uuid": "$.uuid"
+                }
+            },
+            "location": [
+                "query_params"
+            ]
+        },
+        "store": {
+            "customer_data": {
+                "json_paths": {
+                    "email": "$.EmailId",
+                    "mobileno": "MobileNo"
+                }
+            }
+        }
+    },
+    "checkcancel": {
+        "replace": {
+            "replace_tin_and_uuid": {
+                "json_paths": {
+                    "payment_data.tin": "$.tin",
+                    "store_uuids.uuid": "$.uuid"
+                }
+            },
+            "replace_email_and_mobile_no": {
+                "json_paths": {
+                    "customer_data.email": "$.email",
+                    "customer_data.mobileno": "$.mobileno"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        }
+    },
+    "v2iscancellable": {
+        "replace": {
+            "replace_tin_and_uuid": {
+                "json_paths": {
+                    "payment_data.tin": "$.tin",
+                    "store_uuids.uuid": "$.uuid"
+                }
+            },
+            "replace_email_and_mobile_no": {
+                "json_paths": {
+                    "customer_data.email": "$.email",
+                    "customer_data.mobileno": "$.mobileno"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        }
+    },
+    "v1cancel": {
+        "replace": {
+            "replace_tin_and_uuid": {
+                "json_paths": {
+                    "payment_data.tin": "$.ticketNo",
+                    "store_uuids.uuid": "$.uuid"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        }
+    },
+    "refundstatus": {
+        "replace": {
+            "replace_uuids": {
+                "json_paths": {
+                    "store_orderId.orderId": "$.orderUuid",
+                    "store_uuids.uuid": "$.uuid"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        }
+    }
+}

@@ -1,0 +1,15 @@
+[
+    "ferry_routes:get",
+    "ferry_details:get",
+    "ferry_seatlayout:get",
+    "ferry_mpax_attributes:post",
+    "ferry_create_order:post",
+    "ferry_order_info:post",
+    "ferry_create_payment:post",
+    "ferry_payment_instruments:post",
+    "ferry_ticket_info:get",
+    "ferry_is_cancellable:post",
+    "ferry_check_cancel:post",
+    "ferry_cancel:post",
+    "ferry_refund_status:post"
+]

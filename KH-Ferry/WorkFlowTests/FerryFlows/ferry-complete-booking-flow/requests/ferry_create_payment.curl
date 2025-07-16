@@ -1,0 +1,20 @@
+curl --location 'http://10.166.1.220:9999/redpay/api/Payment/CreatePayment/c07d00743966e006044fc62201010200' \
+--header 'Content-Type: application/json' \
+--data '{
+    "CId": 0,
+    "IId": 215,
+    "offlinePg": "",
+    "orderId": "c07d03773966e006044fc62201020200",
+    "PgId": 215,
+    "PgType": 75,
+    "preferredIns": 0,
+    "SId": 75,
+    "savedCard": 0,
+    "addonUuids": [],
+    "IsAddon": false,
+    "IsAddOnOpted": false,
+    "IsInsuranceSelected": false,
+    "IsWalletUsed": false,
+    "offerSelectionMode": 0,
+    "onwardItemuuId": "c07d03773966e006044fc62201020200"
+}'

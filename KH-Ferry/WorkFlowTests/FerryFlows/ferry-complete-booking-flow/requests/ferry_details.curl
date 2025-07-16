@@ -1,0 +1,2 @@
+curl --location 'http://10.166.1.220:9999/api/Ferry/v1/Details/311255/297415/12119479/2025-07-09?bT=1&ft=1&opId=31662' \
+--header 'Content-Type: application/json'

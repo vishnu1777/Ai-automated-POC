@@ -1,0 +1,11 @@
+curl --location 'http://10.166.1.220:9999/api/Ferry/Ticket/v1/checkCancel' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "email": "s***********y@redbus.com",
+    "mobileno": "**********790",
+    "revamp": true,
+    "Seatstobecancelled": "15",
+    "tin": "TU8595954335",
+    "uuid": "81b05d1d3967e00600ec264702020100"
+}
+'

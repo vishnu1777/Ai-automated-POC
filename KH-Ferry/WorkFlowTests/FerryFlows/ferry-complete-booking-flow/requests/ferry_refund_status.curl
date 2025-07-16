@@ -1,0 +1,10 @@
+curl --location 'http://10.166.1.220:9999/api/Ferry/Ticket/v1/RefundStatus' \
+--header 'Content-Type: application/json' \
+--data-raw ''\''{
+    "email": "a***********l@redbus.com",
+    "mobileno": "**********631",
+    "orderUuid": "03643ba73903e006716c9c3801010400",
+    "revamp": true,
+    "uuid": "036445183903e006716c9c3801020400"
+}
+'

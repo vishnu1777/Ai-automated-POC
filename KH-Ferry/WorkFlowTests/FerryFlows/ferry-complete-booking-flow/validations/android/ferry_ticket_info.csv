@@ -1,0 +1,10 @@
+FieldPath,IsNull,IsNotNull,GreaterThanZero,checkBoolTrue,checkBoolFalse,CheckNegative,InBetweenValue,IsInstance,Valuematch,checkLength,Type,ReadRow
+TicketNo,,Yes,,,,,,,,,Yes,Yes
+passengers,,Yes,,,,,,,,,Yes,Yes
+passengers[0].name,,Yes,,,,,,,,,Yes,Yes
+passengers[0].seatNo,,Yes,,,,,,,,,Yes,Yes
+boardingPoint,,Yes,,,,,,,,,Yes,Yes
+droppingPoint,,Yes,,,,,,,,,Yes,Yes
+fareBreakUp,,Yes,,,,,,,,,Yes,Yes
+boardingPoint.Name,,Yes,,,,,,,,,Yes,Yes
+droppingPoint.Name,,Yes,,,,,,,,,Yes,Yes

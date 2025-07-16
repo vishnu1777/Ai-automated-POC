@@ -1,0 +1,33 @@
+curl --location 'https://capi.redbus.com/api/Bus/v4/Routes/192997/297414/2025-07-10?sectionId=0&groupId=0&sort=0&sortOrder=0&limit=0&offset=0&meta=true&src=Johor%20Bahru&dst=Batam&bT=1&origin=0&ferryAdultSeatCount=1&ferryChildSeatCount=0%0D' \
+--header 'Cookie: JSESSIONID=1p10ewnbe6zuw8d52y0trufzw' \
+--header 'Content-Type: application/json' \
+--header 'PigeonDID;' \
+--header 'DeviceId: 02caf180e98afaf8' \
+--header 'True-Client-IP: 106.216.225.144,163.116.214.42' \
+--header 'SourceApp;' \
+--header 'ExpVariantName: iOSAddOnBottomSheetSG:V0,RED_PAY_SGP:V0' \
+--header 'Language: en' \
+--header 'Currency: SGD' \
+--header 'OSVersion: 14' \
+--header 'regid;' \
+--header 'Country_Name: SGP' \
+--header 'SelectedCurrency: SGD' \
+--header 'Channel_Name: MOBILE_APP' \
+--header 'Google_Aid: 62daa5a8-524b-4699-a5af-606bf51da841' \
+--header 'os: Android' \
+--header 'appversion: 80.4.0-IB3 Dev' \
+--header 'auth_key: 487a342c-92f1-41ae-81fa-aaa5120f6bb3' \
+--header 'ThirdPartySalesChannel;' \
+--header 'AppVersionCode: 804000' \
+--header 'BusinessUnit: BUS' \
+--header 'Country: Singapore' \
+--header 'AuthToken: 25e00020-029d-4ba3-88da-ea41a37a9376,ddfce581-b27e-4e42-aece-2cdb8f2b50f8,63bbcfab-73b8-472b-84a4-64e55523b29d,c7b9bab3-012c-4d6d-ad52-9047a8a01e29' \
+--header 'auth_token: 57:3B:F6:F7:E1:54:05:34:A5:64:8E:FF:D2:65:6C:44:B6:12:BB:DC' \
+--header 'UserType: RETURNING' \
+--header 'MriSessionId: AM8072d0cc-ab86-3c39-aa46-56d298d06df7_AM8072d0cc-ab86-3c39-aa46-56d298d06df7' \
+--data '{
+    "BaseFare": 0.0,
+    "clearLMBFilter": false,
+    "ferryRTrip": false,
+    "isFerry": true
+}'

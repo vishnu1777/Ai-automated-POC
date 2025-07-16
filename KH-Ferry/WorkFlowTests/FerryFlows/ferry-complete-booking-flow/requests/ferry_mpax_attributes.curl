@@ -1,0 +1,19 @@
+curl --location 'http://10.166.1.220:9999/api/Ferry/v1/MpaxAttribute' \
+--header 'Content-Type: application/json' \
+--data '[
+    {
+        "bpId": 12547709,
+        "catCard": false,
+        "doj": "8-Jul-2025",
+        "dpId": 12547708,
+        "isBusPassOfflineCase": false,
+        "ismincust": false,
+        "isSingleLady": false,
+        "isSC": false,
+        "maxSeatFare": 100.0,
+        "opId": 32442,
+        "routeId": 12811708,
+        "seatMaxFare": 100.0,
+        "specialQuota": ""
+    }
+]'

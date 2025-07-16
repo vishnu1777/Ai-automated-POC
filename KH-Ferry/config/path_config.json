@@ -1,0 +1,6 @@
+{
+    "seatlayout": "/api/Bus/v2/SeatLayout/{inventory_data.routeId}/{doj}/{inventory_data.operatorId}",
+    "routeList": "/api/Bus/v3/routeList/{inventory_data.bpId}/{inventory_data.dpId}/{inventory_data.operatorId}/{doj}",
+    "busDetails": "/api/Bus/v4/Details/{inventory_data.bpId}/{inventory_data.dpId}/{inventory_data.routeId}/{doj}",
+    "payment": "/api/Payment/v1/{store_orderId.orderId}"
+}

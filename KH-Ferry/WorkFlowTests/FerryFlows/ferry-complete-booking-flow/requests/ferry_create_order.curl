@@ -1,0 +1,59 @@
+curl --location 'http://10.166.1.220:9999/api/Ferry/Order/v1/Create' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "items": [
+        {
+            "itemInfo": {
+                "oldTIN": "",
+                "journeyType": "RETURN",
+                "oldItemUuid": "",
+                "SelectedCurrency": "MYR",
+                "totalAmount": "",
+                "Trip": {
+                    "BoardingPointId": 12547709,
+                    "DateOfJourney": "8-Jul-2025",
+                    "dropLocation": "",
+                    "DroppingPointId": 12547708,
+                    "dstLocationId": "297415",
+                    "dstLocationName": "Batam",
+                    "FerryClass": "ECONOMY",
+                    "isFreeMealOpted": false,
+                    "IsReturn": true,
+                    "isbd": false,
+                    "OperatorId": 32442,
+                    "PassengerList": [
+                        {
+                            "IsPrimaryPassenger": true,
+                            "PaxList": {
+                                "22": "Male",
+                                "66": "india",
+                                "27": "rajat",
+                                "5": "rajat0096@gmail.com",
+                                "28": "aggarwal",
+                                "6": "609501478187",
+                                "7": "India",
+                                "8": "02/02/1994",
+                                "9": "02/02/2026",
+                                "10": "12345688"
+                            },
+                            "seatNumber": "1",
+                            "solarId": -1
+                        }
+                    ],
+                    "pickUpLocation": "",
+                    "policyId": 0,
+                    "rDateOfJourney": "10-Jul-2025",
+                    "RrouteId": 12794242,
+                    "RouteId": 12811708,
+                    "SelectedSeats": [
+                        "1"
+                    ],
+                    "srcLocationId": "311255",
+                    "srcLocationName": "Johor Bahru"
+                }
+            },
+            "itemType": "FERRY",
+            "journeyType": "RETURN"
+        }
+    ]
+}'

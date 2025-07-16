@@ -1,0 +1,13 @@
+FieldPath,IsNull,IsNotNull,GreaterThanZero,checkBoolTrue,checkBoolFalse,CheckNegative,InBetweenValue,IsInstance,Valuematch,checkLength,Type,ReadRow
+passengerDetails,,Yes,,,,,,,,,Yes,Yes
+contactDetails,,Yes,,,,,,,,,Yes,Yes
+mandatoryTravelGuideLines,,Yes,,,,,,,,,Yes,Yes
+passengerDetails.title,,Yes,,,,,,,,,Yes,Yes
+passengerDetails.passengerInfo,,Yes,,,,,,,,,Yes,Yes
+passengerDetails.passengerInfo[0].name,,Yes,,,,,,,,,Yes,Yes
+passengerDetails.passengerInfo[0].type,,Yes,,,,,,,,,Yes,Yes
+contactDetails.title,,Yes,,,,,,,,,Yes,Yes
+contactDetails.contactInfo,,Yes,,,,,,,,,Yes,Yes
+contactDetails.contactInfo[0].name,,Yes,,,,,,,,,Yes,Yes
+contactDetails.contactInfo[0].type,,Yes,,,,,,,,,Yes,Yes
+mandatoryTravelGuideLines.title,,Yes,,,,,,,,,Yes,Yes

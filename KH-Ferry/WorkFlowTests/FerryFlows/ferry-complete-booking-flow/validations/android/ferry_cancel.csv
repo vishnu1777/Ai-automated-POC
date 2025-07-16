@@ -1,0 +1,4 @@
+FieldPath,IsNull,IsNotNull,GreaterThanZero,checkBoolTrue,checkBoolFalse,CheckNegative,InBetweenValue,IsInstance,Valuematch,checkLength,Type,ReadRow
+Code,,Yes,,,,,,,,,Yes,Yes
+message,,Yes,,,,,,,,,Yes,Yes
+refundAmount,,Yes,,,,,,,,,Yes,Yes

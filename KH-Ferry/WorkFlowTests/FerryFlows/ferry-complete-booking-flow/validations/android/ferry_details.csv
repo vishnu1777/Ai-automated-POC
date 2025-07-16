@@ -1,0 +1,15 @@
+FieldPath,IsNull,IsNotNull,GreaterThanZero,checkBoolTrue,checkBoolFalse,CheckNegative,InBetweenValue,IsInstance,Valuematch,checkLength,Type,ReadRow
+BPLt,,Yes,,,,,,,,,Yes,Yes
+DPLt,,Yes,,,,,,,,,Yes,Yes
+BPLt[0].Id,,Yes,Yes,,,,,,,,Yes,Yes
+BPLt[0].name,,Yes,,,,,,,,,Yes,Yes
+BPLt[0].BpTm,,Yes,,,,,,,,,Yes,Yes
+BPLt[0].Address,,Yes,,,,,,,,,Yes,Yes
+DPLt[0].Id,,Yes,Yes,,,,,,,,Yes,Yes
+DPLt[0].name,,Yes,,,,,,,,,Yes,Yes
+DPLt[0].BpTm,,Yes,,,,,,,,,Yes,Yes
+DPLt[0].Address,,Yes,,,,,,,,,Yes,Yes
+services,,Yes,,,,,,,,,Yes,Yes
+services[0].operatorName,,Yes,,,,,,,,,Yes,Yes
+services[0].availableSeats,,Yes,Yes,,,,,,,,Yes,Yes
+services[0].totalRatings,,Yes,,,,,,,,,Yes,Yes

@@ -1,0 +1,6 @@
+FieldPath,IsNull,IsNotNull,GreaterThanZero,checkBoolTrue,checkBoolFalse,CheckNegative,InBetweenValue,IsInstance,Valuematch,checkLength,Type,ReadRow
+refundText,,Yes,,,,,,,,,Yes,Yes
+refundStates,,Yes,,,,,,,,,Yes,Yes
+refundItems,,Yes,,,,,,,,,Yes,Yes
+refundStates[0].msg,,Yes,,,,,,,,,Yes,Yes
+refundItems[0].itemType,,Yes,,,,,,,,,Yes,Yes

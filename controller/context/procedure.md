@@ -136,7 +136,7 @@ Create dependency.json as child configuration that merges with global_config.jso
 - Add conditional logic for this specific test case
 - Group paths by depth level
 
-Test scenario requirements: {SCENARIO_SPECIFIC_NEEDS}
+Test scenario requirements:     {SCENARIO_SPECIFIC_NEEDS}
 Parent configuration reference: global_config.json
 ```
 

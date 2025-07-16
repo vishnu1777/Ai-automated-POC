@@ -1,0 +1,22 @@
+curl --location 'http://10.166.1.220:9999/api/Ferry/Order/v1/Info' \
+--header 'Content-Type: application/json' \
+--data '{
+    "CID": 0,
+    "cardNo": "",
+    "IId": 0,
+    "isFirstInfoCall": true,
+    "isPaymentPageLaunch": true,
+    "IsWalletSelected": false,
+    "isrbDisc": false,
+    "OrderItemDetails": [
+        {
+            "isSelected": true,
+            "itemType": "FERRY",
+            "journeyType": "ONWARD",
+            "uuid": "c07d03773966e006044fc62201020200"
+        }
+    ],
+    "OrderUUId": "c07d00743966e006044fc62201010200",
+    "SId": 0,
+    "ServiceProviderId": 24243
+}'

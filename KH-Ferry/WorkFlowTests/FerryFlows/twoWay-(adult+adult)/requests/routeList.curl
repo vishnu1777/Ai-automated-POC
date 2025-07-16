@@ -1,0 +1,28 @@
+curl --location 'https://capi.redbus.com/api/Bus/v3/routeList/311255/297415/33143/2025-07-11?ferryClass=ECONOMY&rDoj=2025-07-12&rTrip=true' \
+--header 'Cookie: JSESSIONID=12pi46o2ruwwe15w6rzdxowuj7' \
+--header 'PigeonDID;' \
+--header 'DeviceId: 02caf180e98afaf8' \
+--header 'True-Client-IP: 106.216.225.144,163.116.214.42' \
+--header 'SourceApp;' \
+--header 'ExpVariantName: RED_PAY_MYS:V0,NEW_USER_ADDONS_UNCHECK:V0,IS_SRP_PERZ_SORT_ENABLED:false,SRP_MY_Rating_Color:V0,SRP_BUSSCORE_SD:V0,RG_MY_CustInfo_android:V0,BUS_PASS_SL_POPUP_DISMISS_AB:V0,IOS_ADDON_BOTTOM_SHEET:V0,config_key_2:false,MY_Ret_INCTEST:V0,SRP_RATING_COLOR_AB:V0,iOSAddOnBottomSheet:V0,RG_DS_pricing_MY:v1' \
+--header 'Language: en' \
+--header 'Currency: MYR' \
+--header 'OSVersion: 14' \
+--header 'regid;' \
+--header 'Country_Name: MYS' \
+--header 'UuidAtSRP: f23825e45bb547d9ad76962853e7d062' \
+--header 'SelectedCurrency: MYR' \
+--header 'Channel_Name: MOBILE_APP' \
+--header 'Google_Aid: 62daa5a8-524b-4699-a5af-606bf51da841' \
+--header 'os: Android' \
+--header 'appversion: 80.4.0-IB3 Dev' \
+--header 'auth_key: 487a342c-92f1-41ae-81fa-aaa5120f6bb3' \
+--header 'ThirdPartySalesChannel;' \
+--header 'AppVersionCode: 804000' \
+--header 'BusinessUnit: BUS' \
+--header 'Country: Malaysia' \
+--header 'AuthToken: dd740f3a-082e-4f42-93d0-6551ec00aa37,575bae35-9651-4d51-9f6b-483ceaf4b752,f3d9fdd2-aad1-47c8-aa75-192a4f8514f9,81ece8ac-80c4-46bd-bbe6-f8dcc69e4511' \
+--header 'auth_token: 57:3B:F6:F7:E1:54:05:34:A5:64:8E:FF:D2:65:6C:44:B6:12:BB:DC' \
+--header 'UserType: RETURNING' \
+--header 'MriSessionId: AM8072d0cc-ab86-3c39-aa46-56d298d06df7_AM1f5e8487-8018-3b82-a381-bb14491e8cc6' \
+--header 'Content-Type: application/json'

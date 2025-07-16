@@ -1,0 +1,12 @@
+FieldPath,IsNull,IsNotNull,GreaterThanZero,checkBoolTrue,checkBoolFalse,CheckNegative,InBetweenValue,IsInstance,Valuematch,checkLength,Type,ReadRow
+orderUuId,,Yes,,,,,,,,,Yes,Yes
+orderCreationTimeUTC,,Yes,,,,,,,,,Yes,Yes
+OfflineBlockDurationTime,,Yes,Yes,,,,,,,,Yes,Yes
+itemInfo,,Yes,,,,,,,,,Yes,Yes
+fareBreakUp,,Yes,,,,,,,,,Yes,Yes
+orderFareSplit,,Yes,,,,,,,,,Yes,Yes
+custInfo,,Yes,,,,,,,,,Yes,Yes
+itemInfo[0].uuid,,Yes,,,,,,,,,Yes,Yes
+itemInfo[0].travelsName,,Yes,,,,,,,,,Yes,Yes
+orderFareSplit.currencyType,,Yes,,,,,,,,,Yes,Yes
+custInfo.email,,Yes,,,,,,,,,Yes,Yes

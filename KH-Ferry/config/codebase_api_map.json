@@ -1,0 +1,48 @@
+{
+    "codebases": {
+        "ferry": [
+            "ferry_routes",
+            "ferry_details",
+            "ferry_seatlayout",
+            "ferry_mpax_attributes"
+        ],
+        "ferry_order": [
+            "ferry_create_order",
+            "ferry_order_info"
+        ],
+        "ferry_payment": [
+            "ferry_create_payment",
+            "ferry_payment_instruments"
+        ],
+        "ferry_ticket": [
+            "ferry_is_cancellable",
+            "ferry_check_cancel",
+            "ferry_cancel",
+            "ferry_refund_status",
+            "ferry_ticket_info"
+        ],
+        "pivot": [
+            "seatlayout",
+            "createorder",
+            "orderinfo",
+            "ticketv2info",
+            "refundstatus",
+            "v2iscancellable",
+            "checkcancel"
+        ],
+        "search": [
+            "routes",
+            "oi",
+            "routeList",
+            "busDetails"
+        ],
+        "core": [
+            "payment",
+            "v1cancel"
+        ],
+        "neon": [
+            "neon_users_pi_mapping",
+            "neon-prod"
+        ]
+    }
+}

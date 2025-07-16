@@ -52,7 +52,7 @@ Maps APIs to their respective codebases. The codebases listed here directly corr
 **Important**: Each codebase key (pivot, search, core, neon) must have a corresponding entry in the `conditional_env_switch` section of env.json for environment switching to work properly.
 
 ##### env.json
-Environment configurations with base URLs. **CRITICAL**: The environments section remains identical across all regions, only `conditional_env_switch` varies:
+Environment configurations with base URLs. **CRITICAL**: The environments section remains identical across all regions,strictly only `conditional_env_switch` varies:
 ```json
 {
   "environments": {
@@ -74,6 +74,36 @@ Environment configurations with base URLs. **CRITICAL**: The environments sectio
       "code_base": "search",
       "base_url": "https://capirelease.redbus.com"
     }
+  },
+  "date": {
+    "format": "%Y-%m-%d",
+    "default": 0,
+    "custom": 5
+  },
+  "reschedule_date": {
+    "format": "%Y-%m-%d",
+    "default": 10,
+    "custom": 10
+  },
+  "channels": {
+    "mweb": false,
+    "web": false,
+    "android": true,
+    "ios": false,
+    "android-newuser": false
+  },
+  "enable_schema": false,
+  "legacy_test_enabled": true,
+  "active_language": "en",
+  "modify_request": true,
+  "enable_ai_test_generation": true,
+  "online_payment": {
+    "enabled": false,
+    "use": "CC",
+    "PI_AVAILABLE": [
+      "CC",
+      "DC"
+    ]
   }
 }
 ```

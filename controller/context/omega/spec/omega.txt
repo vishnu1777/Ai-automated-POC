@@ -1,0 +1,1479 @@
+One way Search
+API: 
+/ferry/search/192997/297414/2025-07-10?type=ferry&isroundtrip=false
+Method: GET
+
+{
+   "oopsMsg": "",
+   "SrcCountry": "Malaysia",
+   "SearchResponse": [
+       {
+           "isTwoTxn": false,
+           "avServices": 4,
+           "firstferry": "07:30",
+           "cancellationPolicy": "0:24:100:0;24:-1:0:0",
+    "reschedulePolicy": "0:24:100:0;24:-1:0:0",
+           "param42": {
+               "persuasion": "{4221:{},578:{},48:{},3:{},14:{}}",
+               "open_gate_time": "",
+               "min_adult_age": 12,
+               "max_infant_age": 1,
+               "max_child_age": 11,
+               "close_gate_time": "",
+               "LocationSearchParams": {
+                   "sourceBp": "Puteri Harbour International Ferry Terminal",
+                   "isExactMatch": true,
+                   "dpId": 5353280,
+                   "destinationDp": "Harbour Bay Ferry Terminal",
+                   "bpId": 5353279
+               }
+           },
+           "dpList": [
+               {
+                   "vBpName": "Harbour Bay Ferry Terminal",
+                   "time": "2025-07-10 12:30:00",
+                   "name": "Harbour Bay Ferry Terminal",
+                   "longitude": "103.95",
+                   "latitude": "1.16",
+                   "landmark": "Harbour Bay Ferry Terminal",
+                   "contactNumber": "+628117000566",
+                   "caddress": "Batam City, Riau Islands 29444, Indonesia",
+                   "bpdptime": 750,
+                   "bpIdentifier": "221468",
+                   "bpId": 5353280,
+                   "address": "Batam City, Riau Islands 29444, Indonesia"
+               }
+           ],
+           "lastUpdated": "",
+           "avSeats": 75,
+           "amenties": "4,7,8,26,23,35,49,80,81,85,89,84,82,62,47,33,27,22,24,18",
+           "arrTime": "2025-07-10 11:30:00",
+           "maxSeatsPerTransaction": 10,
+           "ferryType": "",
+           "timeZone": "UTC+08:00",
+           "routeId": 8376216,
+           "sourceId": 192997,
+           "vendorId": 25692,
+           "fareList": [
+               {
+                   "vendorDiscount": 0.0,
+                   "tax": 0.0,
+                   "surCharge": 0.0,
+                   "srtFee": 0.0,
+                   "serviceCharge": 0.0,
+                   "seatType": "Seater",
+                   "roundTripInfantFare": 0.0,
+                   "roundTripChildFare": 135.0,
+                   "roundTripAdultFare": 195.0,
+                   "passengerDepartureFee": 0.0,
+                   "net": 0.0,
+                   "markUp": 0.0,
+                   "infantFare": 0.0,
+                   "ferryClass": "ECONOMY",
+                   "currencyType": "MYR",
+                   "confirmationFee": 0.0,
+                   "childFare": 95.0,
+                   "batamTerminalFee": 0.0,
+                   "basicFare": 125.0,
+                   "baseInfantPrice": 0.0,
+                   "baseChildPrice": 95.0,
+                   "amount": 125.0
+               }
+           ],
+           "destinationId": 297414,
+           "isFerryExact": true,
+           "noReview": "71",
+           "depTimeZone": "UTC+08:00",
+           "arrTimeZone": "UTC+07:00",
+           "serviceId": "6",
+           "vendorAutoSeatLayout": true,
+           "serviceName": "",
+           "notes": "",
+           "busTypeId": 1384,
+           "lastferry": "18:30",
+           "busTag": "ENABLED",
+           "journeyDuration": 90,
+           "bpList": [
+               {
+                   "vBpName": "Puteri Harbour International Ferry Terminal",
+                   "time": "2025-07-10 11:00:00",
+                   "name": "Puteri Harbour International Ferry Terminal",
+                   "longitude": "103.82",
+                   "latitude": "1.35",
+                   "landmark": "Puteri Harbour Ferry Terminal Departure Hall",
+                   "contactNumber": "+601126167080",
+                   "caddress": "Lebuh Bahtera, Kota Iskandar, 79100 Iskandar Puteri",
+                   "bpdptime": 660,
+                   "bpIdentifier": "297239",
+                   "bpId": 5353279,
+                   "address": "Lebuh Bahtera, Kota Iskandar, 79100 Iskandar"
+               }
+           ],
+           "depTime": "2025-07-10 11:00:00",
+           "travelsName": "Putri Anggreni",
+           "destinationName": "Batam",
+           "vehicleType": "FERRY",
+           "rbPrefCode": "-1",
+           "sourceName": "Johor Bahru",
+           "rating": 4.652340000000001,
+	    "routeList": 
+[
+  {
+    "routeid": 8376224,
+ 		    "deptime": "2025-07-10 07:30:00",
+		    "avSeats": 75
+  },
+  {
+    "routeid": 8376216,
+ 		    "deptime": "2025-07-10 07:30:00",
+		    "avSeats": 75
+  }
+],
+       }      
+   ],
+   "DesCountry": "Indonesia"
+}
+
+Two way Search
+API: /ferry/search/192997/297414/2025-07-10?type=ferry&isroundtrip=true&returndoj=2025-07-20
+Method: GET
+{
+   "oopsMsg": "",
+   "SrcCountry": "Malaysia",
+   "SearchResponse": [
+       {
+           "avServices": 2,
+           "firstferry": "08:00",
+           "cancellationPolicy": "",
+     "reschedulePolicy": "0:24:100:0;24:-1:0:0",
+            "param42": {
+               "persuasion": "",
+               "open_gate_time": "",
+               "min_adult_age": 12,
+               "max_infant_age": 1,
+               "max_child_age": 11,
+               "close_gate_time": "",
+               "LocationSearchParams": {
+                   "sourceBp": "Mersing Jetty",
+                   "isExactMatch": true,
+                   "dpId": 3207374,
+                   "destinationDp": "Tioman Island Ferry Terminal",
+                   "bpId": 3207373
+               }
+           },
+           "dpList": [
+               {
+                   "vBpName": "Pulau Tioman",
+                   "time": "2025-07-08 10:30:00",
+                   "name": "Tioman Island Ferry Terminal",
+                   "longitude": "104.1582809",
+                   "latitude": "2.8170789",
+                   "landmark": "",
+                   "contactNumber": "",
+                   "caddress": "Pulau Tioman",
+                   "bpdptime": -1,
+                   "bpIdentifier": "221430",
+                   "bpId": 3207374,
+                   "address": "Pulau Tioman"
+               }
+           ],
+           "lastUpdated": "",
+           "avSeats": 5,
+           "amenties": "3,8,23,26,29,35,49,81,85",
+           "arrTime": "2025-07-08 10:30:00",
+           "maxSeatsPerTransaction": 10,
+           "ferryType": "",
+           "timeZone": "UTC+08:00",
+           "routeId": 12764556,
+           "sourceId": 193166,
+           "vendorId": 24243,
+           "fareList": [
+               {
+                   "vendorDiscount": 0.0,
+                   "tax": 0.0,
+                   "surCharge": 0.0,
+                   "srtFee": 0.0,
+                   "serviceCharge": 0.0,
+                   "seatType": "Seater",
+                   "roundTripInfantFare": 0.0,
+                   "roundTripChildFare": 110.0,
+                   "roundTripAdultFare": 120.0,
+                   "passengerDepartureFee": 0.0,
+                   "net": 0.0,
+                   "markUp": 0.0,
+                   "infantFare": 0.0,
+                   "ferryClass": "ECONOMY",
+                   "currencyType": "MYR",
+                   "confirmationFee": 0.0,
+                   "childFare": 55.0,
+                   "batamTerminalFee": 0.0,
+                   "basicFare": 60.0,
+                   "baseInfantPrice": 0.0,
+                   "baseChildPrice": 55.0,
+                   "amount": 60.0
+               }
+           ],
+           "destinationId": 205108,
+           "returnfirstferry": "07:00",
+           "isFerryExact": true,
+           "noReview": "0",
+           "depTimeZone": "UTC+08:00",
+           "returnDpList": [
+               {
+                   "vBpName": "Mersing Jetty",
+                   "time": "2025-07-09 09:30:00",
+                   "name": "Mersing Jetty",
+                   "longitude": "103.8361151",
+                   "latitude": "2.430917",
+                   "landmark": "",
+                   "contactNumber": "",
+                   "caddress": "Mersing Jetty",
+                   "bpdptime": -1,
+                   "bpIdentifier": "221506",
+                   "bpId": 3207373,
+                   "address": "Mersing Jetty"
+               }
+           ],
+           "arrTimeZone": "UTC+08:00",
+           "serviceId": "8136",
+           "vendorAutoSeatLayout": true,
+           "serviceName": "8136",
+           "notes": "",
+           "busTypeId": 1384,
+           "lastferry": "10:00",
+           "returnfareList": [
+               {
+                   "vendorDiscount": 0.0,
+                   "tax": 0.0,
+                   "surCharge": 0.0,
+                   "srtFee": 0.0,
+                   "serviceCharge": 0.0,
+                   "seatType": "Seater",
+                   "roundTripInfantFare": 0.0,
+                   "roundTripChildFare": 110.0,
+                   "roundTripAdultFare": 120.0,
+                   "passengerDepartureFee": 0.0,
+                   "net": 0.0,
+                   "markUp": 0.0,
+                   "infantFare": 0.0,
+                   "ferryClass": "ECONOMY",
+                   "currencyType": "MYR",
+                   "confirmationFee": 0.0,
+                   "childFare": 55.0,
+                   "batamTerminalFee": 0.0,
+                   "basicFare": 60.0,
+                   "baseInfantPrice": 0.0,
+                   "baseChildPrice": 55.0,
+                   "amount": 60.0
+               }
+           ],
+           "returnBpList": [
+               {
+                   "vBpName": "Pulau Tioman",
+                   "time": "2025-07-09 07:00:00",
+                   "name": "Tioman Island Ferry Terminal",
+                   "longitude": "104.1582809",
+                   "latitude": "2.8170789",
+                   "landmark": "",
+                   "contactNumber": "",
+                   "caddress": "Pulau Tioman",
+                   "bpdptime": 420,
+                   "bpIdentifier": "221430",
+                   "bpId": 3207374,
+                   "address": "Pulau Tioman"
+               }
+           ],
+           "busTag": "ENABLED",
+           "journeyDuration": 150,
+           "bpList": [
+               {
+                   "vBpName": "Mersing Jetty",
+                   "time": "2025-07-08 08:00:00",
+                   "name": "Mersing Jetty",
+                   "longitude": "103.8361151",
+                   "latitude": "2.430917",
+                   "landmark": "",
+                   "contactNumber": "",
+                   "caddress": "Mersing Jetty",
+                   "bpdptime": 480,
+                   "bpIdentifier": "221506",
+                   "bpId": 3207373,
+                   "address": "Mersing Jetty"
+               }
+           ],
+           "depTime": "2025-07-08 08:00:00",
+           "travelsName": "Blue water Ferry",
+           "returnAvServices": 2,
+           "destinationName": "Tioman Island",
+           "vehicleType": "FERRY",
+           "rbPrefCode": "-1",
+           "returnlastferry": "09:00",
+           "sourceName": "Mersing",
+           "rating": 3.9322033898305087,
+	    "routeList": 
+[
+  {
+    "routeid": 8376224,
+ 		    "deptime": "2025-07-10 07:30:00",
+		    "avSeats": 75
+  },
+  {
+    "routeid": 8376216,
+ 		    "deptime": "2025-07-10 08:30:00",
+		    "avSeats": 75
+  }
+],
+    "routeListRet": 
+[
+  {
+    "Routeid": 8376221,
+ 		    "deptime": "2025-07-12 07:30:00",
+		    "avSeats": 75
+  },
+  {
+    "Routeid": 8376214,
+ 		    "deptime": "2025-07-12 08:30:00",
+		    "avSeats": 50
+  }
+]
+       }
+   ],
+   "DesCountry": "Malaysia"
+}
+
+
+ On way Route List
+API: /IASPublic/getRouteLists/25692/297239/221468/2025-07-10?type=ferry&isroundtrip=false
+Method: GET
+{
+   "ReturnResponse": [],
+   "OnwardResponse": [
+       {
+           "vehicleType": "FERRY",
+           "travelTime": "1h 30min",
+           "routeid": 8376224,
+           "farelist": [
+               {
+                   "vendorDiscount": 0.0,
+                   "tax": 0.0,
+                   "surCharge": 0.0,
+                   "srtFee": 0.0,
+                   "serviceCharge": 0.0,
+                   "seatType": "Seater",
+                   "roundTripInfantFare": 0.0,
+                   "roundTripChildFare": 135.0,
+                   "roundTripAdultFare": 195.0,
+                   "passengerDepartureFee": 0.0,
+                   "net": 0.0,
+                   "markUp": 0.0,
+                   "infantFare": 0.0,
+                   "ferryClass": "ECONOMY",
+                   "currencyType": "MYR",
+                   "confirmationFee": 0.0,
+                   "childFare": 95.0,
+                   "batamTerminalFee": 0.0,
+                   "basicFare": 125.0,
+                   "baseInfantPrice": 0.0,
+                   "baseChildPrice": 95.0,
+                   "amount": 125.0
+               }
+           ],
+           "deptime": "2025-07-10 07:30:00",
+           "depTimeZone": "UTC+08:00",
+           "depCountry": "Malaysia",
+           "avSeats": 75,
+           "arrtime": "2025-07-10 08:00:00",
+           "arrTimeZone": "UTC+07:00",
+           "arrLocalTime": "2025-07-10 07:00:00",
+           "arrCountry": "Indonesia"
+       },
+       {
+           "vehicleType": "FERRY",
+           "travelTime": "1h 30min",
+           "routeid": 8376216,
+           "farelist": [
+               {
+                   "vendorDiscount": 0.0,
+                   "tollFee": 0.0,
+                   "tax": 0.0,
+                   "surCharge": 0.0,
+                   "srtFee": 0.0,
+                   "serviceCharge": 0.0,
+                   "seatType": "Seater",
+                   "roundTripInfantFare": 0.0,
+                   "roundTripChildFare": 135.0,
+                   "roundTripAdultFare": 195.0,
+                   "passengerDepartureFee": 0.0,
+                   "net": 0.0,
+                   "markUp": 0.0,
+                   "infantFare": 0.0,
+                   "ferryClass": "ECONOMY",
+                   "currencyType": "MYR",
+                   "confirmationFee": 0.0,
+                   "childFare": 95.0,
+                   "batamTerminalFee": 0.0,
+                   "basicFare": 125.0,
+                   "baseInfantPrice": 0.0,
+                   "baseChildPrice": 95.0,
+                   "amount": 125.0
+               }
+           ],
+           "deptime": "2025-07-10 11:00:00",
+           "depTimeZone": "UTC+08:00",
+           "depCountry": "Malaysia",
+           "avSeats": 75,
+           "arrtime": "2025-07-10 11:30:00",
+           "arrTimeZone": "UTC+07:00",
+           "arrLocalTime": "2025-07-10 10:30:00",
+           "arrCountry": "Indonesia"
+       },
+       {
+           "vehicleType": "FERRY",
+           "travelTime": "1h 30min",
+           "routeid": 8376218,
+           "isTwoTxn": false,
+           "isRtDiscount": false,
+           "farelist": [
+               {
+                   "vendorDiscount": 0.0,
+                   "tax": 0.0,
+                   "surCharge": 0.0,
+                   "srtFee": 0.0,
+                   "serviceCharge": 0.0,
+                   "seatType": "Seater",
+                   "roundTripInfantFare": 0.0,
+                   "roundTripChildFare": 135.0,
+                   "roundTripAdultFare": 195.0,
+                   "passengerDepartureFee": 0.0,
+                   "net": 0.0,
+                   "markUp": 0.0,
+                   "infantFare": 0.0,
+                   "ferryClass": "ECONOMY",
+                   "currencyType": "MYR",
+                   "confirmationFee": 0.0,
+                   "childFare": 95.0,
+                   "batamTerminalFee": 0.0,
+                   "basicFare": 125.0,
+                   "baseInfantPrice": 0.0,
+                   "baseChildPrice": 95.0,
+                   "amount": 125.0
+               }
+           ],
+           "deptime": "2025-07-10 18:30:00",
+           "depTimeZone": "UTC+08:00",
+           "depCountry": "Malaysia",
+           "avSeats": 75,
+           "arrtime": "2025-07-10 19:00:00",
+           "arrTimeZone": "UTC+07:00",
+           "arrLocalTime": "2025-07-10 18:00:00",
+           "arrCountry": "Indonesia"
+       }
+   ]
+}
+
+RoundTrip RouteList Ferry
+API:IASPublic/getRouteLists/25692/297239/221468/2025-07-10?type=ferry&isroundtrip=true&returndoj=2025-07-11
+Method: GET
+{
+   "ReturnResponse": [
+       {
+           "vehicleType": "FERRY",
+           "travelTime": "1h 30min",
+           "routeid": 8376215,
+           "farelist": [
+               {
+                   "vendorDiscount": 0.0,
+                   "tax": 0.0,
+                   "surCharge": 0.0,
+                   "srtFee": 0.0,
+                   "serviceCharge": 0.0,
+                   "seatType": "Seater",
+                   "roundTripInfantFare": 0.0,
+                   "roundTripChildFare": 135.0,
+                   "roundTripAdultFare": 195.0,
+                   "passengerDepartureFee": 0.0,
+                   "net": 0.0,
+                   "markUp": 0.0,
+                   "infantFare": 0.0,
+                   "ferryClass": "ECONOMY",
+                   "currencyType": "MYR",
+                   "confirmationFee": 0.0,
+                   "childFare": 95.0,
+                   "batamTerminalFee": 0.0,
+                   "basicFare": 125.0,
+                   "baseInfantPrice": 0.0,
+                   "baseChildPrice": 95.0,
+                   "amount": 125.0
+               }
+           ],
+           "deptime": "2025-07-11 07:15:00",
+           "depTimeZone": "UTC+07:00",
+           "depCountry": "Indonesia",
+           "avSeats": 75,
+           "arrtime": "2025-07-11 09:45:00",
+           "arrTimeZone": "UTC+08:00",
+           "arrLocalTime": "2025-07-11 10:45:00",
+           "arrCountry": "Malaysia"
+       },
+       {
+           "vehicleType": "FERRY",
+           "travelTime": "1h 30min",
+           "routeid": 8376220,
+           "farelist": [
+               {
+                   "vendorDiscount": 0.0,
+                   "tax": 0.0,
+                   "surCharge": 0.0,
+                   "srtFee": 0.0,
+                   "serviceCharge": 0.0,
+                   "seatType": "Seater",
+                   "roundTripInfantFare": 0.0,
+                   "roundTripChildFare": 135.0,
+                   "roundTripAdultFare": 195.0,
+                   "passengerDepartureFee": 0.0,
+                   "net": 0.0,
+                   "markUp": 0.0,
+                   "infantFare": 0.0,
+                   "ferryClass": "ECONOMY",
+                   "currencyType": "MYR",
+                   "confirmationFee": 0.0,
+                   "concession": 0.0,
+                   "childFare": 95.0,
+                   "batamTerminalFee": 0.0,
+                   "basicFare": 125.0,
+                   "baseInfantPrice": 0.0,
+                   "baseChildPrice": 95.0,
+                   "amount": 125.0
+               }
+           ],
+           "deptime": "2025-07-11 13:45:00",
+           "depTimeZone": "UTC+07:00",
+           "depCountry": "Indonesia",
+           "avSeats": 75,
+           "arrtime": "2025-07-11 16:15:00",
+           "arrTimeZone": "UTC+08:00",
+           "arrLocalTime": "2025-07-11 17:15:00",
+           "arrCountry": "Malaysia"
+       }
+   ],
+   "OnwardResponse": [
+       {
+           "vehicleType": "FERRY",
+           "travelTime": "1h 30min",
+           "routeid": 8376224,
+           "farelist": [
+               {
+                   "vendorDiscount": 0.0,
+                   "tax": 0.0,
+                   "surCharge": 0.0,
+                   "srtFee": 0.0,
+                   "serviceCharge": 0.0,
+                   "seatType": "Seater",
+                   "roundTripInfantFare": 0.0,
+                   "roundTripChildFare": 135.0,
+                   "roundTripAdultFare": 195.0,
+                   "passengerDepartureFee": 0.0,
+                   "net": 0.0,
+                   "markUp": 0.0,
+                   "infantFare": 0.0,
+                   "ferryClass": "ECONOMY",
+                   "currencyType": "MYR",
+                   "confirmationFee": 0.0,
+                   "childFare": 95.0,
+                   "batamTerminalFee": 0.0,
+                   "basicFare": 125.0,
+                   "baseInfantPrice": 0.0,
+                   "baseChildPrice": 95.0,
+                   "amount": 125.0
+               }
+           ],
+           "deptime": "2025-07-10 07:30:00",
+           "depTimeZone": "UTC+08:00",
+           "depCountry": "Malaysia",
+           "avSeats": 75,
+           "arrtime": "2025-07-10 08:00:00",
+           "arrTimeZone": "UTC+07:00",
+           "arrLocalTime": "2025-07-10 07:00:00",
+           "arrCountry": "Indonesia"
+       },
+      {
+           "vehicleType": "FERRY",
+           "travelTime": "1h 30min",
+           "routeid": 8376218,
+           "farelist": [
+               {
+                   "vendorDiscount": 0.0,
+                   "tax": 0.0,
+                   "surCharge": 0.0,
+                   "srtFee": 0.0,
+                   "serviceCharge": 0.0,
+                   "seatType": "Seater",
+                   "roundTripInfantFare": 0.0,
+                   "roundTripChildFare": 135.0,
+                   "roundTripAdultFare": 195.0,
+                   "passengerDepartureFee": 0.0,
+                   "net": 0.0,
+                   "markUp": 0.0,
+                   "infantFare": 0.0,
+                   "ferryClass": "ECONOMY",
+                   "currencyType": "MYR",
+                   "confirmationFee": 0.0,
+                   "childFare": 95.0,
+                   "batamTerminalFee": 0.0,
+                   "basicFare": 125.0,
+                   "baseInfantPrice": 0.0,
+                   "baseChildPrice": 95.0,
+                   "amount": 125.0
+               }
+           ],
+           "deptime": "2025-07-10 18:30:00",
+           "depTimeZone": "UTC+08:00",
+           "depCountry": "Malaysia",
+           "avSeats": 75,
+           "arrtime": "2025-07-10 19:00:00",
+           "arrTimeZone": "UTC+07:00",
+           "arrLocalTime": "2025-07-10 18:00:00",
+           "arrCountry": "Indonesia"
+       }
+   ]
+}
+Realtime/Cache SL/ Bus Details
+API: ferry/sl/8376215/2025-07-10
+Method: GET
+{
+   "isRescheduleableFromApi": true,
+   "cancellationPolicy": "0:24:100:0;24:-1:0:0",
+   "reschedulePolicy": "0:24:100:0;24:-1:0:0",
+   "param42": {
+       "restStopList": [],
+       "persuasion": "{4221:{},578:{}}",
+       "min_senior_age": 60,
+       "mim": false,
+       "max_child_age": 11,
+       "mandateFields": {
+           "OR": [
+               {
+                   "2": [
+                       23,
+                       22
+                   ]
+               }
+           ],
+           "AND": [
+               4,
+               5,
+               6,
+               7,
+               66,
+               8,
+               9,
+               10
+           ]
+       },
+       "isRestStop": 0,
+       "ageParams": {
+           "min_child_age": 0,
+           "max_child_age": 11
+       },
+       "ServiceNotes": {
+           "TAXPOL": "1",
+           "CHILD": "1",
+           "CBTP": "1"
+       }
+   },
+  "dpList": [
+       {
+           "vBpName": "Puteri Harbour International Ferry Terminal",
+           "time": "2025-07-10 08:45:00",
+           "name": "Puteri Harbour International Ferry Terminal",
+           "longitude": "103.82",
+           "latitude": "1.35",
+           "landmark": "Puteri Harbour Ferry Terminal Departure Hall",
+           "contactNumber": "+601126167080",
+           "caddress": "Lebuh Bahtera, Kota Iskandar, 79100 Iskandar Puteri, Johor",
+           "bpKey": "",
+           "bpIdentifier": "297239",
+           "bpId": 5353232,
+           "bpAmenities": "",
+           "address": "Lebuh Bahtera, Kota Iskandar, 79100 Iskandar Puteri, Johor"
+       }
+   ],
+   "lastUpdated": "2025-07-07 12:31:05",
+   "avSeats": 75,
+   "rp": 4.0,
+   "journeyDurationInMin": 90,
+   "totalSeats": 0,
+   "isSeater": true,
+   "amenties": "4,7,8,26,23,35,49,80,81,85,89,84,82,62,47,33,27,22,24,18",
+   "arrTime": "2025-07-10 09:45:00",
+   "maxSeatsPerTransaction": 10,
+   "ferryType": "Ferry",
+   "timeZone": "UTC+08:00",
+   "isMpaxEnabled": true,
+   "routeId": 8376215,
+   "isAc": true,
+   "isCancellableFromApi": true,
+   "gds": "RedBus.Vendor.BitlaIntlFerry",
+   "vendorAvailableSeats": 75,
+   "arrLocalTime": "2025-07-10 10:45:00",
+   "slId": 172690,
+   "sourceId": 297414,
+   "vendorId": 25692,
+   "sourceState": "Riau",
+   "fareList": [
+       {
+           "vendorDiscount": 0.0,
+           "tax": 0.0,
+           "surCharge": 0.0,
+           "srtFee": 0.0,
+           "serviceCharge": 0.0,
+           "seatType": "Seater",
+           "roundTripInfantFare": 0.0,
+           "roundTripChildFare": 135.0,
+           "roundTripAdultFare": 195.0,
+           "passengerDepartureFee": 0.0,
+           "net": 125.0,
+           "markUp": 0.0,
+           "infantFare": 0.0,
+           "ferryClass": "ECONOMY",
+           "currencyType": "MYR",
+           "confirmationFee": 0.0,
+           "childFare": 95.0,
+           "batamTerminalFee": 0.0,
+           "basicFare": 125.0,
+           "baseInfantPrice": 0.0,
+           "baseChildPrice": 95.0,
+           "amount": 125.0
+       }
+   ],
+   "destinationId": 192997,
+   "jprm": {
+       "journeyId": "8539407",
+       "ClParam3": "",
+       "ClParam2": "",
+       "ClParam1": ""
+   },
+   "noReview": "0",
+   "seatStatus": [],
+   "depTimeZone": "UTC+07:00",
+   "firstBpTime": "2025-07-10 07:15:00",
+   "arrTimeZone": "UTC+08:00",
+   "destCountry": "Malaysia",
+   "serviceId": "1",
+   "vendorAutoSeatLayout": true,
+   "serviceName": "",
+   "isSoldout": false,
+   "notes": "",
+   "destinationState": "Johor Bharu",
+   "busTypeId": 1384,
+   "isSleeper": false,
+   "busTag": "ENABLED",
+   "bpList": [
+       {
+           "vBpName": "Harbour Bay Ferry Terminal",
+           "time": "2025-07-10 07:15:00",
+           "name": "Harbour Bay Ferry Terminal",
+           "longitude": "103.95",
+           "latitude": "1.16",
+           "landmark": "Harbour Bay Ferry Terminal",
+           "contactNumber": "+628117000566",
+           "caddress": "Batam City, Riau Islands 29444, Indonesia",
+           "bpdptime": 435,
+           "bpKey": "",
+           "bpIdentifier": "221468",
+           "bpId": 5353231,
+           "bpAmenities": "",
+           "boardingPassEnabled": false,
+           "address": "Batam City, Riau Islands 29444, Indonesia"
+       }
+   ],
+   "depTime": "2025-07-10 07:15:00",
+   "travelsName": "Putri Anggreni",
+   "isBoardingPass": false,
+   "subbustype": "",
+   "isAggregator": 2,
+   "srcCountry": "Indonesia",
+   "destinationName": "Johor Bahru",
+   "vehicleType": "FERRY",
+   "rbPrefCode": "0.23#0",
+   "avWindowSeats": 0,
+   "sourceName": "Batam",
+   "isOfferBus": false,
+   "rating": 3.8235294117647056,
+   "operatorDetails":{
+	"contact": [8966081981, 9827369798],
+	"Email": ["ntravels@gmail.com", "nstravels@gmail.com"]
+}
+}
+
+One-Way Tentative Booking
+API: /ferry/tentativebooking?type=ferry&isroundtrip=false
+Method: POST
+
+
+RequestBody -
+
+
+{
+   "type": 1,
+   "bookingcType": "RB_WEB_DIRECT",
+   "userName": "RBTST",
+   "passWord": "rb123",
+   "noofPassengers": 1,
+   "clientIp": "10.5.30.215",
+   "isAdTxn": false,
+   "doesSeatBlock": true,
+   "txnDetails": [
+       {
+           "UuId": "eabdcc533937e006d3b2c8ba02020200",
+           "routeID": 12508515,
+           "returnrouteID": 0,
+           "OperatorId": "33143",
+           "bP": "12552480",
+           "dP": "12552484",
+           "doj": "2025-07-08",
+           "returndoj": "",
+           "tempPNR": null,
+           "totalFare": {
+               "opeartorOffer": 0,
+               "basicFare": 0,
+               "srtFee": 0,
+               "currencyType": null,
+               "seatType": null,
+               "count": 0,
+               "childFare": 0,
+               "amount": 20.8,
+               "ferryClass": null,
+               "convenienceFee": 0,
+               "roundTripAdultFare": 0,
+               "surCharge": 0,
+               "baseChildPrice": 0,
+               "confirmationFee": 0,
+               "sType": null,
+               "seasonalMarkUp": 0,
+               "roundTripChildFare": 0,
+               "markUp": 0,
+               "net": 20.8,
+               "passengerDepartureFee": 0,
+               "cabinType": null,
+               "batamTerminalFee": 0,
+               "tax": 0,
+               "serviceCharge": 0
+           },
+           "passengerDetails": [
+               {
+                   "state": null,
+                   "name": "Hayden Elizabeth Brennen",
+                   "srCitiZen": "",
+                   "email": "noemail@redbus.com",
+                   "country": null,
+                   "isPrimary": true,
+                   "issuingAuthority": "Passport No",
+                   "mobileNo": "0123456789",
+                   "redDeals": "",
+                   "alternateNumber": "0123456789",
+                   "seatName": "1",
+                   "dateOfBirth": "1999-12-31",
+                   "age": 25,
+                   "sType": null,
+                   "idProof": "XOXOXO",
+                   "seatFare": 68.59,
+                   "idProofType": "Passport No",
+                   "passengerBookingParams": [
+                       {
+                           "10": "RB12345"
+                       },
+                       {
+                           "7": "Cambodia"
+                       },
+                       {
+                           "4": "Hayden Elizabeth Brennen"
+                       }
+                   ],
+                   "title": "Ms",
+                   "gender": 0
+               }
+           ],
+           "journeytype": "return",
+           "isStreakOptin": false
+       }
+   ]
+}
+
+
+
+
+
+
+
+
+Response -
+
+
+{
+   "txnID": "d5121439-216a-4d94-088e-08ddbc3d3ff7",
+   "totalFare": 37.5,
+   "tentativeExpiresAt": 1751851842,
+   "tempBookingKey": "RB_MOBILE_WEB::14014814739397354|12751446|2025-08-20",
+   "routeId": 12751446,
+   "respCode": "SUCCESS",
+   "integrationType": "SindoFerryNew",
+   "errorCode": "SUCCESS",
+   "commonFrBrkUp": {
+       "totalFare": 37.5,
+       "respCode": "SUCCESS",
+       "commonFrBreakUp": {
+           "rtInformation": {
+               "serviceNo": "",
+               "noOfchilds": 0,
+               "noOfadults": 1,
+               "journeyDateStr": "2025-08-20",
+               "bookingId": "d5121439-216a-4d94-088e-08ddbc3d3ff7",
+               "boardingPoint": "SKP"
+           },
+           "paxArr": {
+               "paxArr": [
+                   {
+                       "paxStNo": "1",
+                       "paxName": "Hayden Elizabeth Brennen",
+                       "paxAge": 25,
+                       "customerPriceBreakUp": {
+                           "customerPriceBreakUp": [
+                               {
+                                   "value": 17.5,
+                                   "type": "NON_DISCOUNT",
+                                   "refundableValue": 0,
+                                   "componentName": "BASIC_FARE",
+				        "displayName": "BASIC_FARE",
+                                   "cancellationHandling": "CANCELLATION_POLICY"
+                               },
+                               {
+                                   "value": 2.0,
+                                   "type": "NON_DISCOUNT",
+                                   "refundableValue": 0,
+                                   "componentName": "ConvenienceFee",
+					  "displayName": "ConvenienceFee",
+                                   "cancellationHandling": "CANCELLATION_POLICY"
+                               },
+                               {
+                                   "value": 8.0,
+                                   "type": "NON_DISCOUNT",
+                                   "refundableValue": 0,
+                                   "componentName": "surCharge",
+					  "displayName": "surCharge",
+                                   "cancellationHandling": "CANCELLATION_POLICY"
+                               },
+                               {
+                                   "value": 10.0,
+                                   "type": "NON_DISCOUNT",
+                                   "refundableValue": 0,
+                                   "componentName": "batamTerminalFee",
+					  "displayName": "TERMINAL_FEE",
+                                   "cancellationHandling": "CANCELLATION_POLICY"
+                               },
+                               {
+                                   "value": 37.5,
+                                   "type": "NON_DISCOUNT",
+                                   "refundableValue": 0,
+                                   "componentName": "TOTAL_FARE",
+					  "displayName": "TOTAL_FARE",
+                                   "cancellationHandling": "CANCELLATION_POLICY"
+                               }
+                           ]
+                       }
+                   }
+               ]
+           }
+       }
+   },
+   "commission": 0.0,
+   "commPerCentage": 0.0,
+   "blockTime": 10,
+   "SourceId": 297414,
+   "Param42": {},
+   "DestId": 192939
+}
+
+
+One Way Confirm Booking
+API: ferry/confirmbooking?type=ferry&isroundtrip=false
+Method: POST
+
+
+Request -
+{
+   "UuId": "cac111a4394ce006c4cac56701020200",
+   "bookingcType": "RB_MOBILE_WEB",
+   "channel": "",
+   "clientcType": "RB_MOBILE_WEB",
+   "countryDomain": "",
+   "loggedInUserId": "MWdc16bc30-32f1-11f0-bc24-5b7bb9522ee",
+   "passWord": "",
+   "txnID": "RB_MOBILE_WEB::14014814739397354|12751446|2025-08-20",
+   "userName": "PWSCRBS013"
+ }
+
+
+Response -
+{
+   "vendorPnr": "d5121439-216a-4d94-088e-08ddbc3d3ff7",
+   "seatnames": "1",
+   "routeId": 12751446,
+   "rndTrpFrBrkUpJsn": "",
+   "returnSeatNumbers": "",
+   "returnRouteId": "",
+   "returnPnr": "",
+   "returnDoj": "",
+   "respCode": "SUCCESS",
+   "reschdeRefPnr": "",
+   "pnr": "AHS1SNRAGB",
+   "param42": {
+       "param42Obj": {
+           "ticketQRCode": {
+               "QRCode": "AHS1SNRAGB",
+               "PNR": "AHS1SNRAGB"
+           }
+       }
+   },
+   "lisErrorCode": "",
+   "fareBreakUp": "",
+   "errorCode": 0,
+   "doj": "2025-08-20",
+   "contactNo": "",
+   "cancellationPolicy": "0:3:100:0;3:24:60:0;24:-1:10:0"
+}
+
+
+
+
+
+Round Trip Tentative Booking
+API: ferry/tentativebooking?type=ferry&isroundtrip=true&returndoj=2025-07-10
+Method: POST
+
+
+RequestBody -
+
+
+{
+   "type": 1,
+   "bookingcType": "RB_WEB_DIRECT",
+   "userName": "RBTST",
+   "passWord": "rb123",
+   "doj": null,
+   "noofPassengers": 1,
+   "clientIp": "",
+   "isAdTxn": false,
+   "doesSeatBlock": true,
+   "txnDetails": [
+       {
+           "UuId": "eabdcc533937e006d3b2c8ba02020200",
+           "routeID": 12508515,
+           "returnrouteID": 12508447,
+           "OperatorId": "33143",
+           "bP": "12552480",
+           "dP": "12552484",
+           "doj": "2025-07-08",
+           "returndoj": "2025-07-09",
+           "tempPNR": null,
+           "totalFare": {
+               "opeartorOffer": 0,
+               "basicFare": 0,
+               "srtFee": 0,
+               "currencyType": null,
+               "seatType": null,
+               "count": 0,
+               "childFare": 0,
+               "amount": 20.8,
+               "ferryClass": null,
+               "convenienceFee": 0,
+               "roundTripAdultFare": 0,
+               "surCharge": 0,
+               "baseChildPrice": 0,
+               "confirmationFee": 0,
+               "sType": null,
+               "seasonalMarkUp": 0,
+               "roundTripChildFare": 0,
+               "markUp": 0,
+               "net": 20.8,
+               "passengerDepartureFee": 0,
+               "cabinType": null,
+               "batamTerminalFee": 0,
+               "tax": 0,
+               "serviceCharge": 0
+           },
+           "passengerDetails": [
+               {
+                   "state": null,
+                   "name": "Hayden Elizabeth Brennen",
+                   "srCitiZen": "",
+                   "email": "noemail@redbus.com",
+                   "country": null,
+                   "isPrimary": true,
+                   "issuingAuthority": "Passport No",
+                   "mobileNo": "0123456789",
+                   "redDeals": "",
+                   "alternateNumber": "0123456789",
+                   "seatName": "1",
+                   "dateOfBirth": "1999-12-31",
+                   "age": 25,
+                   "sType": null,
+                   "idProof": "XOXOXO",
+                   "seatFare": 68.59,
+                   "idProofType": "Passport No",
+                   "passengerBookingParams": [
+                       {
+                           "10": "RB12345"
+                       },
+                       {
+                           "7": "Cambodia"
+                       },
+                       {
+                           "4": "Hayden Elizabeth Brennen"
+                       }
+                   ],
+                   "title": "Ms",
+                   "gender": 0
+               }
+           ],
+           "journeytype": "return",
+           "isStreakOptin": false
+       }
+   ]
+}
+
+
+
+
+Response -
+
+
+{
+   "txnID": "ef42fc5d-b326-4efb-08a3-08ddbc3d3ff7",
+   "totalFare": 74.0,
+   "tentativeExpiresAt": 1751855839,
+   "tempBookingKey": "RB_MOBILE_APP::14014846715238113|4635510|2025-07-25#11621149",
+   "routeId": 4635510,
+   "respCode": "SUCCESS",
+   "integrationType": "SindoFerryNew",
+   "errorCode": "SUCCESS",
+   "commonFrBrkUp": {
+       "totalFare": 74.0,
+       "respCode": "SUCCESS",
+       "commonFrBreakUp": {
+           "rtInformation": {
+               "serviceNo": "",
+               "noOfchilds": 0,
+               "noOfadults": 1,
+               "journeyDateStr": "2025-07-25",
+               "bookingId": "ef42fc5d-b326-4efb-08a3-08ddbc3d3ff7",
+               "boardingPoint": "HFC"
+           },
+           "paxArr": {
+               "paxArr": [
+                   {
+                       "paxStNo": "1",
+                       "paxName": "Ei Ei Theinn",
+                       "paxAge": 40,
+                       "customerPriceBreakUp": {
+                           "customerPriceBreakUp": [
+                               {
+                                   "value": 34.0,
+                                   "type": "NON_DISCOUNT",
+                                   "refundableValue": 0,
+                                   "componentName": "BASIC_FARE",
+					  "displayName": "BASIC_FARE",
+                                   "cancellationHandling": "CANCELLATION_POLICY"
+                               },
+                               {
+                                   "value": 4.0,
+                                   "type": "NON_DISCOUNT",
+                                   "refundableValue": 0,
+                                   "componentName": "ConvenienceFee",
+					  "displayName": "ConvenienceFee",
+                                   "cancellationHandling": "CANCELLATION_POLICY"
+                               },
+                               {
+                                   "value": 16.0,
+                                   "type": "NON_DISCOUNT",
+                                   "refundableValue": 0,
+                                   "componentName": "surCharge",
+					  "displayName": "surCharge",
+                                   "cancellationHandling": "CANCELLATION_POLICY"
+                               },
+                               {
+                                   "value": 10.0,
+                                   "type": "NON_DISCOUNT",
+                                   "refundableValue": 0,
+                                   "componentName": "passengerDepartureFee",
+					  "displayName": "passengerDepartureFee",
+                                   "cancellationHandling": "CANCELLATION_POLICY"
+                               },
+                               {
+                                   "value": 10.0,
+                                   "type": "NON_DISCOUNT",
+                                   "refundableValue": 0,
+                                   "componentName": "batamTerminalFee",
+					  "displayName": "batamTerminalFee",
+                                   "cancellationHandling": "CANCELLATION_POLICY"
+                               },
+                               {
+                                   "value": 74.0,
+                                   "type": "NON_DISCOUNT",
+                                   "refundableValue": 0,
+                                   "componentName": "TOTAL_FARE",
+					  "displayName": "TOTAL_FARE",
+                                   "cancellationHandling": "CANCELLATION_POLICY"
+                               }
+                           ]
+                       }
+                   }
+               ]
+           }
+       }
+   },
+   "commission": 0.0,
+   "commPerCentage": 0.0,
+   "blockTime": 10,
+   "SourceId": 192939,
+   "Param42": {},
+   "DestId": 297414
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Round Trip Confirm Booking
+API: ferry/confirmBooking?type=ferry&isroundtrip=true&returndoj=2025-07-25
+Method: POST
+
+
+Request -
+{
+   "RequestTime": {
+     "$numberLong": "1751851921602"
+   },
+   "UuId": "cac111a4394ce006c4cac56701020200",
+   "bookingcType": "RB_MOBILE_WEB",
+   "channel": "",
+   "clientcType": "RB_MOBILE_WEB",
+   "countryDomain": "",
+   "loggedInUserId": "MWdc16bc30-32f1-11f0-bc24-5b7bb9522ee5_MWe8c04450-5acf-11f0-9a1d-0da7d02158e6",
+   "passWord": "redKLBV145SD",
+   "rtype": [
+     67,
+     111,
+     110
+   ],
+   "txnID": "RB_MOBILE_APP::14014846715238113|4635510|2025-07-25#11621149",
+   "userName": "PWSCRBS013"
+ }
+
+
+Response -
+
+
+{
+   "vendorPnr": "d5121439-216a-4d94-088e-08ddbc3d3ff7",
+   "seatnames": "1",
+   "routeId": 12751446,
+   "rndTrpFrBrkUpJsn": "",
+   "returnSeatNumbers": "",
+   "returnRouteId": "",
+   "returnPnr": "",
+   "returnDoj": "",
+   "respCode": "SUCCESS",
+   "reschdeRefPnr": "",
+   "pnr": "AHS1SNRAGB",
+   "param42": {
+       "param42Obj": {
+           "ticketQRCode": {
+               "QRCode": "AHS1SNRAGB",
+               "PNR": "AHS1SNRAGB"
+           }
+       }
+   },
+   "lisErrorCode": "",
+   "fareBreakUp": "",
+   "errorCode": 0,
+   "doj": "2025-08-20",
+   "contactNo": "",
+   "cancellationPolicy": "0:3:100:0;3:24:60:0;24:-1:10:0"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Cancellation 
+API:/ferry/cancelticket
+Method: POST
+
+
+Request -
+
+
+{
+   "BookedAmount": "45.29",
+   "PNR": "U6R2H#SNI25070014654|PKB58.",
+   "TotalTicketFare": {
+     "amount": 45.29,
+     "net": 0,
+     "tax": 0
+   },
+   "bookingcType": "REDBUS",
+   "doj": "2025-07-10",
+   "loggedInUserId": "iOSM62149075-A3EE-4C0E-A391-68420F2C986E",
+   "orderId": "14013681329766722",
+   "orderItemId": "14013681329797156",
+   "orderItemUuid": "ce350f04392be006716c9c3804020200",
+   "orderUuid": "ce350028392be006716c9c3802010200",
+   "passWord": "rb123",
+   "passengerDetails": [
+     {
+       "age": 29,
+       "email": "noemail@redbus.com",
+       "gender": 0,
+       "idProof": [
+         88,
+         79,
+         88,
+         79,
+         88,
+         79
+       ],
+       "isPrimary": true,
+       "mobileNo": "0123456789",
+       "name": "Haris",
+       "seatFare": 45.29,
+       "seatName": "03",
+       "title": ""
+     }
+   ],
+   "routeID": 12432928,
+   "tempPNR": "SNI25070014654",
+   "tin": "MYU8217389392",
+   "userName": "RBTST"
+ }
+
+
+Response -
+
+
+{
+   "vendorPnr": "U6R2H#SNI25070014654|PKB58.",
+   "routeId": 12432928,
+   "responseCode": "SUCCESS",
+   "respCode": "SUCCESS",
+   "refundAmount": 0.0,
+   "pnr": "U6R2H#SNI25070014654|PKB58.",
+   "errorDesc": "",
+   "errorCode": "",
+   "cancellationCharges": 0.0,
+   "cancelTktJson": "",
+   "CNR": "U6R2H#SNI25070014654|PKB58."
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Check PNR -
+API:/ferry/checkpnr
+Method: POST
+
+
+Request -
+
+
+{
+   "blockKey": "RB_MOBILE_APP::14014577503277058|10348791|2025-07-08",
+   "channel": "",
+   "countryDomain": "",
+   "dateOfIssue": "2025-07-06",
+   "loggedInUserId": "feae1b70-464f-4417-b072-30f7bb339177"
+}
+
+
+Response -
+
+
+{
+   "vendorPnr": "d5121439-216a-4d94-088e-08ddbc3d3ff7",
+   "seatnames": "1",
+   "routeId": 12751446,
+   "rndTrpFrBrkUpJsn": "",
+   "returnSeatNumbers": "",
+   "returnRouteId": "",
+   "returnPnr": "",
+   "returnDoj": "",
+   "respCode": "SUCCESS",
+   "reschdeRefPnr": "",
+   "pnr": "AHS1SNRAGB",
+   "param42": {
+       "param42Obj": {
+           "ticketQRCode": {
+               "QRCode": "AHS1SNRAGB",
+               "PNR": "AHS1SNRAGB"
+           }
+       }
+   },
+   "lisErrorCode": "",
+   "fareBreakUp": "",
+   "errorCode": 0,
+   "doj": "2025-08-20",
+   "contactNo": "",
+   "cancellationPolicy": "0:3:100:0;3:24:60:0;24:-1:10:0"
+}
+
+
+
+
+
+
+
+

@@ -1,0 +1,6 @@
+FieldPath,IsNull,IsNotNull,GreaterThanZero,checkBoolTrue,checkBoolFalse,CheckNegative,InBetweenValue,IsInstance,Valuematch,checkLength,Type,ReadRow
+isCancellable,,Yes,,,,,,,,,Yes,Yes
+cancellationItems,,Yes,,,,,,,,,Yes,Yes
+cancellationItems[0].totalFare,,Yes,Yes,,,,,,,,Yes,Yes
+cancellationItems[0].cancellationPolicy,,Yes,,,,,,,,,Yes,Yes
+cancellationItems[0].refundAmount,,Yes,,,,,,,,,Yes,Yes

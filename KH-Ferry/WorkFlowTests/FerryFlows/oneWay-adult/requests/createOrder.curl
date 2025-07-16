@@ -1,0 +1,100 @@
+curl --location 'https://capi.redbus.com/api/Order/v4/Create' \
+--header 'Cookie: JSESSIONID=1p10ewnbe6zuw8d52y0trufzw' \
+--header 'Content-Type: application/json' \
+--header 'PigeonDID;' \
+--header 'DeviceId: 02caf180e98afaf8' \
+--header 'True-Client-IP: 106.216.225.144,163.116.214.42' \
+--header 'ga_client_id: 62daa5a8-524b-4699-a5af-606bf51da841' \
+--header 'SourceApp;' \
+--header 'ExpVariantName: iOSAddOnBottomSheetSG:V0,RED_PAY_SGP:V0' \
+--header 'Language: en' \
+--header 'Currency: SGD' \
+--header 'OSVersion: 14' \
+--header 'regid;' \
+--header 'Country_Name: SGP' \
+--header 'SelectedCurrency: SGD' \
+--header 'Channel_Name: MOBILE_APP' \
+--header 'Google_Aid: 62daa5a8-524b-4699-a5af-606bf51da841' \
+--header 'os: Android' \
+--header 'appversion: 80.4.0-IB3 Dev' \
+--header 'auth_key: 487a342c-92f1-41ae-81fa-aaa5120f6bb3' \
+--header 'ThirdPartySalesChannel;' \
+--header 'AppVersionCode: 804000' \
+--header 'BusinessUnit: BUS' \
+--header 'Country: Singapore' \
+--header 'AuthToken: 25e00020-029d-4ba3-88da-ea41a37a9376,ddfce581-b27e-4e42-aece-2cdb8f2b50f8,63bbcfab-73b8-472b-84a4-64e55523b29d,c7b9bab3-012c-4d6d-ad52-9047a8a01e29' \
+--header 'auth_token: 57:3B:F6:F7:E1:54:05:34:A5:64:8E:FF:D2:65:6C:44:B6:12:BB:DC' \
+--header 'UserType: RETURNING' \
+--header 'MriSessionId: AM8072d0cc-ab86-3c39-aa46-56d298d06df7_AM67aacd36-8ee6-32a8-9f8b-6166da78f8f1' \
+--data-raw '{
+    "isInFunnel": true,
+    "disableRedDeal": false,
+    "IsAddOnSelected": false,
+    "isBusPassInFunnel": false,
+    "IsCovidOptIn": false,
+    "isOpenTicket": false,
+    "IsOptIn": false,
+    "IsOptInForWhatsapp": false,
+    "isRapAllowedTransaction": false,
+    "isSeatlockOptin": false,
+    "isShortRoute": false,
+    "isSC": false,
+    "isStreakAvailable": false,
+    "isStreakOptin": false,
+    "items": [
+        {
+            "itemInfo": {
+                "oldTIN": "",
+                "journeyType": "ONWARD",
+                "oldItemUuid": "",
+                "SelectedCurrency": "SGD",
+                "totalAmount": "",
+                "Trip": {
+                    "BoardingPointId": 12549746,
+                    "DateOfJourney": "17-Jul-2025",
+                    "dropLocation": "",
+                    "DroppingPointId": 12549747,
+                    "dstLocationId": "297415",
+                    "dstLocationName": "Batam",
+                    "FerryClass": "ECONOMY",
+                    "isFreeMealOpted": false,
+                    "IsReturn": false,
+                    "isbd": false,
+                    "OperatorId": 31024,
+                    "PassengerList": [
+                        {
+                            "IsPrimaryPassenger": true,
+                            "PaxList": {
+                                "23": "Female",
+                                "4": "LINDA NG ZEE SEE",
+                                "5": "anuran.mondal@redbus.com",
+                                "6": "6588998899",
+                                "7": "Singapore",
+                                "8": "27/06/1977",
+                                "9": "12/12/2027",
+                                "10": "JHSJ334BD",
+                                "65": "23/08/2005"
+                            },
+                            "seatNumber": "1",
+                            "solarId": -1
+                        }
+                    ],
+                    "pickUpLocation": "",
+                    "policyId": 0,
+                    "RrouteId": 0,
+                    "RouteId": 12164232,
+                    "SelectedSeats": [
+                        "1"
+                    ],
+                    "srcLocationId": "311255",
+                    "srcLocationName": "Johor Bahru"
+                }
+            },
+            "itemType": "FERRY",
+            "journeyType": "ONWARD"
+        }
+    ],
+    "tags": [
+        "NORMAL"
+    ]
+}'

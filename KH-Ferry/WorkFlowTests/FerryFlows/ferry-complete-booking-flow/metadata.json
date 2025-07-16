@@ -1,0 +1,40 @@
+{
+    "test_case_name": "ferry-complete-booking-flow",
+    "description": "Complete ferry booking flow including search, selection, booking, payment, and cancellation",
+    "flow_type": "ferry_booking",
+    "tags": [
+        "ferry",
+        "booking",
+        "payment",
+        "cancellation",
+        "e2e"
+    ],
+    "priority": "high",
+    "test_data": {
+        "passenger_type": "adult",
+        "journey_type": "oneway",
+        "source_id": "sourceId",
+        "destination_id": "destinationId",
+        "journey_date": "date"
+    },
+    "expected_apis": [
+        "ferry_routes",
+        "ferry_details",
+        "ferry_seatlayout",
+        "ferry_mpax_attributes",
+        "ferry_create_order",
+        "ferry_order_info",
+        "ferry_create_payment",
+        "ferry_payment_instruments",
+        "ferry_ticket_info",
+        "ferry_is_cancellable",
+        "ferry_check_cancel",
+        "ferry_cancel",
+        "ferry_refund_status"
+    ],
+    "prerequisites": [
+        "Valid source and destination city IDs",
+        "Valid journey date (future date)",
+        "Valid passenger details"
+    ]
+}

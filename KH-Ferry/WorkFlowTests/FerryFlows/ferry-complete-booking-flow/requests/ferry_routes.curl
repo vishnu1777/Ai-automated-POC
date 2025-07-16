@@ -1,0 +1,7 @@
+curl --location 'http://10.166.1.220:9999/api/Ferry/v1/Routes/192997/297414/2025-07-09?sectionId=0&groupId=0&sort=0&sortOrder=0&limit=0&offset=0&meta=true&src=Johor%20Bahru&dst=Batam&bT=1&origin=0&ferryAdultSeatCount=1&ferryChildSeatCount=0' \
+--header 'Content-Type: application/json' \
+--data '{
+    "ferryRDoj": "2025-07-12",
+    "ferryRTrip": true
+}
+'

@@ -219,7 +219,7 @@ TC006,RouteDate_NullValue_RequiredFieldError,/Routes,GET,Negative,Property-Valid
 ## Output Instructions
 1. **Analyze the provided OpenAPI specification thoroughly**
 2. **Extract all schema properties** and create property-based test cases
-3. **Generate minimum 50-100 test cases** covering all major scenarios
+3. **Generate minimum 100-300 test cases** covering all major scenarios
 4. **Ensure proper distribution** between positive (60%), negative (30%), and edge cases (10%)
 5. **Include property-specific test cases** for each schema field with various data scenarios
 6. **Create property coverage matrix** to track testing completeness

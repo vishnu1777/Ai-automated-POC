@@ -1,0 +1,364 @@
+{
+    "ferry_routes": {
+        "replace_path_params": true,
+        "store": {
+            "ferry_inventory_data": {
+                "json_paths": {
+                    "routeId": "inventories[*].routeId",
+                    "operatorId": "inventories[*].operatorId",
+                    "bpId": "inventories[*].standardBpIdentifier",
+                    "dpId": "inventories[*].standardDpIdentifier",
+                    "ferryId": "inventories[*].ferryId",
+                    "serviceClass": "inventories[*].serviceClass"
+                }
+            },
+            "ferry_source_destination_data": {
+                "json_paths": {
+                    "srcId": "parentSrcCityId",
+                    "dstId": "parentDstCityId",
+                    "srcName": "parentSrcCityName",
+                    "dstName": "parentDstCityName",
+                    "srcCountry": "srcCountry",
+                    "dstCountry": "dstCountry"
+                }
+            },
+            "ferry_pricing_data": {
+                "json_paths": {
+                    "totalFare": "inventories[*].fareDetails.totalFare",
+                    "baseFare": "inventories[*].fareDetails.baseFare",
+                    "currency": "inventories[*].fareDetails.currency"
+                }
+            }
+        }
+    },
+    "ferry_details": {
+        "replace_path_params": true,
+        "replace": {
+            "ferry_route_params": {
+                "json_paths": {
+                    "ferry_inventory_data.bpId": "bpId",
+                    "ferry_inventory_data.dpId": "dpId",
+                    "ferry_inventory_data.routeId": "routeId"
+                }
+            },
+            "location": [
+                "query_params"
+            ]
+        },
+        "store": {
+            "ferry_boarding_data": {
+                "json_paths": {
+                    "boardingPointId": "BPInformationList[*].Id",
+                    "boardingPointName": "BPInformationList[*].Location",
+                    "boardingTime": "BPInformationList[*].Time",
+                    "boardingAddress": "BPInformationList[*].Address"
+                }
+            },
+            "ferry_dropping_data": {
+                "json_paths": {
+                    "droppingPointId": "DPInformationList[*].Id",
+                    "droppingPointName": "DPInformationList[*].Location",
+                    "droppingTime": "DPInformationList[*].Time",
+                    "droppingAddress": "DPInformationList[*].Address"
+                }
+            },
+            "ferry_route_data": {
+                "json_paths": {
+                    "departureTime": "DepartureTime",
+                    "arrivalTime": "ArrivalTime",
+                    "journeyDuration": "JourneyDuration",
+                    "ferryType": "FerryType"
+                }
+            }
+        }
+    },
+    "ferry_seatlayout": {
+        "replace_path_params": true,
+        "replace": {
+            "ferry_route_params": {
+                "json_paths": {
+                    "ferry_inventory_data.routeId": "routeId",
+                    "ferry_inventory_data.operatorId": "operatorId"
+                }
+            },
+            "location": [
+                "path_params"
+            ]
+        },
+        "store": {
+            "ferry_seat_data": {
+                "json_paths": {
+                    "seatId": "SeatLayout[*].SeatId",
+                    "seatNumber": "SeatLayout[*].SeatNumber",
+                    "seatType": "SeatLayout[*].SeatType",
+                    "fare": "SeatLayout[*].Fare",
+                    "isAvailable": "SeatLayout[*].IsAvailable"
+                }
+            },
+            "ferry_deck_data": {
+                "json_paths": {
+                    "deckId": "DeckInformation[*].DeckId",
+                    "deckName": "DeckInformation[*].DeckName",
+                    "totalSeats": "DeckInformation[*].TotalSeats",
+                    "availableSeats": "DeckInformation[*].AvailableSeats"
+                }
+            }
+        }
+    },
+    "ferry_mpax_attributes": {
+        "store": {
+            "ferry_passenger_attributes": {
+                "json_paths": {
+                    "attributeId": "PassengerAttributes[*].AttributeId",
+                    "attributeName": "PassengerAttributes[*].AttributeName",
+                    "isRequired": "PassengerAttributes[*].IsRequired",
+                    "dataType": "PassengerAttributes[*].DataType"
+                }
+            }
+        }
+    },
+    "ferry_create_order": {
+        "replace": {
+            "ferry_trip_update": {
+                "json_paths": {
+                    "ferry_source_destination_data.srcId": "items[*].itemInfo.Trip.srcLocationId",
+                    "ferry_source_destination_data.dstId": "items[*].itemInfo.Trip.dstLocationId",
+                    "ferry_source_destination_data.srcName": "items[*].itemInfo.Trip.srcLocationName",
+                    "ferry_source_destination_data.dstName": "items[*].itemInfo.Trip.dstLocationName",
+                    "ferry_inventory_data.routeId": "items[*].itemInfo.Trip.RouteId",
+                    "ferry_boarding_data.boardingPointId": "items[*].itemInfo.Trip.BoardingPointId",
+                    "ferry_dropping_data.droppingPointId": "items[*].itemInfo.Trip.DroppingPointId",
+                    "ferry_inventory_data.operatorId": "items[*].itemInfo.Trip.OperatorId",
+                    "ferry_seat_data.seatId": "items[*].itemInfo.SeatInfo[*].SeatId",
+                    "doj": "items[*].itemInfo.Trip.DateOfJourney"
+                }
+            },
+            "ferry_passenger_update": {
+                "json_paths": {
+                    "ferry_passenger_attributes.attributeId": "items[*].itemInfo.PassengerInfo[*].Attributes[*].AttributeId"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        },
+        "store": {
+            "ferry_order_data": {
+                "json_paths": {
+                    "orderId": "OrderUUId",
+                    "orderAmount": "OrderAmount",
+                    "orderStatus": "OrderStatus"
+                }
+            },
+            "ferry_order_items": {
+                "json_paths": {
+                    "itemUuid": "OrderItemDetails[*].uuid",
+                    "itemStatus": "OrderItemDetails[*].status",
+                    "itemAmount": "OrderItemDetails[*].amount"
+                }
+            }
+        }
+    },
+    "ferry_order_info": {
+        "replace": {
+            "ferry_order_params": {
+                "json_paths": {
+                    "ferry_order_data.orderId": "OrderUUId"
+                }
+            },
+            "ferry_item_params": {
+                "json_paths": {
+                    "ferry_order_items.itemUuid": "OrderItemDetails[*].uuid"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        },
+        "store": {
+            "ferry_booking_confirmation": {
+                "json_paths": {
+                    "bookingId": "BookingId",
+                    "ticketNumber": "TicketNumber",
+                    "bookingStatus": "BookingStatus",
+                    "totalAmount": "TotalAmount"
+                }
+            }
+        }
+    },
+    "ferry_create_payment": {
+        "replace_path_params": true,
+        "replace": {
+            "ferry_order_params": {
+                "json_paths": {
+                    "ferry_order_data.orderId": "orderId"
+                }
+            },
+            "ferry_payment_amount": {
+                "json_paths": {
+                    "ferry_order_data.orderAmount": "amount"
+                }
+            },
+            "location": [
+                "path_params",
+                "payload"
+            ]
+        },
+        "store": {
+            "ferry_payment_data": {
+                "json_paths": {
+                    "paymentId": "PaymentId",
+                    "paymentUrl": "PaymentUrl",
+                    "tin": "PaymentUrl[?query:tin]",
+                    "sessionId": "SessionId"
+                }
+            }
+        }
+    },
+    "ferry_payment_instruments": {
+        "replace": {
+            "ferry_payment_session": {
+                "json_paths": {
+                    "ferry_payment_data.sessionId": "sessionId",
+                    "ferry_order_data.orderAmount": "amount"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        },
+        "store": {
+            "ferry_payment_methods": {
+                "json_paths": {
+                    "methodId": "PaymentMethods[*].MethodId",
+                    "methodName": "PaymentMethods[*].MethodName",
+                    "isEnabled": "PaymentMethods[*].IsEnabled"
+                }
+            }
+        }
+    },
+    "ferry_ticket_info": {
+        "replace_path_params": true,
+        "replace": {
+            "ferry_ticket_params": {
+                "json_paths": {
+                    "ferry_payment_data.tin": "tin",
+                    "ferry_order_items.itemUuid": "uuid"
+                }
+            },
+            "location": [
+                "path_params",
+                "query_params"
+            ]
+        },
+        "store": {
+            "ferry_ticket_data": {
+                "json_paths": {
+                    "ticketId": "TicketId",
+                    "ticketNumber": "TicketNumber",
+                    "passengerName": "PassengerDetails[*].Name",
+                    "seatNumber": "SeatDetails[*].SeatNumber",
+                    "boardingTime": "BoardingTime",
+                    "ticketStatus": "TicketStatus"
+                }
+            }
+        }
+    },
+    "ferry_is_cancellable": {
+        "replace": {
+            "ferry_cancellation_check": {
+                "json_paths": {
+                    "ferry_payment_data.tin": "tin",
+                    "ferry_order_items.itemUuid": "uuid",
+                    "ferry_ticket_data.ticketNumber": "ticketNumber"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        },
+        "store": {
+            "ferry_cancellation_data": {
+                "json_paths": {
+                    "isCancellable": "IsCancellable",
+                    "cancellationCharge": "CancellationCharge",
+                    "refundAmount": "RefundAmount",
+                    "cancellationDeadline": "CancellationDeadline"
+                }
+            }
+        }
+    },
+    "ferry_check_cancel": {
+        "replace": {
+            "ferry_validation_params": {
+                "json_paths": {
+                    "ferry_payment_data.tin": "tin",
+                    "ferry_order_items.itemUuid": "uuid",
+                    "ferry_ticket_data.passengerName": "passengerName",
+                    "ferry_ticket_data.ticketNumber": "ticketNumber"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        },
+        "store": {
+            "ferry_validation_result": {
+                "json_paths": {
+                    "isValidForCancellation": "IsValidForCancellation",
+                    "validationMessage": "ValidationMessage",
+                    "cancellationToken": "CancellationToken"
+                }
+            }
+        }
+    },
+    "ferry_cancel": {
+        "replace": {
+            "ferry_cancellation_request": {
+                "json_paths": {
+                    "ferry_payment_data.tin": "ticketNo",
+                    "ferry_order_items.itemUuid": "uuid",
+                    "ferry_validation_result.cancellationToken": "cancellationToken"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        },
+        "store": {
+            "ferry_cancellation_result": {
+                "json_paths": {
+                    "cancellationId": "CancellationId",
+                    "cancellationStatus": "CancellationStatus",
+                    "refundInitiated": "RefundInitiated",
+                    "estimatedRefundTime": "EstimatedRefundTime"
+                }
+            }
+        }
+    },
+    "ferry_refund_status": {
+        "replace": {
+            "ferry_refund_params": {
+                "json_paths": {
+                    "ferry_order_data.orderId": "orderUuid",
+                    "ferry_order_items.itemUuid": "uuid",
+                    "ferry_cancellation_result.cancellationId": "cancellationId"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        },
+        "store": {
+            "ferry_refund_data": {
+                "json_paths": {
+                    "refundStatus": "RefundStatus",
+                    "refundAmount": "RefundAmount",
+                    "refundDate": "RefundDate",
+                    "refundMethod": "RefundMethod",
+                    "transactionId": "TransactionId"
+                }
+            }
+        }
+    }
+}
