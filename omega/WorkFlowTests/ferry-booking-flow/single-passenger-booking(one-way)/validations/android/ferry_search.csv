@@ -1,8 +1,8 @@
 FieldPath,IsNull,IsNotNull,GreaterThanZero,checkBoolTrue,checkBoolFalse,CheckNegative,InBetweenValue,IsInstance,Valuematch,checkLength,ReadRow
-oopsMsg,,Yes,,,,,,,,,Yes
 SrcCountry,,Yes,,,,,,,"Cambodia",,Yes
-DesCountry,,Yes,,,,,,,"Cambodia",,Yes
+oopsMsg,,Yes,,,,,,,,,Yes
 SearchResponse,,Yes,,,,,,,,,Yes
+DesCountry,,Yes,,,,,,,"Cambodia",,Yes
 SearchResponse[0].isTwoTxn,,Yes,,,,,,bool,"false",,Yes
 SearchResponse[0].avServices,,Yes,Yes,,,,,int,,,Yes
 SearchResponse[0].firstferry,,Yes,,,,,,,,,Yes

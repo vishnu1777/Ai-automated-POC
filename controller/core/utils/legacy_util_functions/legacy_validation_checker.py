@@ -548,7 +548,7 @@ class genericValidations:
             for keys, values in datafromCsv.items():
                 validationvalueHolder = {}
                 feildPath = str(values['FieldPath'])
-                isexpression = values['Type']
+                isexpression = values['Type'] if values.get('Type',"") else ""
                 checkExist = values['checkExist'] if values.get('checkExist') else 'no'
 
                 self.logger.log_info(f"[Row {keys}] Processing fieldPath: {feildPath} | Type: {isexpression} | checkExist: {checkExist}")

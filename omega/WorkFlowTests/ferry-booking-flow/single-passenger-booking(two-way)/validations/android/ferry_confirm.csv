@@ -1,4 +1,4 @@
-FieldPath,IsNull,IsNotNull,GreaterThanZero,checkBoolTrue,checkBoolFalse,CheckNegative,InBetweenValue,IsInstance,Valuematch,checkLength,Type,ReadRow
+FieldPath,IsNull,IsNotNull,GreaterThanZero,checkBoolTrue,checkBoolFalse,CheckNegative,InBetweenValue,IsInstance,Valuematch,checkLength,ReadRow
 vendorPnr,,Yes,,,,,,,,,Yes
 seatnames,,Yes,,,,,,,,,Yes
 routeId,,Yes,Yes,,,,,int,,,Yes
@@ -7,7 +7,7 @@ returnSeatNumbers,,Yes,,,,,,,,,Yes
 returnRouteId,,Yes,,,,,,,,,Yes
 returnPnr,,Yes,,,,,,,,,Yes
 returnDoj,,Yes,,,,,,,,,Yes
-respCode,,Yes,,,,,,,"SUCCESS",,,Yes
+respCode,,Yes,,,,,,,"SUCCESS",,Yes
 reschdeRefPnr,,Yes,,,,,,,,,Yes
 pnr,,Yes,,,,,,,,,Yes
 param42,,Yes,,,,,,,,,Yes
