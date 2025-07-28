@@ -1,9 +1,23 @@
-curl --location 'http://10.5.30.215:8001/ferry/checkpnr' \
---header 'Content-Type: application/json' \
---data '{
-    "blockKey": "RB_MOBILE_APP::14014577503277058|10348791|2025-07-08",
-    "channel": "",
-    "countryDomain": "",
-    "dateOfIssue": "2025-07-06",
-    "loggedInUserId": "feae1b70-464f-4417-b072-30f7bb339177"
-}'
+FieldPath,IsNull,IsNotNull,GreaterThanZero,checkBoolTrue,checkBoolFalse,CheckNegative,InBetweenValue,IsInstance,Valuematch,checkLength,Type,ReadRow
+vendorPnr,,Yes,,,,,,,,,Yes
+seatnames,,Yes,,,,,,,,,Yes
+routeId,,Yes,Yes,,,,,int,,,Yes
+rndTrpFrBrkUpJsn,,Yes,,,,,,,,,Yes
+returnSeatNumbers,,Yes,,,,,,,,,Yes
+returnRouteId,,Yes,,,,,,,,,Yes
+returnPnr,,Yes,,,,,,,,,Yes
+returnDoj,,Yes,,,,,,,,,Yes
+respCode,,Yes,,,,,,,"SUCCESS",,,Yes
+reschdeRefPnr,,Yes,,,,,,,,,Yes
+pnr,,Yes,,,,,,,,,Yes
+param42,,Yes,,,,,,,,,Yes
+param42.param42Obj,,Yes,,,,,,,,,Yes
+param42.param42Obj.ticketQRCode,,Yes,,,,,,,,,Yes
+param42.param42Obj.ticketQRCode.QRCode,,Yes,,,,,,,,,Yes
+param42.param42Obj.ticketQRCode.PNR,,Yes,,,,,,,,,Yes
+lisErrorCode,,Yes,,,,,,,,,Yes
+fareBreakUp,,Yes,,,,,,,,,Yes
+errorCode,,Yes,,,,,,int,,,Yes
+doj,,Yes,,,,,,,,,Yes
+contactNo,,Yes,,,,,,,,,Yes
+cancellationPolicy,,Yes,,,,,,,,,Yes

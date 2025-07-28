@@ -526,13 +526,13 @@ class HTMLReportParser:
                 from utils.email_utils import EmailReporter
                 
                 print("Sending test results report...")
-                email_reporter = EmailReporter()
-                result = email_reporter.send_report(merged_data,selected_env, method="chat")
+                # email_reporter = EmailReporter()
+                # result = email_reporter.send_report(merged_data, method="chat")
                 
-                if result["email"]:
-                    print("✅ Email report sent successfully")
-                if result["chat"]:
-                    print("✅ Google Chat report sent successfully")
+                # if result["email"]:
+                #     print("✅ Email report sent successfully")
+                # if result["chat"]:
+                #     print("✅ Google Chat report sent successfully")
                 
             except ImportError:
                 print("Email utility not found. Make sure utils/email_utils.py exists.")
