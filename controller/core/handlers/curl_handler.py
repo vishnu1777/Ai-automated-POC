@@ -13,7 +13,6 @@ from utils import error_handling
 from validators.test_manager import TestAPIValidation
 from constants.framework_constants.all_configs import LocalConfigKey,GlobalConfigKey,PathEnum
 from processors._online_booking_handler import PIOnlineBookingHandler
-from processors.ai.services.validation_generator import ValidationGenerator
 class EnumConstants:
     # Global Config Keys
     BASE_URL = GlobalConfigKey.BASE_URL.value
@@ -142,19 +141,14 @@ class CurlHandler:
             # Extract dependency values from the response
             # For PI booking
             if(self.is_pi_online_booking_enabled and "payment" in request_name.lower()):
-                self.pi_online_booking_handler.process_online_booking_request(res=response,payload=payload)
-            else:# For other requests                
-                self.extract_all_dependencies(response=response,request_name=request_name)
-            print("store->",self.local_store.get_all_values())
+                self.pi_online_booking_handler.process_online_booking_request(response["data"], payload)
+            else:  # For other requests
+                self.extract_all_dependencies(response=response, request_name=request_name)
+            # print("store->",self.local_store.get_all_values())
             self.logger.log_info(f"response for {request_name} -> {response}")
+            # Validate the response
+            self.test_obj.test(response["data"], request_name)
             
-            # Validate the response 1. genereate validation for first pass if enabled else validate tests
-            if self.global_store.get_value("env_data").get("enable_ai_test_generation"):
-                gen_validation:ValidationGenerator = ValidationGenerator()
-                print(gen_validation.create_validation_template(response["data"],request_name=request_name))
-            else:
-                self.test_obj.test(response["data"], request_name)
-
             return response
         except Exception as e:
             if response is not None:

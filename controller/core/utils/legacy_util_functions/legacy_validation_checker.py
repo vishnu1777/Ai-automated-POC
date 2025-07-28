@@ -9,6 +9,7 @@ from pyjsonpath import JsonPath
 import jsonpath_ng.ext as jp
 from utils.global_store import LocalStore
 import utils.legacy_util_functions.dynamicValidations as cf
+import utils.legacy_util_functions.dynamicValidationsForAddons as dv
 from manager.logger_manager import LoggerManager
 
 class TestBaseClass(unittest.TestCase):
@@ -65,6 +66,8 @@ class genericValidations:
         self.local_store:LocalStore = LocalStore()
         self.obj:cf.OfferValidation  = cf.OfferValidation()
         self.obj1:cf.routes_bp_dp  = cf.routes_bp_dp()
+        self.dvObj:dv.rg_dynamic_pricing_validation = dv.rg_dynamic_pricing_validation()
+        self.dvObj1:dv.check_FC = dv.check_FC()
 
     def get_data_from_json_file(file_path, data_key=None):
         with open(file_path) as f:
@@ -519,7 +522,24 @@ class genericValidations:
                 return cf.PreBookingFunctions.apply_offercode_srp_validation(jsonResponse,api_name)
             case "wallet_offer_burn":
                 return cf.PreBookingFunctions.wallet_offer_burn(jsonResponse,api_name)
-
+            case "rg_dynamic_pricing":
+                return self.dvObj.rg_dynamic_pricing_validation(jsonResponse,api_name)
+            case "check_rg_price":
+                return self.dvObj.check_rg_price(jsonResponse,api_name,csvData)
+            case "rtc_details_at_neon":
+                return cf.PreBookingFunctions.check_rtc_details_at_neon(jsonResponse,api_name)
+            case "check_FC":
+                return self.dvObj1.has_free_cancellation(jsonResponse)
+            case "check_No_FC":
+                return self.dvObj1.has_no_free_cancellation(jsonResponse)
+            case "check_price_1":
+                return self.dvObj1.check_price_1(jsonResponse)
+            case "check_price_2":
+                return self.dvObj1.check_price_2(jsonResponse)
+            case "check_price_3":
+                return self.dvObj1.check_price_3(jsonResponse)
+            case "dynamic_discounting":
+                return cf.PreBookingFunctions.dynamic_discounting(jsonResponse)
 
     def getValidatedFieldValue(self, datafromCsv: dict, jsonResponse,api_name, tupleIndextosue=1, csvtestData={}, subApiName={}, mriData={}, headers="empty"):
         finalMap = {}

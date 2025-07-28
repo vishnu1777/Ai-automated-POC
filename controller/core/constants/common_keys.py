@@ -5,4 +5,5 @@ class OmegaKeys(Enum):
     VOLVOLIST = "bMfg"
 
 class WalletKeys(Enum):
-    WALLET_OFFER_PERCENTAGE = 10
+    WALLET_OFFER_PERCENTAGE = 5
+    MAX_CAP = 50

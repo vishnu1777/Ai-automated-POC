@@ -3,9 +3,14 @@ from typing import Set, Dict, Any, Optional
 
 
 class ExecTestMode(Enum):
-    IndividualAPIValidationTests = 1
+    APIValidationTest = 1
     ConfirmBookingFlowTest = 2
-    WorkFlowTests = 3
+    CodeBaseTests = 3
+    WorkFlowTests = 4
+    latam = 5
+    India = 6
+
+
     @classmethod
     def from_value(cls, value: int):
         for member in cls:
@@ -52,9 +57,11 @@ class LocalConfigKey(Enum):
     DOJ = "doj"  # Date of journey
     RESCHEDULED_DOJ = "rescheduled_doj"  # Rescheduled date of journey
     IS_RESCHEDULED = "is_rescheduled"  # Flag indicating if journey was rescheduled
+    BOARDING_TIME = "boardingTime"  # Boarding time for journey
     UTIL_REPORT_KEY = "util_reports_dir"  # Directory for utility reports
     CASE_NAME = "case_name"  # Name of the test case
-
+    CUSTOM_INPUT_DATA = "CUSTOM_INPUT_DATA"
+    CUSTOM_API_IDX = "CUSTOM_API_IDX"  # Index of the API in custom input iterations
     
 class PathEnum(Enum):
     """Enum defining paths used throughout the system"""
@@ -170,3 +177,9 @@ class UrlConfig(Enum):
     OMEGA_ROUTES = "http://omega-india-public-search-b2c.redbus.in:8001/IASPublic/getAvRoutesForBPDP/"
     OMEGA_SL = "    http://omegapp.redbus.in:8001/IASPublic/getRouteDetailsObject/"
     ADX_URL = "http://adx.redbus.com/www/delivery/ajsonmp.php?zoneid=1&s-d="
+    NEON_ORDERS = "v4/orders/e23aacb43a05e0069ad0cec801010100?showThirdPartyDetails=true&isUnhashed=true"
+    NEON_TIN = "v4/ticket?a=12&tin=TU8D97037188&ou=1"
+
+class EndPoints(Enum):
+    NEON_PP = "http://neon-dom-oms-stage-1.redbus.in:8000/"
+    NEON_PROD = "http://neon.omsproxy.redbus.in/"

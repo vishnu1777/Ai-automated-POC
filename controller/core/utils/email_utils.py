@@ -259,14 +259,12 @@ class EmailReporter:
         
         return api_table
     
-    def create_dynamic_table(self, test_results: Dict[str, Any], merged_data: Dict[str, Any] = None, selected_env: str = None) -> List[str]:
+    def create_dynamic_table(self, test_results: Dict[str, Any]) -> List[str]:
         """
-        Create a dynamic width table that matches the desired Google Chat format.
+        Create a dynamic width table that utilizes full chat width.
         
         Args:
             test_results: Dictionary containing API/Channel test results
-            merged_data: Dictionary containing overall test data for timestamp and environment
-            selected_env: Selected environment value to use instead of regions
             
         Returns:
             List of formatted table lines
@@ -274,94 +272,50 @@ class EmailReporter:
         if not test_results:
             return ["No API/Channel data available"]
         
-        # Get timestamp and environment info
-        timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-        regions = merged_data.get('regions', set()) if merged_data else set()
-        region = (', '.join(regions) if regions else "Unknown")
-        # Use selected_env if provided, otherwise fall back to regions
-        environment = f"capi_{selected_env}" 
-        
         # Calculate maximum widths needed for each column
-        max_time_width = max(len("Test Start Time"), len(timestamp))
-        max_env_width = max(len("Test Environment"), len(environment))
-        max_region_width = max(len("Region"), len(regions))  # Region has same value as environment
-        max_api_width = max(len("API"), max(len(name) for name in test_results.keys()))
-        max_total_width = max(len("Total Assertions"), max(len(str(stats.get('total_cases', 0))) for stats in test_results.values()))
-        max_pass_width = max(len("Pass count"), max(len(str(stats.get('passed_cases', 0))) for stats in test_results.values()))
-        max_fail_width = max(len("Failed count"), max(len(str(stats.get('failed_cases', 0))) for stats in test_results.values()))
-        max_percentage_width = max(len("Pass percentage"), max(len(f"{stats.get('pass_percentage', 0):.1f}%") for stats in test_results.values()))
-        max_status_width = len("Status")
+        max_name_width = max(len("API/Channel"), max(len(name) for name in test_results.keys()))
+        max_total_width = max(len("Total"), max(len(str(stats.get('total_cases', 0))) for stats in test_results.values()))
+        max_passed_width = max(len("Passed"), max(len(str(stats.get('passed_cases', 0))) for stats in test_results.values()))
+        max_failed_width = max(len("Failed"), max(len(str(stats.get('failed_cases', 0))) for stats in test_results.values()))
+        max_rate_width = max(len("Pass%"), max(len(f"{stats.get('pass_percentage', 0):.1f}%") for stats in test_results.values()))
         
-        # Add padding for better readability  
-        time_width = max_time_width + 2
-        env_width = max_env_width + 2
-        region_width = max_region_width + 2
-        api_width = min(max_api_width + 2, 25)  # Cap at 25 chars
+        # Add padding for better readability
+        name_width = min(max_name_width + 2, 30)  # Cap at 30 chars to prevent overly long names
         total_width = max_total_width + 2
-        pass_width = max_pass_width + 2
-        fail_width = max_fail_width + 2
-        percentage_width = max_percentage_width + 2
-        status_width = max_status_width + 2
+        passed_width = max_passed_width + 2
+        failed_width = max_failed_width + 2
+        rate_width = max_rate_width + 2
+        
+        # Calculate total table width
+        total_table_width = name_width + total_width + passed_width + failed_width + rate_width + 4  # +4 for separators
         
         table_lines = []
         
         # Create header
-        header = (f"{'Test Start Time':<{time_width}}│"
-                f"{'Test Environment':<{env_width}}│"
-                f"{'Region':<{region_width}}│"
-                f"{'API':<{api_width}}│"
-                f"{'Total Assertions':^{total_width}}│"
-                f"{'Pass count':^{pass_width}}│"
-                f"{'Failed count':^{fail_width}}│"
-                f"{'Pass percentage':^{percentage_width}}│"
-                f"{'Status':^{status_width}}")
-        
-        # Calculate total table width for separator
-        total_table_width = (time_width + env_width + region_width + api_width + total_width + 
-                            pass_width + fail_width + percentage_width + status_width + 8)  # +8 for separators
+        header = f"{'API/Channel':<{name_width}}│{'Total':^{total_width}}│{'Passed':^{passed_width}}│{'Failed':^{failed_width}}│{'Pass%':^{rate_width}}"
         separator = "─" * total_table_width
         
         table_lines.append(header)
         table_lines.append(separator)
         
         # Add each API/Channel row
-        for i, (api_name, stats) in enumerate(test_results.items()):
+        for api_name, stats in test_results.items():
             total = stats.get('total_cases', 0)
             passed = stats.get('passed_cases', 0)
             failed = stats.get('failed_cases', 0)
             pass_rate = stats.get('pass_percentage', 0)
             
-            # Determine status based on pass rate
-            if pass_rate == 100:
-                status = "✅ PASS"
-            else:
-                status = "❌ FAIL"
-            
             # Truncate very long API names but keep them readable
-            display_name = api_name.split('_')[0] if len(api_name) <= api_width-2 else api_name[:api_width-4] + ".."
+            display_name = api_name if len(api_name) <= name_width-2 else api_name[:name_width-4] + ".."
             
-            # For first row, show timestamp, environment, and region, for others show empty
-            display_time = timestamp if i == 0 else ""
-            display_env = environment if i == 0 else ""
-            display_region = region if i == 0 else ""  # Region has same value as environment
-            
-            row = (f"{display_time:<{time_width}}│"
-                f"{display_env:<{env_width}}│"
-                f"{display_region:<{region_width}}│"
-                f"{display_name:<{api_width}}│"
-                f"{total:^{total_width}}│"
-                f"{passed:^{pass_width}}│"
-                f"{failed:^{fail_width}}│"
-                f"{pass_rate:^{percentage_width-1}.1f}%│"
-                f"{status:^{status_width}}")
-            
+            row = f"{display_name:<{name_width}}│{total:^{total_width}}│{passed:^{passed_width}}│{failed:^{failed_width}}│{pass_rate:^{rate_width-1}.1f}%"
             table_lines.append(row)
         
         return table_lines
 
-    def send_to_google_chat(self, merged_data: Dict[str, Any], region: str,selected_env:str) -> bool:
+    def send_to_google_chat(self, merged_data: Dict[str, Any], region: str) -> bool:
         """
-        Send test results to Google Chat using webhook with updated table format.
+        Send test results to Google Chat using webhook.
         
         Args:
             merged_data: Dictionary containing merged report data
@@ -377,19 +331,38 @@ class EmailReporter:
             
         try:
             # Extract key data for Google Chat formatted message
+            scenario_names = merged_data.get('scenario_names', [])
+            overall_stats = merged_data.get('overall_stats', {})
+            log_stats = merged_data.get('log_stats', {})
             test_results = merged_data.get('test_results', {})
-                        
+            
+            timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+            
             # Create simple, clean message for Google Chat
             message_lines = [
-                "🔹 *CAPI Test_Automation_Details* 🔹"
+                "🔹 *CAPI Test Execution Report* 🔹",
+                "",
+                f"📅 *Test Start Time:* {timestamp}",
+                f"🌍 *Environment:* {region}",
+                f"📋 *Scenarios:* {', '.join(scenario_names) if scenario_names else 'None'}",
+                "",
+                "📊 *Overall Results:*",
+                f"• Total Cases: {overall_stats.get('totalCases', 0)}",
+                f"• Passed: {overall_stats.get('totalPassed', 0)}",
+                f"• Failed: {overall_stats.get('failedCases', 0)}",
+                f"• Pass Rate: {overall_stats.get('passPercentage', 0):.1f}%",
+                "",
+                f"📝 *Logs:* {log_stats.get('total', 0)} total | {log_stats.get('error', 0)} errors",
+                ""
             ]
             
-            # Add API/Channel details in the new tabular format if available
+            # Add API/Channel details in dynamic tabular format if available
             if test_results:
+                message_lines.append("🔍 *API/Channel Breakdown:*")
                 message_lines.append("```")
                 
-                # Create dynamic table with merged_data parameter
-                table_lines = self.create_dynamic_table(test_results, merged_data,selected_env)
+                # Create dynamic table
+                table_lines = self.create_dynamic_table(test_results)
                 message_lines.extend(table_lines)
                 
                 message_lines.append("```")
@@ -464,7 +437,7 @@ class EmailReporter:
             print(f"❌ Failed to send email report: {str(e)}")
             return False
     
-    def send_report(self, merged_data: Dict[str, Any],selected_env:str, method: str = "chat") -> Dict[str, bool]:
+    def send_report(self, merged_data: Dict[str, Any], method: str = "chat") -> Dict[str, bool]:
         """
         Send test results report via email, Google Chat, or both.
         
@@ -483,6 +456,5 @@ class EmailReporter:
             result["email"] = self.send_report_email(merged_data)
             
         if method in ("chat", "both"):
-            # result["chat"] = self.send_to_google_chat(merged_data, region,selected_env)
-            pass
+            result["chat"] = self.send_to_google_chat(merged_data, region)
         return result

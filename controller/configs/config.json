@@ -1,14 +1,6 @@
 {
     "regions": [
-        "peru",
-        "colombia",
-        "india",
-        "singapore",
-        "malaysia",
-        "cambodia",
-        "indonesia",
-        "vietnam",
-        "KH-Ferry"
+        "omega"
     ],
-    "LIBRARY_NAME": "rb-capi-automation"
+    "LIBRARY_NAME": "ai-automation-poc"
 }

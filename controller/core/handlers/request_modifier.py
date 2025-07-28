@@ -43,6 +43,8 @@ class EnumConstants:
     LOCAL_CONFIG_RESCHEDULED_DOJ = LocalConfigKey.RESCHEDULED_DOJ.value
     LOCAL_CONFIG_CURRENT_CHANNEL = LocalConfigKey.CURRENT_CHANNEL.value
     LOCAL_CONFIG_MERGED_CONFIG_PATH = LocalConfigKey.MERGED_CONFIG_PATH.value
+    CUSTOM_INPUT_DATA = LocalConfigKey.CUSTOM_INPUT_DATA.value
+    CUSTOM_DATA_CURR_IDX = LocalConfigKey.CUSTOM_API_IDX.value
     
     GLOBAL_CONFIG_BASE_URL = GlobalConfigKey.BASE_URL.value
     GLOBAL_CONFIG_PATH_CONFIG = GlobalConfigKey.PATH_CONFIG.value
@@ -112,6 +114,7 @@ class RequestModifier:
             #here 
             self.override_base_url = self.override_endpoint_config.get("override_base_url") if self.override_endpoint_config else None
             self.apis_to_override = self.override_endpoint_config.get("associated_apis") if self.override_endpoint_config else None
+            self.custom_input_data = None
             if not self.base_url:
                 self.logger.log_debug("Base URL not found in global store")
             if not self.path_config:
@@ -140,9 +143,10 @@ class RequestModifier:
                 self.logger.log_debug("Empty URL provided to replace_doj_in_url") 
             return url 
             
-        try: 
+        try:
+        
             env_data: Optional[Dict] = self.global_store.get_value(EnumConstants.GLOBAL_CONFIG_ENV_DATA) 
-                
+            
             if not env_data: 
                 if self.logger:
                     self.logger.log_info("No environment data found, skipping DOJ replacement") 
@@ -153,8 +157,14 @@ class RequestModifier:
                 if self.logger:
                     self.logger.log_info("No date configuration found, skipping DOJ replacement") 
                 return url 
-
-            journey_date: str = self._get_journey_date(date_config, env_data, api_name)
+            
+            # use the custom input data if available and index is set
+            self.custom_input_data = self.local_store.get_value(EnumConstants.CUSTOM_INPUT_DATA)
+            self.custom_curr_idx = self.local_store.get_value(EnumConstants.CUSTOM_DATA_CURR_IDX)    
+            custom_date: Optional[str] = None
+            if self.custom_input_data:
+                custom_date: Optional[str] = self.custom_input_data.get(api_name,{}).get(self.custom_curr_idx,{}).get("path_params",{}).get("doj",None)
+            journey_date: str = self.calculate_standard_date(custom_date,"%Y-%m-%d") if custom_date  else self._get_journey_date(date_config, env_data, api_name)
             modified_url: str = self.replace_date_in_url(url, journey_date) 
             
             if modified_url != url and self.logger: 
@@ -282,6 +292,12 @@ class RequestModifier:
         
         return journey_date
 
+    """
+    **************************************************************************************************************************************
+     Not handled custom input reschedule date will take onward + randomOffset as of now Please refer below function if needed to implement
+    **************************************************************************************************************************************
+    """
+
     def _reschedule_journey(self, current_date: str, date_format: str, env_data: Dict) -> str:
         """
         Apply rescheduling offset to an existing journey date.
@@ -299,9 +315,9 @@ class RequestModifier:
         
         if self.logger:
             self.logger.log_debug(f"Modifying existing DOJ {current_date} with reschedule offset {reschedule_offset}") 
-        
+
         journey_datetime: datetime = datetime.strptime(current_date, date_format) + timedelta(days=reschedule_offset) 
-        rescheduled_date: str = journey_datetime.strftime(date_format) 
+        rescheduled_date: str =  journey_datetime.strftime(date_format) 
         
         self.local_store.set_value(EnumConstants.LOCAL_CONFIG_DOJ, rescheduled_date) 
         self.local_store.set_value(EnumConstants.LOCAL_CONFIG_IS_RESCHEDULED, True) 
@@ -454,12 +470,23 @@ class RequestModifier:
             dependency: Dict = dependencies[request_name]
             if self.logger:
                 self.logger.log_debug(f"Found dependency configuration for {request_name}")
-
+            
+            ## take the input and index 
+            self.custom_input_data = self.local_store.get_value(EnumConstants.CUSTOM_INPUT_DATA)
+            self.custom_curr_idx = self.local_store.get_value(EnumConstants.CUSTOM_DATA_CURR_IDX)
+            # Handle path parameters if specified in input
+            custom_path_input = None
+            if self.custom_input_data:
+                custom_path_input: Optional[Dict] = self.custom_input_data.get(request_name,{}).get(self.custom_curr_idx,{}).get("path_params",None)
             # Handle path parameters if specified
             if dependency.get("replace_path_params"):
                 if self.logger:
                     self.logger.log_info(f"Replacing path parameters for {request_name}")
                 url = self.process_path_params(request_name)
+            elif custom_path_input:
+                if self.logger:
+                    self.logger.log_info(f"Using custom path parameters for {request_name}")
+                url = self.process_custom_path_params(custom_path_input,url=url,request_name=request_name)
 
             # Apply additional URL transformations
             if(self.global_store.get_value("env_data").get("modify_request")):  
@@ -531,6 +558,56 @@ class RequestModifier:
                     self.dependency_manager.extract_values(data, request_name, operation_type)
         
         return query_params, headers, payload
+    
+
+    def process_custom_path_params(self,path_input:Optional[Dict],url:str, request_name: str) -> str:
+        """
+        Replace path parameters dynamically using values from custom Input.
+        
+        Args:
+            path_input (Optional[Dict]): Custom input data for path parameters
+            url (str) : url of the request
+            request_name (str): Name of the request to process
+            
+        Returns:
+            str: URL with path parameters replaced
+        """
+        if not request_name:
+            if self.logger:
+                self.logger.log_debug("No request name provided for path parameter processing")
+            return f"{self.base_url}/unknown"
+            
+            
+        try:
+            api_path: str = url
+            if self.logger:
+                self.logger.log_debug(f"Processing path parameters for {request_name}, template: {api_path}")
+
+
+            for param in api_path.split("/{")[1:]:
+                param_name: str = param.split("}")[0]
+                value = path_input.get(param_name,None)
+                
+                if value is not None:
+                    if self.logger:
+                        self.logger.log_debug(f"Replacing path parameter {param_name} with value {value}")
+                    api_path = api_path.replace(f"{{{param_name}}}", str(value))
+                else:
+                    if self.logger:
+                        self.logger.log_debug(f"Value for path parameter {param_name} not found in local store")
+
+            
+            if self.logger:
+                self.logger.log_info(f"Generated URL with path parameters: {api_path}")
+            return api_path
+            
+        except Exception as e:
+            if self.logger:
+                self.logger.log_error(f"Error processing path parameters for {request_name}: {str(e)}")
+            return f"{self.base_url}/{request_name}"
+        
+
+
     def process_path_params(self, request_name: str) -> str:
         """
         Replace path parameters dynamically using values from LocalStore.
@@ -583,7 +660,6 @@ class RequestModifier:
             if self.logger:
                 self.logger.log_error(f"Error processing path parameters for {request_name}: {str(e)}")
             return f"{self.base_url}/{request_name}"
-
     # -------------------- Dependency Management Methods --------------------
 
     def load_dependencies(self) -> Dict:

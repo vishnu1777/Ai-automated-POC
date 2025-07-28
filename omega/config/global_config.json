@@ -1,0 +1,32 @@
+{
+  "ferry_search": {
+    "store": {
+      "root_level_data": {
+        "json_paths": {
+          "srcCountry": "SrcCountry",
+          "desCountry": "DesCountry",
+          "oopsMsg": "oopsMsg"
+        }
+      },
+      "ferry_inventory_data": {
+        "json_paths": {
+          "routeId": "SearchResponse[*].routeId",
+          "serviceId": "SearchResponse[*].serviceId",
+          "vendorId": "SearchResponse[*].vendorId",
+          "sourceId": "SearchResponse[*].sourceId",
+          "destinationId": "SearchResponse[*].destinationId",
+          "depTime": "SearchResponse[*].depTime",
+          "arrTime": "SearchResponse[*].arrTime",
+          "ferryType": "SearchResponse[*].ferryType",
+          "serviceName": "SearchResponse[*].serviceName",
+          "travelsName": "SearchResponse[*].travelsName",
+          "avSeats": "SearchResponse[*].avSeats",
+          "journeyDuration": "SearchResponse[*].journeyDuration"
+        }
+      }
+    }
+  },
+  "ferry_seatlayout": {
+    "replace_path_params": true
+  }
+}

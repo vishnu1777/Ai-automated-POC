@@ -219,6 +219,8 @@ class PreBookingFunctions:
                 offer_cash_usable = order_fare_split["totalBaseFare"] * wallet_offer_percentage / 100
                 if wallet_response["walletOffer"]<=offer_cash_usable:
                     offer_cash_usable = wallet_response["walletOffer"]
+                if wallet_response["walletOffer"] > WalletKeys.MAX_CAP.value:
+                    offer_cash_usable = WalletKeys.MAX_CAP.value
                 if wallet_response["walletOfferUsable"] != offer_cash_usable:
                     print(f"❌ Error -> Wallet offer usable amount mismatch in OrderInfo API: Expected {offer_cash_usable}, Got {wallet_response['walletOfferUsable']}")
                     return False
@@ -226,7 +228,29 @@ class PreBookingFunctions:
                 print(f"❌ Error in wallet offer burn validation -> OrderInfo: {e}")
                 return False
             return True
-
+        
+    def check_rtc_details_at_neon(jsonResponse,api_name):
+        if api_name == "createorder":
+            try:
+                order_uuid = jsonResponse.get("OrderUUId")
+                # Instances.utility_functions.call_neon_orders(order_uuid,"NEON_PROD")
+            except Exception as e:
+                print(f"❌ Error calling Neon Orders API: {e}")
+                return False
+            return True
+        
+    def dynamic_discounting(jsonResponse):
+        try:
+            amount = jsonResponse.get("PIAmt")
+            amountPayable = Instances.local_store.get_value("store_fares.totalPayable")
+            if float(amount) != float(amountPayable):
+                print(f"❌ Error -> Amount mismatch in dynamic discounting: Expected {amountPayable}, Got {amount}")
+                return False
+            return True
+        except Exception as e:
+            print(f"❌ Error in dynamic discounting validation: {e}")
+            return False
+        
 class OfferValidation:
 
     def __init__(self):

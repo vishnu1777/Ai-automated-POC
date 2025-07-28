@@ -5,6 +5,8 @@ from processors._base_action_handler import OperationHandler
 from processors._replace_processor import ReplaceOperationHandler
 from processors._sort_processor import SortOperationHandler
 from processors._store_processor import StoreOperationHandler
+from processors._store_processor_v2 import StoreOperationHandlerV2
+from processors._replace_processor_v2 import ReplaceOperationHandlerV2
 
 class OperationHandlerFactory:
     """
@@ -21,7 +23,11 @@ class OperationHandlerFactory:
         self._handler_instances: Dict[str, OperationHandler] = {}
         
         # Register default handlers
+        self.register_handler_class(ConfigKey.STORE.value, StoreOperationHandlerV2)
         self.register_handler_class(ConfigKey.STORE.value, StoreOperationHandler)
+        # replace
+        ##
+        self.register_handler_class(ConfigKey.REPLACE.value, ReplaceOperationHandlerV2)
         self.register_handler_class(ConfigKey.REPLACE.value, ReplaceOperationHandler)
         self.register_handler_class(ConfigKey.SORT.value, SortOperationHandler)
         # Add more default handlers as needed

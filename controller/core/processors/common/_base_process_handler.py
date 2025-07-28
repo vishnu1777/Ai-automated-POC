@@ -14,7 +14,7 @@ from processors.strategy._extraction_strategy import ExtractionStrategy, UniqueV
 from utils import error_handling
 from utils.global_store import LocalStore, GlobalStore
 from manager.logger_manager import LoggerManager
-
+from utils.json_path_parser import JSONPathParser
 
 class EnumConstants:
     # Processing Types
@@ -49,6 +49,7 @@ class EnumConstants:
     SCENARIO_PATH = LocalConfigKey.SCENARIO_PATH.value
     MERGED_CONFIG_PATH = LocalConfigKey.MERGED_CONFIG_PATH.value
     DOJ = LocalConfigKey.DOJ.value
+    BOARDING_TIME = LocalConfigKey.BOARDING_TIME.value
 
     # Db config keys
     FETCH_FIRST = DBConfigKeys.FETCH_FIRST.value
@@ -80,6 +81,7 @@ class BaseOperationUtil:
         self.local_store = LocalStore()
         self.global_store = GlobalStore()
         self.logger.log_debug(f"Initialized {self.__class__.__name__}")
+        self.jp_parser:JSONPathParser = JSONPathParser()  
 
     def detect_date_format(self, date_str: str) -> Optional[str]:
         """
@@ -125,8 +127,127 @@ class BaseOperationUtil:
         except Exception as e:
             self.logger.log_error(f"Error detecting date format: {str(e)}")
             return None
+    
+    def convert_time_format(self, time_str: str) -> str:
+        """
+        Convert time format from colon format (HH:MM) to dot format (HH.MM).
+        
+        This method specifically handles boarding time format conversion where
+        the time format needs to be changed from "22:05" to "22.05" for API compatibility.
+        
+        Args:
+            time_str (str): The time string in HH:MM format
+            
+        Returns:
+            str: The time string converted to HH.MM format
+            
+        Raises:
+            ValueError: If the time string has an invalid format
+            TypeError: If the input is not a string
+            Exception: For other unexpected errors during conversion
+            
+        Example:
+            >>> convert_time_format("22:05")
+            "22.05"
+            >>> convert_time_format("04:30")
+            "04.30"
+        """
+        try:
+            if not isinstance(time_str, str):
+                raise TypeError(f"Time value must be a string, got {type(time_str)}")
+                
+            if not time_str:
+                raise ValueError("Empty time string provided")
+            
+            # Check if it's a valid time format (HH:MM)
+            import re
+            time_pattern = r'^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+            if not re.match(time_pattern, time_str):
+                # If it doesn't match HH:MM format, return as-is
+                self.logger.log_debug(f"Time string '{time_str}' doesn't match HH:MM format, returning unchanged")
+                return time_str
+            
+            # Convert colon to dot
+            converted_time = time_str.replace(':', '.')
+            self.logger.log_debug(f"Converted time format from '{time_str}' to '{converted_time}'")
+            return converted_time
+            
+        except (ValueError, TypeError) as e:
+            self.logger.log_error(f"Error converting time format '{time_str}': {str(e)}")
+            raise
+        except Exception as e:
+            self.logger.log_error(f"Unexpected error in convert_time_format: {str(e)}")
+            raise ValueError(f"Failed to convert time format '{time_str}': {str(e)}")
         
     def _process_extraction_config(self,
+                             response_data: Dict[str, Any],
+                             extraction_config: Dict[str, Any],
+                             processor_func: Callable) -> None:
+        """
+        Process extraction configurations using the specified processor function.
+        
+        Common helper function that handles the extraction configuration processing logic
+        used by both store and replace operations. Extracts values according to the config
+        and calls the appropriate processor function to handle the extracted data.
+        
+        Args:
+            response_data (Dict[str, Any]): The API response data to process
+            extraction_config (Dict[str, Any]): Configuration mapping keys to extraction specifications
+            processor_func (Callable): Function to call with extracted data (either store or update)
+            
+        Raises:
+            KeyError: When a required configuration key is missing
+            ValueError: When configuration format is invalid or incompatible
+            Exception: For other extraction process errors
+            
+        Note:
+            This method handles special processing for the 'location' key and normalizes
+            configurations to a list format for uniform processing.
+        """
+        if not extraction_config:
+            self.logger.log_error("Empty extraction configuration provided")
+            return
+            
+        self.logger.log_debug(f"Processing extraction config with {len(extraction_config)} keys")
+        
+        for target_key, config in extraction_config.items():
+            if target_key == EnumConstants.LOCATION:  # Special handling for location key
+                self.logger.log_debug(f"Skipping special key: {target_key}")
+                continue  
+            try:
+                # Normalize configuration to list format for uniform processing
+                config_list = config if isinstance(config, list) else [config]
+                self.logger.log_debug(f"Processing key '{target_key}' with {len(config_list)} rule(s)")
+                
+                for extraction_rule in config_list:
+                    if not isinstance(extraction_rule, dict):
+                        self.logger.log_error(
+                            f"Invalid extraction rule format for key: {target_key}, expected dict but got {type(extraction_rule)}")
+                        continue
+
+                    # Extract configuration components
+                    json_paths = extraction_rule.get(EnumConstants.JSON_PATHS, {})
+                    conditions = extraction_rule.get(EnumConstants.CONDITION, [])
+                    
+                    # Extract additional configuration flags
+                    additional_flags = {k: v for k, v in extraction_rule.items() 
+                                    if k not in {EnumConstants.JSON_PATHS, EnumConstants.CONDITION}}
+                    
+                    # Call the appropriate processor function
+                    self.logger.log_debug(f"Calling processor function for key: {target_key}")
+                    processor_func(response_data, target_key, json_paths, conditions, **additional_flags)
+                    
+            except KeyError as error:
+                error_handling.set_status_failed(response_data)
+                self.logger.log_error(f"Missing required key in config for '{target_key}': {str(error)}")
+            except ValueError as error:
+                error_handling.set_status_failed(response_data)
+                self.logger.log_error(f"Invalid value in config for '{target_key}': {str(error)}")
+            except Exception as error:
+                error_handling.set_status_failed(response_data)
+                self.logger.log_error(f"Error processing key '{target_key}': {str(error)}")
+
+    def _process_extraction_config_v2(self,
                              response_data: Dict[str, Any],
                              extraction_config: Dict[str, Any],
                              processor_func: Callable) -> None:

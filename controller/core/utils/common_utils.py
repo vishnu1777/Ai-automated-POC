@@ -1,5 +1,5 @@
 import requests,json
-from constants.framework_constants.all_configs import UrlConfig
+from constants.framework_constants.all_configs import UrlConfig,EndPoints
 
 class UtilityFunctions:
     
@@ -52,6 +52,30 @@ class UtilityFunctions:
             return False
         return response.json()
 
+    def get_access_token(self):
+        try:
+            request_url = "http://neon.intlomsproxy.redbus.in/_token.curl"
+            response = requests.get(request_url)
+        except Exception as e:
+            print("❌ Error while fetching access token:", e)
+            return None
+        return response.text.strip()
+
+
+    # please pass endpoint as NEON_PP or NEON_PROD
+    def call_neon_orders(self, order_uuid: str, endpoint:str = "NEON_PP"):
+        if endpoint == "NEON_PP":
+            neon_endpoint = EndPoints.NEON_PP.value
+        else:
+            neon_endpoint = EndPoints.NEON_PROD.value
+            access_token = self.get_access_token()
+        requestURL = neon_endpoint +  str(UrlConfig.NEON_ORDERS.value).replace("e23aacb43a05e0069ad0cec801010100", order_uuid)
+        try:
+            response = requests.get(requestURL)
+        except Exception as e:
+            print("❌ Request failed:", e)
+            return False
+        return response.json()
 
     # util functio to calculate all fare related cases for orderInfo
     def validate_orderinfo(self,jsonResponse,discount_percentage,max_discount):

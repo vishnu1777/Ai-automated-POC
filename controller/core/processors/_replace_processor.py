@@ -293,6 +293,14 @@ class ReplaceOperationHandler(OperationHandler, BaseOperationUtil):
                         self.logger.log_error(f"Error formatting date for '{store_key}': {str(e)}")
                         continue
                 
+                # Special handling for boarding time values (convert HH:MM to HH.MM)
+                if store_key.endswith(EnumConstants.BOARDING_TIME):
+                    try:
+                        value = self.convert_time_format(value)
+                    except (ValueError, TypeError) as e:
+                        self.logger.log_error(f"Error converting time format for '{store_key}': {str(e)}")
+                        continue
+                
                 # Append or create multi-select values
                 if dict_key in temp_values:
                     if isinstance(temp_values[dict_key], list):
@@ -348,6 +356,14 @@ class ReplaceOperationHandler(OperationHandler, BaseOperationUtil):
                         value = self._format_date_value(value, target_dict.get(dict_key, ""))
                     except (ValueError, TypeError) as e:
                         self.logger.log_error(f"Error formatting date for '{store_key}': {str(e)}")
+                        continue
+                
+                # Special handling for boarding time values (convert HH:MM to HH.MM)
+                if store_key.endswith(EnumConstants.BOARDING_TIME):
+                    try:
+                        value = self.convert_time_format(value)
+                    except (ValueError, TypeError) as e:
+                        self.logger.log_error(f"Error converting time format for '{store_key}': {str(e)}")
                         continue
                     
                 target_dict[dict_key] = value

@@ -4,7 +4,7 @@ from pathlib import Path
 from copy import deepcopy
 import shutil
 from typing import Any, Dict
-
+import yaml
 
 def cleanup_logs() -> None:
     """Delete the logs directory."""
@@ -47,6 +47,30 @@ def delete_file(file_path: str) -> bool:
         print(f"⚠️ Error occurred while deleting the file: {e}")
         return False
 
+def read_yaml_file(file_path: str) -> Dict:
+    """
+    Reads and returns the content of a YAML file.
+    
+    Args:
+        file_path (str): Path to the YAML file.
+    
+    Returns:
+        dict: Parsed YAML content or an empty dictionary on failure.
+    """
+    
+    if not os.path.exists(file_path):
+        print(f"⚠️ Warning: {file_path} not found.")
+        return {}
+    
+    try:
+        with open(file_path, "r", encoding="utf-8") as file:
+            return yaml.safe_load(file) or {}
+    except yaml.YAMLError as e:
+        print(f"⚠️ Error reading {file_path}: {e}")
+        return {}
+    except Exception as e:
+        print(f"⚠️ Unexpected error while reading {file_path}: {e}")
+        return {}
 
 def read_json_file(file_path: str) -> Dict:
     """

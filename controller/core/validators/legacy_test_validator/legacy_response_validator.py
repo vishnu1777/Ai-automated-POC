@@ -51,7 +51,7 @@ class LegacyAPIResponseValidator:
             self.local_store = LocalStore()
             self.global_store = GlobalStore()
             self.logger = LoggerManager(self.__class__.__name__)
-            
+            self.custom_input_validation = None
             # Get required paths and settings from the store
             self.scenario_path = self.local_store.get_value(ValidationConstants.Store.SCENARIO_PATH)
             self.current_channel = self.local_store.get_value(ValidationConstants.Store.CURRENT_CHANNEL)
@@ -215,7 +215,9 @@ class LegacyAPIResponseValidator:
             self.logger.log_info(f"Starting validation for API: {api_name}")
             
             # Construct path to validation rules file
-            file_path = os.path.join(self.scenario_path, "validations", self.current_channel, self.api_name + ".csv")
+            if self.local_store.get_value(LocalConfigKey.CUSTOM_INPUT_DATA.value):
+                self.custom_input_validation:str = self.local_store.get_value(LocalConfigKey.CUSTOM_INPUT_DATA.value).get(api_name,{}).get(LocalConfigKey.CUSTOM_API_IDX.value,{}).get("validation_file",None)
+            file_path = os.path.join(self.scenario_path, "validations", self.current_channel, self.custom_input_validation if self.custom_input_validation else self.api_name + ".csv")
             self.logger.log_debug(f"Looking for validation rules at: {file_path}")
             
             # If validation file doesn't exist, skip validation
