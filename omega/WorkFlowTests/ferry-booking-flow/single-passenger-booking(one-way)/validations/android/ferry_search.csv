@@ -110,4 +110,4 @@ SearchResponse[0].destinationName,,Yes,,,,,,,,,Yes
 SearchResponse[0].vehicleType,,Yes,,,,,,,"FERRY",,Yes
 SearchResponse[0].rbPrefCode,,Yes,,,,,,,,,Yes
 SearchResponse[0].sourceName,,Yes,,,,,,,,,Yes
-SearchResponse[0].rating,,Yes,,,,,,,float,,Yes
+SearchResponse[0].rating,,Yes,,,,,,float,,,Yes
