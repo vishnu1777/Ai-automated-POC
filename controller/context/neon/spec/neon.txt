@@ -1,0 +1,1903 @@
+
+Create order :
+curl --location 'localhost:8000/v4/orders/item/13' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "bookingCustomerDetails": {
+        "email": "test@har.com",
+        "mobileNo": "918777756321",
+        "name": "har",
+        "rbUserId": -1,
+        "title": "Ms"
+    },
+    "businessUnit": "REDBUS_FERRY_KH",
+    "selectedPaymentCurrency": "USD",
+    "salesChannel": "MOBILEAPP",
+   “currencyConversion”:[],
+    "orderItems": [
+        {
+            "itemType": "GENERIC_ITEM",
+            "category": "TRANSPORT",
+            "subCategory": "FERRY",
+            "gstPercent": 0,
+            "title": "Cambodia Ferry",
+            "subTitle": "Ferry Ride",
+            "businessUnit": "REDBUS_FERRY_KH",
+            "purchaseItemCurrency": "USD",
+            "cancellationPolicy": "0:-1:-1:-1;",
+            "behaviour": {
+                "fullCancellation": 1,
+                "partialCancellation": 1,
+                "reschedule": 1
+            },
+            "isPartialCancellationAllowed": false,
+            "isRescheduleAllowed": false,
+            "dateOfRealization": "2026-02-20T13:59:28",
+            "serviceProviderId": "2345",
+            "serviceProviderName": "ferryTravels",
+            "salesChannel": "MOBILEWEB",
+            "clientIp": "192.192.192.192",
+            "linkType": "LIFECYCLE",
+            "isInFunnel": true,
+            "isVendorIntegration": false,
+            "isAddonAllowed": false,
+            "isAutoTentative": false,
+            "tentativeExpiresAt": 1756287765,
+            "advId": "test",
+            "extraDetails": {
+                "amenities": [
+                    1,
+                    2,
+                    3
+                ],
+                "transactionCharge": 0.0,
+                "ferryType": "Ferry5",
+                "inventoryType": "KHFerry",
+                "subItemsCount": 1,
+                "blockKey": null,
+                "routeId": "12164814",
+                "droppingPoint": "Batam Centre",
+                "isZeroRefundAllowed": false,
+                "sourceLocationId": "192997",
+                "boardingGridPointId": "311255",
+                "isNoSeatLayout": true,
+                "bpIdentifier": "311255",
+                "srcLocationId": "192997",
+                "isReturnTrip": false,
+                "sourceLocation": "Johor Bahru",
+                "dateOfService":"2025-07-28T09:25:00",
+                "isReturnOffer": 0,
+                "inFunnelPass": false,
+                "isFlexibleBooking": false,
+                "pnr": "123",
+                "isQRCodeBooking": false,
+                "rescheduleChargeTrueValue": 0.0,
+                "droppingGridPointId": "297415",
+                "dateOfPurchase": "2025-07-26T16:21:49",
+                "serviceId": "65",
+                "boardingTz": "UTC+08:00",
+                "droppingTz": "UTC+08:00",
+                "ticketDetails": {
+                    "boardingPointDetails": {
+                        "address": {
+                            "addressLine1": "CaddressLine1",
+                            "addressLine2": "CaddressLine2",
+                            "city": "Bangalore",
+                            "state": "Karnataka",
+                            "country": "India",
+                            "pincode": "560008"
+                        },
+                        "landMark": "TestBPLand",
+                        "time": "2025-07-30T17:45:00",
+                        "location": {
+                            "lon": 78.11508,
+                            "lat": 13.126222
+                        },
+                        "contactNos": [
+                            "9019411236",
+                            "9880685145"
+                        ]
+                    },
+                    "droppingPointDetails": {
+                        "address": {
+                            "addressLine1": "CaddressLine1",
+                            "addressLine2": "CaddressLine2",
+                            "city": "Bangalore",
+                            "state": "Karnataka",
+                            "country": "India",
+                            "pincode": "560008"
+                        },
+                        "timezone" : "UTC+07:00",
+                        "landMark": "TestDPLand",
+                        "time": "2025-07-30T17:45:00",
+                        "location": {
+                            "lon": 78.11508,
+                            "lat": 13.126222
+                        },
+                        "contactNos": [
+                            "9019411236",
+                            "9880685145"
+                        ]
+                    }
+                },
+                "returnDetails": {
+                    "routeId": "12164830",
+                    "primaryBoardingTime": "2025-08-03T05:30:00",
+                    "droppingTz": "UTC+08:00",
+                    "droppingTime": "2025-08-03T07:00:00",
+                    "boardingTime": "2025-08-03T05:30:00"
+                },
+                "rescheduleExcessTrueValue": 0.0,
+                "startingLocation": "Johor Bahru",
+                "transactionChargeTrueValue": 0.0,
+                "primaryBoardingTime": "2025-07-30T17:45:00",
+                "boardingTime": "2025-08-01T02:00:00",
+                "startingLocationId": "192997",
+                "boardingGridPoint": "Stulang Laut Ferry Terminal",
+                "destinationLocationId": "297414",
+                "dpIdentifier": "297415",
+                "dstLocationName": "Batam Centre",
+                "dstLocationId": "297414",
+                "boardingPoint": "Stulang Laut (Berjaya Waterfront/ The Zon Ferry Terminal)",
+                "boardingPointId": "1254",
+                "droppingPointId": "1267",
+                "droppingGridPoint": "800grid",
+                "destinationLocation": "Batam",
+                "srcLocationName": "srcName",
+                "droppingTime": "2025-08-01T02:00:00",
+                "isLastMinute": false,
+                "isLMB": 0,
+                "spotCancellationMinutes": 0,
+                "IsRZoneBooking": false,
+                "isRapAllowedTransaction": false,
+                "isMIMBooking": false,
+                "journeyType":"ONWARD"
+            },
+            "inclusion": [
+                "uniqueids3bucket",
+                "2344"
+            ],
+            "exclusion": [
+                "1234",
+                "2344"
+            ],
+            "tnc": [
+                "124234"
+            ],
+            "staticDataRef": [
+                "124234"
+            ],
+            "isAggregator": 0,
+            "viewDetails": {},
+            "subOrderItems": [
+                {
+                    "name": "SeatName1",
+                    "isPartiallyCancellable": true,
+                    "isPrimaryPassenger": true,
+                    "quantity": 1,
+                    "customerPriceBreakUp": [
+                        {
+                            "componentName": "BASIC_FARE",
+                            "value": 80.0,
+                            "refundableValue": 80.0,
+                            "isCancellationPolicyApplicable": true
+                        }
+                    ],
+                    "custInfo": {
+                        "id": 0,
+                        "title": "",
+                        "name": "sim chee keng",
+                        "idProofType": "Passport No",
+                        "proofId": "A61602612",
+                        "issuingAuthority": null,
+                        "mobileNo": "60193158899",
+                        "alternateNumber": "",
+                        "age": 45,
+                        "email": "mikesim8@gmail.com",
+                        "gender": "MALE",
+                        "address": {
+                            "addressLine1": null,
+                            "addressLine2": null,
+                            "city": null,
+                            "state": null,
+                            "country": "Malaysia",
+                            "pincode": null
+                        },
+                        "dateOfBirth": "1980-07-04",
+                        "additionalDetails": {
+                            "4": "sim chee keng",
+                            "5": "mikesim8@gmail.com",
+                            "6": "60193158899",
+                            "7": "Malaysia",
+                            "8": "04/07/1980",
+                            "9": "14/11/2029",
+                            "10": "A61602612",
+                            "22": "Male",
+                            "65": "19/06/2024"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}'
+
+
+Response :
+{
+    "status": "SUCCESS",
+    "errors": [],
+    "data": {
+        "uuid": "4f8b229b3af6e0068fc8999901010400",
+        "paymentDetails": [],
+        "orderItemDetails": [
+            {
+                "tin": "U8S79963",
+                "orderItemUuid": "4f9e82c33af6e0068fc8999901020400",
+                "orderItemId": 14029435459343897,
+                "addonUuid": null
+            }
+        ],
+        "id": 14029435449185497
+    }
+}
+
+
+Tentative :
+gdsFareBreakup, totalTaxCollected and loungeDetails are removed
+
+curl --location --request PUT 'localhost:8000/v4/orders/item/13/tentative/4f8b229b3af6e0068fc8999901010400' \
+--header 'MRISessionId: qatest-pos14t14rfty7n9olk2qs4rgb789stu_qatest-pla14t14rfty7n9olk2qs4rgb789stu' \
+--header 'category: TRANSPORT' \
+--header 'subcategory: FERRY' \
+--header 'Content-Type: application/json' \
+--data '{
+    "orderItems": [
+        {
+            "orderItemUuid": "4f9e82c33af6e0068fc8999901020400",
+            "tentativeDetails": {
+                "tentativeExpiresAt": null,
+                "txnID": "TS250706060624857187LLSH-TS250706060625820479IKTG",
+                "errorCode": "SUCCESS",
+                "errorDesc": null,
+                "tentativeBookingKey": "RB_WEB_DIRECT::14014097478082777|12508515|2025-07-08#12508447",
+                "respCode": "SUCCESS",
+                "commission": 10.0,
+                "commPerCentage": 10.0,
+                "integrationType": "BitlaIntlFerry",
+                "exInfo": null,
+                "gdsFareBreakup": null,
+                "subOrderItems": [
+                    {
+                        "name": "NA",
+                        "customerPriceBreakUp": [
+                            {
+                                "componentName": "BASIC_FARE",
+                                "value": 100,
+                                "trueValue": 160.0,
+                                "refundableValue": 100,
+                                "isCancellationPolicyApplicable": null
+                            }
+                        ]
+                    }
+                ]
+            },
+            "status": "SUCCESS",
+            "salesChannel": "WEBDIRECT",
+            "serviceProviderName": "Indomas Ferry",
+            "serviceProviderId": "33143",
+            "clientIp": null,
+            "cancellationPolicy": "0:-1:-1:-1;",
+            "purchaseItemCurrency": "USD",
+            "totalTaxCollected": null,
+            "markupCharge": null,
+            "transactionCharge": 0.0,
+            "transactionChargeTrueValue": 0.0,
+            "seasonalVendorMarkUpCharge": null,
+            "loungeDetails": null,
+            "viewDetails": {
+                "Discount": 0.0,
+                "txnCharge": 0.0,
+                "vendorFare": [
+                    {
+                        "Value": 160.0,
+                        "Key": "1"
+                    }
+                ],
+                "IsUnblockSuccessful": null,
+                "blockTimeOmega": 20,
+                "FareBreakUpMap": null
+            },
+            "rescheduleCharge": 0.0,
+            "rescheduleExcess": 0.0,
+            "redbusRescheduleExcess": 0.0,
+            "isAggregator": 0,
+            "rescheduleChargeTrueValue": 0.0,
+            "rescheduleExcessTrueValue": 0.0
+        }
+    ]
+}'
+
+Response : 
+
+{
+    "status": "SUCCESS",
+    "errors": [],
+    "data": {
+        "uuid": "9a24526b3afce0068fc8999901011500",
+        "tags": [],
+        "selectedPaymentCurrency": "USD",
+        "salesChannel": "MOBILEAPP",
+        "refDomain": "",
+        "pi_service_uuid": "9a2809a03afcf0067eb9e58702011500",
+        "paymentSession": {
+            "uuid": "9a24526b3afce0068fc8999901011500",
+            "refundableSurplus": {
+                "currencyType": "USD",
+                "amount": 0.0
+            },
+            "paymentItemList": [],
+            "orderValue": {
+                "currencyType": "USD",
+                "amount": 100.0
+            },
+            "orderId": 14029651620041561,
+            "minAmountReceivable": {
+                "currencyType": "USD",
+                "amount": 0.0
+            },
+            "id": 14029651620041561,
+            "creationTime": "2025-07-28T12:40:52",
+            "businessUnit": "REDBUS_FERRY_KH",
+            "amountReceivable": {
+                "currencyType": "USD",
+                "amount": 100.0
+            },
+            "amountPaid": {
+                "currencyType": "USD",
+                "amount": 0.0
+            }
+        },
+        "otherItems": {
+            "GENERIC_ITEM": [
+                {
+                    "salesChannel": "WEBDIRECT",
+                    "title": "Cambodia Ferry",
+                    "subItemsCount": 1,
+                    "cancellationPolicy": "0:-1:-1:-1;",
+                    "id": 14029651622656137,
+                    "tentativeExpiresAt": 1756287765,
+                    "isPartialCancellationAllowed": false,
+                    "status": "TENTATIVE_SUCCESSFUL",
+                    "category": "TRANSPORT",
+                    "staticDataRef": [
+                        "124234"
+                    ],
+                    "purchaseItemCurrency": "USD",
+                    "deviceDetails": {},
+                    "subCategory": "FERRY",
+                    "dateOfPurchase": "2025-07-28T12:40:52",
+                    "behaviour": {
+                        "reschedule": 1,
+                        "partialCancellation": 1,
+                        "fullCancellation": 1
+                    },
+                    "isPartialPaymentAllowed": false,
+                    "amountAvailable": 0.0,
+                    "subOrderItems": [
+                        {
+                            "quantity": 1,
+                            "name": "NA",
+                            "isPrimaryPassenger": true,
+                            "isPartiallyCancellable": true,
+                            "customerPriceBreakUp": [
+                                {
+                                    "value": 100,
+                                    "trueValue": 160.0,
+                                    "refundableValue": 100,
+                                    "componentName": "BASIC_FARE"
+                                }
+                            ],
+                            "custInfo": {
+                                "title": "",
+                                "name": "sim chee keng",
+                                "idProofType": "Passport No",
+                                "id": 0,
+                                "gender": "MALE",
+                                "dateOfBirth": "1980-07-04",
+                                "age": 45,
+                                "address": {
+                                    "country": "Malaysia"
+                                },
+                                "additionalDetails": {
+                                    "9": "14/11/2029",
+                                    "8": "04/07/1980",
+                                    "7": "Malaysia",
+                                    "65": "19/06/2024",
+                                    "6": "60193158899",
+                                    "5": "mikesim8@gmail.com",
+                                    "4": "sim chee keng",
+                                    "22": "Male",
+                                    "10": "A61602612"
+                                }
+                            }
+                        }
+                    ],
+                    "linkType": "LIFECYCLE",
+                    "itemType": "GENERIC_ITEM",
+                    "subTitle": "Ferry Ride",
+                    "extraDetails": {
+                        "transactionCharge": 0.0,
+                        "srcLocationName": "srcName",
+                        "boardingPointId": "1254",
+                        "amenities": [
+                            1,
+                            2,
+                            3
+                        ],
+                        "subItemsCount": 1,
+                        "dateOfService": "2025-07-28T09:25:00",
+                        "inFunnelPass": false,
+                        "isFlexibleBooking": false,
+                        "droppingPointId": "1267",
+                        "isQRCodeBooking": false,
+                        "dateOfPurchase": "2025-07-26T16:21:49",
+                        "inventoryType": "KHFerry",
+                        "routeId": "12164814",
+                        "droppingPoint": "Batam Centre",
+                        "isZeroRefundAllowed": false,
+                        "boardingTz": "UTC+08:00",
+                        "isLastMinute": false,
+                        "sourceLocationId": "192997",
+                        "boardingGridPointId": "311255",
+                        "pnr": "123",
+                        "isNoSeatLayout": true,
+                        "isRapAllowedTransaction": false,
+                        "ferryType": "Ferry5",
+                        "bpIdentifier": "311255",
+                        "droppingTime": "2025-08-01T02:00:00",
+                        "srcLocationId": "192997",
+                        "isReturnTrip": false,
+                        "isLMB": 0,
+                        "ticketDetails": {
+                            "droppingPointDetails": {
+                                "time": "2025-07-30T17:45:00",
+		         “timezone”: "UTC+07:00",
+                                "location": {
+                                    "lon": 78.11508,
+                                    "lat": 13.126222
+                                },
+                                "landMark": "TestDPLand",
+                                "contactNos": [
+                                    "9019411236",
+                                    "9880685145"
+                                ],
+                                "address": {
+                                    "state": "Karnataka",
+                                    "pincode": "560008",
+                                    "country": "India",
+                                    "city": "Bangalore",
+                                    "addressLine2": "CaddressLine2",
+                                    "addressLine1": "CaddressLine1"
+                                }
+                            },
+                            "boardingPointDetails": {
+                                "time": "2025-07-30T17:45:00",
+                                "location": {
+                                    "lon": 78.11508,
+                                    "lat": 13.126222
+                                },
+                                "landMark": "TestBPLand",
+                                "contactNos": [
+                                    "9019411236",
+                                    "9880685145"
+                                ],
+                                "address": {
+                                    "state": "Karnataka",
+                                    "pincode": "560008",
+                                    "country": "India",
+                                    "city": "Bangalore",
+                                    "addressLine2": "CaddressLine2",
+                                    "addressLine1": "CaddressLine1"
+                                }
+                            }
+                        },
+                        "customerPriceBreakUp": [
+                            {
+                                "value": 4,
+                                "trueValue": 2,
+                                "refundableValue": 4,
+                                "isCancellationPolicyApplicable": false,
+                                "componentName": "CONVENIENCE_FEE"
+                            },
+                            {
+                                "value": 74.2,
+                                "trueValue": 37.1,
+                                "refundableValue": 74.2,
+                                "isCancellationPolicyApplicable": true,
+                                "componentName": "BASIC_FARE"
+                            }
+                        ],
+                        "isMIMBooking": false,
+                        "droppingGridPoint": "800grid",
+                        "sourceLocation": "Johor Bahru",
+                        "isReturnOffer": 0,
+                        "rescheduleChargeTrueValue": 0.0,
+                        "droppingGridPointId": "297415",
+                        "serviceId": "65",
+                        "spotCancellationMinutes": 0,
+                        "rescheduleExcessTrueValue": 0.0,
+                        "returnDetails": {
+                            "routeId": "12164830",
+                            "primaryBoardingTime": "2025-08-03T05:30:00",
+                            "droppingTz": "UTC+08:00",
+                            "droppingTime": "2025-08-03T07:00:00",
+                            "boardingTime": "2025-08-03T05:30:00"
+                        },
+                        "IsRZoneBooking": false,
+                        "startingLocation": "Johor Bahru",
+                        "transactionChargeTrueValue": 0.0,
+                        "primaryBoardingTime": "2025-07-30T17:45:00",
+                        "journeyType": "ONWARD",
+                        "droppingTz": "UTC+08:00",
+                        "boardingTime": "2025-08-01T02:00:00",
+                        "startingLocationId": "192997",
+                        "boardingGridPoint": "Stulang Laut Ferry Terminal",
+                        "destinationLocationId": "297414",
+                        "dpIdentifier": "297415",
+                        "dstLocationName": "Batam Centre",
+                        "dstLocationId": "297414",
+                        "boardingPoint": "Stulang Laut (Berjaya Waterfront/ The Zon Ferry Terminal)",
+                        "destinationLocation": "Batam"
+                    },
+                    "customerPriceBreakUp": [
+                        {
+                            "value": 100,
+                            "trueValue": 160.0,
+                            "refundableValue": 100,
+                            "componentName": "BASIC_FARE"
+                        }
+                    ],
+                    "offerSplit": {},
+                    "serviceProviderName": "ferryTravels",
+                    "tags": [],
+                    "isAutoTentative": false,
+                    "isInFunnel": true,
+                    "uuid": "9a294f113afce0068fc8999901021500",
+                    "creationTime": "2025-07-28T12:40:52",
+                    "addOns": [],
+                    "businessUnit": "REDBUS_FERRY_KH",
+                    "totalCustomerPayable": 100.0,
+                    "orderId": 14029651620041561,
+                    "discount": 0.0,
+                    "orderUuid": "9a24526b3afce0068fc8999901011500",
+                    "exclusion": [
+                        "1234",
+                        "2344"
+                    ],
+                    "inclusion": [
+                        "uniqueids3bucket",
+                        "2344"
+                    ],
+                    "isRescheduleAllowed": false,
+                    "serviceProviderId": "2345",
+                    "tnc": [
+                        "124234"
+                    ],
+                    "isVendorIntegration": false,
+                    "gstPercent": 0,
+                    "isAggregator": 0,
+                    "orderItemReferenceNo": "U8S11445",
+                    "isAddonAllowed": false,
+                    "dateOfRealization": "2026-02-20T13:59:28"
+                }
+            ]
+        },
+        "orderItems": [],
+        "journeys": [],
+        "id": 14029651620041561,
+        "currencyConversion": [],
+        "creationTime": "2025-07-28T12:40:52",
+        "businessUnit": "REDBUS_FERRY_KH",
+        "bookingCustomerDetails": {
+            "title": "Ms",
+            "rbUserId": -1,
+            "name": "har",
+            "mobileNo": "1c066f907b6433366af9ab74b24ddba7eedf6c5a5e8b0cc6a332c80a",
+            "email": "c9a60058bc6c6ddaf79f9507cc113733ecd4f2e01e6cda31d1870385",
+            "alternateMobileNo": null
+        },
+        "additionalDetails": ""
+    }
+}
+
+
+
+Add payment :
+
+curl --location 'http://neon-dom-oms-stage-2.redbus.in:8000/v4/payments/{{orderUuid}}/payment-items' \
+--header 'Content-Type: application/json' \
+--data '{
+   "payments": [
+      {
+         "businessUnitValue": {
+            "currencyType": "USD",
+            "amount": 52.5
+         },
+         "paymentItemValue": {
+            "currencyType": "USD",
+            "amount": 52.5
+         },
+         "paymentStatus": "INITIATED",
+         "paymentSystem": "ONLINE",
+         "paymentSystemRefNo": "d0639521-bcfe-4c04-907e-1ad0e3c940e0",
+         "bankName": "SBICARD",
+         "cardNo": "1234567890123456",
+         "pgType": "CreditCard",
+         "pgName": "TESTPAY"
+      }
+   ]
+} 
+
+Response :
+{
+    "status": "SUCCESS",
+    "errors": [],
+    "data": {
+        "payments": [
+            {
+                "uuid": "{{paymentUuid}}",
+                "pi_service_uuid": "{{pi_service_uuid}}",
+                "pgType": "CreditCard",
+                "pgName": "TESTPAY",
+                "paymentSystemRefNo": "d0639521-bcfe-4c04-907e-1ad0e3c940e0",
+                "paymentSystem": "ONLINE",
+                "paymentStatus": "INITIATED",
+                "paymentSessionId": 14017106854360953,
+                "paymentItemValue": {
+                    "currencyType": "INR",
+                    "amount": 52.5
+                },
+                "orderId": 14017106854360953,
+                "id": 14017120358083858,
+                "creationTime": "2025-07-10T09:34:04",
+                "businessUnitValue": {
+                    "currencyType": "USD",
+                    "amount": 52.5
+                }
+            }
+        ]
+    }
+}
+
+
+Update payment :
+
+curl --location --request PUT 'http://neon-dom-oms-stage-2.redbus.in:8000/v4/payments/{{orderUuid}}/payment-items' \
+--header 'Content-Type: application/json' \
+--data '[
+   {
+      "amendType": "CONFIRM",
+      "payment": {
+         "id": 13659773952047913,
+         "paymentSystem": "ONLINE",
+         "paymentSystemRefNo": "Test1298175120",
+         "pgName": "Test",
+         "pgName2": "Test",
+         "pgType": "Test",
+         "updatedBy": "test"
+      }
+   }
+]'
+
+Response :
+
+{
+    "status": "SUCCESS",
+    "errors": [],
+    "data": {
+        "payments": [
+            {
+                "uuid": “{{“paymentUuid}},
+                "updatedBy": "test",
+                "pi_service_uuid": “{{“pi_service_uuid}},
+                "pgType": "Test",
+                "pgName2": "Test",
+                "pgName": "Test",
+                "paymentSystemRefNo": "Test1298175120",
+                "paymentSystem": "ONLINE",
+                "paymentStatus": "COMPLETED",
+                "paymentSessionId": 14015923878776225,
+                "paymentItemValue": {
+                    "currencyType": "USD",
+                    "amount": 52.5
+                },
+                "orderId": 14015923878776225,
+                "id": 14015928402920953,
+                "creationTime": "2025-07-08T16:10:50",
+                "businessUnitValue": {
+                    "currencyType": "USD",
+                    "amount": 52.5
+                }
+            }
+        ]
+    }
+}
+
+
+Confirm order :
+errorCode, contactNo,metroExpiryDate are removed
+
+seatNames is renamed as subOrderItemNames, seatWiseData renamed as subOrderItemWiseData
+
+curl --location --request PUT 'localhost:8000/v4/orders/item/13/9a24526b3afce0068fc8999901011500' \
+--header 'category: TRANSPORT' \
+--header 'subcategory: FERRY' \
+--header 'Content-Type: application/json' \
+--data '{
+    "orderItems": [
+        {
+            "orderItemUuid": "9a294f113afce0068fc8999901021500",
+            "status": "SUCCESS",
+            "salesChannel": "WEBDIRECT",
+            "clientIp": "192.192.192.192",
+            "confirmDetails": {
+                "category": "TRANSPORT",
+                "subCategory":"FERRY",
+                "cancellationReferenceTime": "2025-07-07T07:00:00",
+                "serviceProviderReferenceNo": "some random no",
+                "extraDetails": {
+                    "cancellationPolicy": "0:24:100:0;24:48:50:0",
+                    "userCancellationReferenceTime": "2025-07-07T07:00:00",
+                    "isMisBooking": false,
+                    "isMTicketEnabled": true,
+                    "pnr": "abc12",
+                    "doj":"2025-09-08",
+                    "respCode": "SUCCESS",
+                    "routeId": 345,
+                    "redemptionId": null,
+                    "vendorPnr": "pnr12",
+                    "rescheduleRefNo": null,
+                    "refundableRescheduleExcess": 0.0,
+                    "refundableRebookingExcess": 0.0,
+                    "addonRescheduleDetails": null,
+                    "vendorDetails": null,
+                    "subOrderItemNames": "1",
+                    "subOrderItemWiseData": null
+                }
+            },
+            "viewDetails": {}
+        }
+    ]
+}'
+
+
+Response : 
+{
+    "status": "SUCCESS",
+    "errors": [],
+    "data": {
+        "uuid": "9a24526b3afce0068fc8999901011500",
+        "paymentDetails": [
+            {
+                "uuid": "e6983af13affe0068fc8999901031500",
+                "id": 14029764960573321
+            }
+        ],
+        "orderItemDetails": [
+            {
+                "uuid": "9a294f113afce0068fc8999901021500",
+                "status": "CONFIRMED",
+                "itemType": "GENERIC_ITEM",
+                "id": 14029651622656137
+            }
+        ],
+        "id": 14029651620041561
+    }
+}
+
+Iscancellable :
+
+curl --location 'http://neon-dom-oms-stage-2.redbus.in:8000/v4/cancelOrder/iscancellable/item/13/{{itemUuid}} \
+--header 'Content-Type: application/json' \
+--data '{
+    "emailId": "{{email_hash}}",
+    "cancellationReason": "This is for testing",
+    "businessUnit": "REDBUS_KH",
+    "salesChannel": "MOBILEAPP",
+    "clientIp": "10.11.12.30",
+    "subOrderItemsToBeCancelled": []
+}'
+Response :
+
+{
+    "status": "SUCCESS",
+    "errors": [],
+    "data": {
+        "totalTax": 2.5,
+        "totalFare": 52.5,
+        "title": “Cambodia Ferry”,
+        "subTitle": "Ferry Ride",
+        "subItemWiseRefundables": [
+            {
+                "subItemName": "SeatName1",
+                "subItemFare": 52.5,
+                "refundAmount": 47.5,
+                "priceBreakUp": [
+                    {
+                        "value": 50,
+                        "refundableValue": 50,
+                        "isCancellationPolicyApplicable": true,
+                        "componentName": "BASIC_FARE"
+                    },
+                    {
+                        "value": 2.5,
+                        "refundableValue": 2.5,
+                        "componentName": "SERVICE_TAX"
+                    }
+                ],
+                "cancellationCharge": 5.0
+            }
+        ],
+        "selectedPaymentCurrency": "USD",
+        "refundableAmount": 47.5,
+        "refundTypeList": "Online",
+        "refundModeList": [
+            "BACK_TO_SOURCE"
+        ],
+        "refundDistributions": {
+            "BACK_TO_SOURCE": [
+                {
+                    "refundType": "ONLINE",
+                    "refundAmount": {
+                        "currencyType": "INR",
+                        "amount": 47.5
+                    },
+                    "pgType": "CreditCard",
+                    "pgName": "TESTPAY",
+                    "itemUuids": []
+                }
+            ]
+        },
+        "quantity": 1,
+        "orderItemCancellable": true,
+        "operatorDiscount": 0.0,
+        "offerRetained": {},
+        "discount": 0.0,
+        "currentCancellationPolicy": {
+            "listCancellationPolicyDTO": [
+                {
+                    "type": 1,
+                    "timeString": "0 hours",
+                    "hours": "0",
+                    "charges": "100",
+                    "chargeString": "100%"
+                },
+                {
+                    "type": 1,
+                    "timeString": "8 hours",
+                    "hours": "8",
+                    "charges": "50",
+                    "chargeString": "50%"
+                },
+                {
+                    "type": 1,
+                    "timeString": "14 hours",
+                    "hours": "14",
+                    "charges": "25",
+                    "chargeString": "25%"
+                },
+                {
+                    "type": 1,
+                    "timeString": "24 hours",
+                    "hours": "24",
+                    "charges": "10",
+                    "chargeString": "10%"
+                }
+            ],
+            "cancellationPolicy": "0:8:100:0;8:14:50:0;14:24:25:0;24:-1:10:0"
+        },
+        "cancellationCharges": 5.0,
+        "addons": {}
+    }
+}
+
+
+
+Cancel order :
+vendorRefundAmount is removed
+
+curl --location --request PUT 'http://neon-dom-oms-stage-2.redbus.in:8000/v4/cancelOrder/item/13/{{itemUuid}} \
+--header 'Content-Type: application/json' \
+--data '{
+    "salesChannel": "MOBILEAPP",
+    "mobileNo": "{{mobile_hash}}",
+    "emailId" : "{{email_hash}}",
+    "cancellationReason": "This is for testing",
+    "subOrderItemsToBeCancelled": [],
+    “operatorCancellationStatus” : “OPERATOR_CANCELLATION_SUCCESS”,
+    “pnr”:”TS250704002616538416LJMB”,
+    “cnr”:”TS250704002616538416LJMB”,
+    "backToSource": true,
+    “vendorCancellationResponse”:{}
+
+    "vendorDetails": {}
+}'
+
+Response :
+
+{
+    "status": "SUCCESS",
+    "errors": [],
+    "data": {
+        "status": "CANCELLATION_COMPLETED",
+        "serviceProviderId": "some random no",
+        "selectedPaymentCurrency": "USD",
+        "refundAmount": 47.5,
+        "pnr": "",
+        "orderItemUuid": "{{itemUuid}}",
+        "orderItemRefNumber": "{{tin}}",
+        "orderItemId": 14017125448249050,
+        "operatorCancellationStatus": "OPERATOR_CANCELLATION_SUCCESS",
+        "newOrderItemUuid": null,
+        "cnr": "",
+        "clientIp": "",
+        "cancellationCharges": 5.0,
+        "backToSource": true
+    }
+}
+
+
+Mytrips api :
+
+curl --location 'http://neon-dom-oms-stage-2.redbus.in:8000/v4/ticket?a=200&email=”{{emaild}}”&userId=”{{userId}}”&mobile=”{{mobile}}”&filterType=upcoming'
+
+
+filterType can be upcoming/past
+
+{
+      "status": "CONFIRMED",
+      "refundStatus": null,
+      "itemUuid": "{{itemUuid}}",
+      "itemType": "GENERIC_ITEM",
+      "isJourney": false,
+      "extraData": {
+        "transportMode": "FERRY",
+        "tentativeExpiryTime": "2025-07-06T13:53:52",
+        "tags": [
+          
+        ],
+        "subItemsCount": 2,
+        "subItemCancelled": null,
+        "sourceLocation": "Kuala Perlis",
+        "sourceId": "193147",
+        "serviceProviderName": "Langkawi Ferry",
+        "seatNames": [
+          "NA",
+          "NA"
+        ],
+        “category”:”FERRY”
+        "returnDroppingTime": null,
+        "pnr": "250706091",
+        "orderItemReferenceNo": "MYU8331119859",
+        "layoverData": null,
+        "journeyType": "ONWARD",
+        "hft": 0,
+        "droppingTime": "2025-07-08T12:30:00",
+        "droppingPointLocation": null,
+        "droppingPoint": "Kuah Jetty",
+        "destinationLocation": "Langkawi",
+        "destinationId": "300926",
+        "custRating": null,
+        "busType": "Ferry",
+        "boardingTime": "2025-07-08T10:00:00",
+        "boardingPointLocation": null,
+        "boardingPoint": "kualaperlis"
+      },
+      "dateOfRealization": "2025-07-08T10:00:00",
+      "dateOfPurchase": "2025-07-06T12:53:46",
+      "dateOfCompletion": "2025-07-08T12:30:00",
+      "businessUnit": "REDBUS_KH",
+      "addOns": null
+    }
+
+
+Field that are highlighted in create order will not be present in get order and a-12 apis
+
+Get order :
+
+curl --location 'http://neon-rails-oms-stage-1.redbus.in:8000/v4/orders/477fee0c3992e0068fc8999901020400'
+
+Response :
+
+{
+    "status": "SUCCESS",
+    "errors": [],
+    "data": {
+        "uuid": "4777860e3992e0068fc8999901010400",
+        "tags": [],
+        "selectedPaymentCurrency": "USD",
+        "salesChannel": "MOBILEAPP",
+        "refDomain": "",
+        "pi_service_uuid": "58eb7c993992f0067eb9e58701010400",
+        "paymentSession": {
+            "uuid": "4777860e3992e0068fc8999901010400",
+            "refundableSurplus": {
+                "currencyType": "USD",
+                "amount": 0.0
+            },
+            "paymentItemList": [
+                {
+                    "uuid": "5aee75993992e0069ad0cec801030400",
+                    "updatedBy": "test",
+                    "refunds": [
+                        {
+                            "refundedBy": "",
+                            "refundType": "ONLINE",
+                            "refundTime": 1752151293849567,
+                            "refundStatus": "REFUND_CREATED",
+                            "refundCreationTime": "2025-07-10T12:41:33",
+                            "refundCategory": "USER_CANCELLATION",
+                            "refundAmount": {
+                                "currencyType": "USD",
+                                "amount": 47.25
+                            },
+                            "reason": "This is for testing",
+                            "order_item_uuid": "477fee0c3992e0068fc8999901020400",
+                            "index": 1,
+                            "channel": ""
+                        }
+                    ],
+                    "pgType": "Test",
+                    "pgName2": "Test",
+                    "pgName": "Test",
+                    "paymentSystemRefNo": "Test1298175120",
+                    "paymentSystem": "ONLINE",
+                    "paymentStatus": "COMPLETED",
+                    "paymentSessionId": 14017202298302577,
+                    "paymentItemValue": {
+                        "currencyType": "USD",
+                        "amount": 52.5
+                    },
+                    "orderId": 14017202298302577,
+                    "id": 14017204910795977,
+                    "creationTime": "2025-07-10T12:30:13",
+                    "businessUnitValue": {
+                        "currencyType": "USD",
+                        "amount": 52.5
+                    }
+                }
+            ],
+            "orderValue": {
+                "currencyType": "USD",
+                "amount": 5.25
+            },
+            "orderId": 14017202298302577,
+            "minAmountReceivable": {
+                "currencyType": "USD",
+                "amount": 0.0
+            },
+            "id": 14017202298302577,
+            "creationTime": "2025-07-10T12:24:47",
+            "businessUnit": "REDBUS_KH",
+            "amountReceivable": {
+                "currencyType": "USD",
+                "amount": 0.0
+            },
+            "amountPaid": {
+                "currencyType": "USD",
+                "amount": 5.25
+            }
+        },
+        "otherItems": {
+            "GENERIC_ITEM": [
+                {
+                    "transactionCharge": 0.0,
+                    "salesChannel": "WEBDIRECT",
+                    "amenities": [
+                        1,
+                        2,
+                        3
+                    ],
+                    "title": "Cambodia Ferry",
+                    "operatorCancellationStatus": "OPERATOR_CANCELLATION_SUCCESS",
+                    "subItemsCount": 1,
+                    "cancellationPolicy": "0:8:100:0;8:14:50:0;14:24:25:0;24:-1:10:0",
+                    "id": 14017202302709857,
+                    "tentativeExpiresAt": 1754824783,
+                    "RefundAmountBasedOnOperator": 47.25,
+                    "userCancellationReferenceTime": "2025-07-24T02:45:00",
+                    "isPartialCancellationAllowed": false,
+                    "nonRefundableCharge": 0.0,
+                    "status": "CANCELLATION_SUCCESSFUL",
+                    "transportMode": "FERRY",
+                    "category": "FERRY",
+                    "staticDataRef": [
+                        "124234"
+                    ],
+                    "OperatorCancellationCharge": 5.25,
+                    "purchaseItemCurrency": "USD",
+                    "seatsToBeRefunded": [],
+                    "deviceDetails": {},
+                    "subCategory": "FERRY_1",
+                    "cancellationType": "CANCELLATION",
+                    "cnr": "",
+                    "dateOfPurchase": "2025-07-10T12:24:47",
+                    "behaviour": {
+                        "reschedule": 1,
+                        "partialCancellation": 1,
+                        "fullCancellation": 1
+                    },
+                    "inventoryType": "KHFerry",
+                    "refundAmount": 47.25,
+                    "routeId": "12164814",
+                    "droppingPoint": "Batam Centre",
+                    "isZeroRefundAllowed": false,
+                    "isLastMinute": false,
+                    "confirmIp": null,
+                    "isPartialPaymentAllowed": false,
+                    "amountAvailable": 5.25,
+                    "subOrderItems": [
+                        {
+                            "quantity": 1,
+                            "name": "SeatName1",
+                            "isPrimaryPassenger": true,
+                            "isPartiallyCancellable": true,
+                            "customerPriceBreakUp": [
+                                {
+                                    "value": 52.5,
+                                    "refundableValue": 52.5,
+                                    "isCancellationPolicyApplicable": true,
+                                    "componentName": "BASIC_FARE"
+                                }
+                            ],
+                            "custInfo": {
+                                "name": "Test",
+                                "gender": "Female"
+                            }
+                        }
+                    ],
+                    "linkType": "LIFECYCLE",
+                    "cancelIp": "",
+                    "sourceLocationId": "192997",
+                    "boardingGridPointId": "311255",
+                    "pnr": "",
+                    "isNoSeatLayout": true,
+                    "isRapAllowedTransaction": false,
+                    "ferryType": "Ferry1",
+                    "bpIdentifier": "311255",
+                    "itemType": "GENERIC_ITEM",
+                    "srcLocationId": "192997",
+                    "ispartialpaidbooking": false,
+                    "subTitle": "Ferry Ride",
+                    "isReturnTrip": false,
+                    "extraDetails": {},
+                    "isLMB": 0,
+                    "ticketDetails": {
+                        "droppingPointDetails": {
+                            "time": "2025-08-01T02:00:00",
+                            "location": {
+                                "lon": 78.11508,
+                                "lat": 13.126222
+                            },
+                            "landMark": "TestDPLand",
+                            "contactNos": [
+                                "9019411236",
+                                "9880685145"
+                            ],
+                            "address": {
+                                "state": "Karnataka",
+                                "pincode": "560008",
+                                "country": "India",
+                                "city": "Bangalore",
+                                "addressLine2": "CaddressLine2",
+                                "addressLine1": "CaddressLine1"
+                            }
+                        },
+                        "boardingPointDetails": {
+                            "time": "2025-08-30T17:45:00",
+                            "location": {
+                                "lon": 78.11508,
+                                "lat": 13.126222
+                            },
+                            "landMark": "TestBPLand",
+                            "contactNos": [
+                                "9019411236",
+                                "9880685145"
+                            ],
+                            "address": {
+                                "state": "Karnataka",
+                                "pincode": "560008",
+                                "country": "India",
+                                "city": "Bangalore",
+                                "addressLine2": "CaddressLine2",
+                                "addressLine1": "CaddressLine1"
+                            }
+                        }
+                    },
+                    "customerPriceBreakUp": [
+                        {
+                            "value": 52.5,
+                            "refundableValue": 52.5,
+                            "isCancellationPolicyApplicable": true,
+                            "componentName": "BASIC_FARE"
+                        }
+                    ],
+                    "isMIMBooking": false,
+                    "offerSplit": {},
+                    "serviceProviderName": "ferryTravels",
+                    "tags": [],
+                    "isAutoTentative": false,
+                    "sourceLocation": "Johor Bahru",
+                    "isInFunnel": true,
+                    "uuid": "477fee0c3992e0068fc8999901020400",
+                    "isReturnOffer": 0,
+                    "creationTime": "2025-07-10T12:24:47",
+                    "rescheduleChargeTrueValue": 0.0,
+                    "addOns": [],
+                    "businessUnit": "REDBUS_KH",
+                    "totalCustomerPayable": 52.5,
+                    "cancellationInitiatedTime": "2025-07-10T12:41:33",
+                    "cancellationId": null,
+                    "orderId": 14017202298302577,
+                    "droppingGridPointId": "297415",
+                    "serviceId": "65",
+                    "spotCancellationMinutes": 0,
+                    "rescheduleExcessTrueValue": 0.0,
+                    "discount": 0.0,
+                    "orderUuid": "4777860e3992e0068fc8999901010400",
+                    "exclusion": [
+                        "1234",
+                        "2344"
+                    ],
+                    "returnDetails": {
+                        "routeId": "12164830",
+                        "primaryBoardingTime": "2025-08-03T05:30:00",
+                        "droppingTz": "UTC+08:00",
+                        "droppingTime": "2025-08-03T07:00:00",
+                        "boardingTime": "2025-08-03T05:30:00"
+                    },
+                    "startingLocation": "Johor Bahru",
+                    "backToSource": true,
+                    "inclusion": [
+                        "uniqueids3bucket",
+                        "2344"
+                    ],
+                    "transactionChargeTrueValue": 0.0,
+                    "primaryBoardingTime": "2025-08-30T17:45:00",
+                    "isRescheduleAllowed": false,
+                    "isRZoneBooking": false,
+                    "cancellationReason": "This is for testing",
+                    "boardingTime": "2025-08-01T02:00:00",
+                    "startingLocationId": "192997",
+                    "boardingGridPoint": "Stulang Laut Ferry Terminal",
+                    "destinationLocationId": "297414",
+                    "serviceProviderId": "some random no",
+                    "offerRetained": {},
+                    "vendorCancellationResponse": null,
+                    "dpIdentifier": "297415",
+                    "rescheduleCharge": 0.0,
+                    "subOrderItemsToBeCancelled": [],
+                    "tnc": [
+                        "124234"
+                    ],
+                    "isForceCancelled": false,
+                    "isVendorIntegration": false,
+                    "gstPercent": 0,
+                    "isAggregator": 0,
+                    "currencyConversion": [],
+                    "orderItemReferenceNo": "U8795327",
+                    "cancellationCharges": 5.25,
+                    "dstLocationName": "Batam Centre",
+                    "dstLocationId": "297414",
+                    "boardingPoint": "Stulang Laut (Berjaya Waterfront/ The Zon Ferry Terminal)",
+                    "destinationLocation": "Batam",
+                    "isAddonAllowed": true,
+                    "dateOfRealization": "2025-08-01T02:00:00",
+                    "cancellationReferenceTime": "2025-07-24T02:45:00"
+                }
+            ]
+        },
+        "orderItems": [],
+        "journeys": [],
+        "id": 14017202298302577,
+        "currencyConversion": [],
+        "creationTime": "2025-07-10T12:24:47",
+        "businessUnit": "REDBUS_KH",
+        "bookingCustomerDetails": {
+            "title": "Ms",
+            "rbUserId": 42801447,
+            "name": "test1",
+            "mobileNo": "b724b5211dfd18cea510e4f305030341aa7f592522f8b23ba0af2023",
+            "email": "61b74668423b920777a59f959e35ef0c1a028c1b94863ae413cc3441",
+            "alternateMobileNo": null
+        },
+        "additionalDetails": ""
+    }
+}
+
+Get Ticket details :
+
+curl --location 'http://neon-rails-oms-stage-1.redbus.in:8000/v2/ticket?a=12&tin=U8795327&it=13'
+
+Response :
+
+{
+    "status": "SUCCESS",
+    "errors": [],
+    "data": {
+        "transactionCharge": 0.0,
+        "salesChannel": "MOBILEAPP",
+        "_analytics": {},
+        "thirdPartyDetails": {
+            "viewDetails": {
+                "tips": "Array of string",
+                "thingsToCarry": "Array of string"
+            },
+            "vendorCancellationResponse": {},
+            "tentativeDetails": {
+                "tentativeBookingKey": "Something"
+            },
+            "confirmDetails": {
+                "serviceProviderReferenceNo": "some random no",
+                "cancellationReferenceTime": "2025-07-24T02:45:00"
+            }
+        },
+        "amenities": [
+            1,
+            2,
+            3
+        ],
+        "title": "Cambodia Ferry",
+        "operatorCancellationStatus": "OPERATOR_CANCELLATION_SUCCESS",
+        "cancellationPolicy": "0:8:100:0;8:14:50:0;14:24:25:0;24:-1:10:0",
+        "id": 14017202302709857,
+        "tentativeExpiresAt": 1754824783,
+        "RefundAmountBasedOnOperator": 47.25,
+        "userCancellationReferenceTime": "2025-07-24T02:45:00",
+        "isPartialCancellationAllowed": false,
+        "nonRefundableCharge": 0.0,
+        "offerWiseAmount": {},
+        "status": "CANCELLATION_SUCCESSFUL",
+        "transportMode": "FERRY",
+        "category": "FERRY",
+        "staticDataRef": [
+            "124234"
+        ],
+        "entityType": "item",
+        "OperatorCancellationCharge": 5.25,
+        "_meta": {
+            "version": [
+                2,
+                1,
+                0
+            ],
+            "tentative_microsecond": 1752150312622563,
+            "confirm_millisecond": 1752150675270,
+            "cancel_millisecond": 1752151293846
+        },
+        "purchaseItemCurrency": "USD",
+        "offerSeatCount": {
+            "NO_OFFER": 1
+        },
+        "seatsToBeRefunded": [],
+        "subCategory": "FERRY_1",
+        "cancellationType": "CANCELLATION",
+        "cnr": "",
+        "dateOfPurchase": "2025-07-10T12:24:47",
+        "behaviour": {
+            "reschedule": 1,
+            "partialCancellation": 1,
+            "fullCancellation": 1
+        },
+        "inventoryType": "KHFerry",
+        "refundAmount": 47.25,
+        "routeId": "12164814",
+        "droppingPoint": "Batam Centre",
+        "isZeroRefundAllowed": false,
+        "isLastMinute": false,
+        "confirmIp": null,
+        "isPartialPaymentAllowed": false,
+        "amountAvailable": 5.25,
+        "subOrderItems": [
+            {
+                "travellerDetailsVO": {
+                    "proofId": "",
+                    "mobileNo": "12345633434",
+                    "idProofType": "",
+                    "email": "test1@test.com",
+                    "alternateNumber": "",
+                    "address": {}
+                },
+                "quantity": 1,
+                "name": "SeatName1",
+                "isPrimaryPassenger": true,
+                "isPartiallyCancellable": true,
+                "customerPriceBreakUp": [
+                    {
+                        "value": 52.5,
+                        "refundableValue": 52.5,
+                        "isCancellationPolicyApplicable": true,
+                        "componentName": "BASIC_FARE"
+                    }
+                ],
+                "custInfo": {
+                    "name": "Test",
+                    "gender": "Female"
+                }
+            }
+        ],
+        "selectedPaymentCurrency": "USD",
+        "linkType": "LIFECYCLE",
+        "cancelIp": "",
+        "sourceLocationId": "192997",
+        "boardingGridPointId": "311255",
+        "pnr": "",
+        "isNoSeatLayout": true,
+        "isRapAllowedTransaction": false,
+        "ferryType": "Ferry1",
+        "bpIdentifier": "311255",
+        "itemType": "GENERIC_ITEM",
+        "srcLocationId": "192997",
+        "ispartialpaidbooking": false,
+        "subTitle": "Ferry Ride",
+        "isReturnTrip": false,
+        "extraDetails": {},
+        "isLMB": 0,
+        "ticketDetails": {
+            "droppingPointDetails": {
+                "time": "2025-08-01T02:00:00",
+                "location": {
+                    "lon": 78.11508,
+                    "lat": 13.126222
+                },
+                "landMark": "TestDPLand",
+                "contactNos": [
+                    "9019411236",
+                    "9880685145"
+                ],
+                "address": {
+                    "state": "Karnataka",
+                    "pincode": "560008",
+                    "country": "India",
+                    "city": "Bangalore",
+                    "addressLine2": "CaddressLine2",
+                    "addressLine1": "CaddressLine1"
+                }
+            },
+            "boardingPointDetails": {
+                "time": "2025-08-30T17:45:00",
+                "location": {
+                    "lon": 78.11508,
+                    "lat": 13.126222
+                },
+                "landMark": "TestBPLand",
+                "contactNos": [
+                    "9019411236",
+                    "9880685145"
+                ],
+                "address": {
+                    "state": "Karnataka",
+                    "pincode": "560008",
+                    "country": "India",
+                    "city": "Bangalore",
+                    "addressLine2": "CaddressLine2",
+                    "addressLine1": "CaddressLine1"
+                }
+            }
+        },
+        "customerPriceBreakUp": [
+            {
+                "value": 52.5,
+                "refundableValue": 52.5,
+                "isCancellationPolicyApplicable": true,
+                "componentName": "BASIC_FARE"
+            }
+        ],
+        "isMIMBooking": false,
+        "offerSplit": {},
+        "serviceProviderName": "ferryTravels",
+        "tags": [],
+        "isAutoTentative": false,
+        "sourceLocation": "Johor Bahru",
+        "isInFunnel": true,
+        "uuid": "477fee0c3992e0068fc8999901020400",
+        "isReturnOffer": 0,
+        "creationTime": "2025-07-10T12:24:47",
+        "rescheduleChargeTrueValue": 0.0,
+        "amount": 52.5,
+        "addOns": [],
+        "businessUnit": "REDBUS_KH",
+        "totalOrderItems": 1,
+        "totalCustomerPayable": 52.5,
+        "cancellationInitiatedTime": "2025-07-10T12:41:33",
+        "cancellationId": null,
+        "orderId": 14017202298302577,
+        "droppingGridPointId": "297415",
+        "serviceId": "65",
+        "spotCancellationMinutes": 0,
+        "rescheduleExcessTrueValue": 0.0,
+        "discount": 0.0,
+        "orderUuid": "4777860e3992e0068fc8999901010400",
+        "exclusion": [
+            "1234",
+            "2344"
+        ],
+        "returnDetails": {
+            "routeId": "12164830",
+            "primaryBoardingTime": "2025-08-03T05:30:00",
+            "droppingTz": "UTC+08:00",
+            "droppingTime": "2025-08-03T07:00:00",
+            "boardingTime": "2025-08-03T05:30:00"
+        },
+        "startingLocation": "Johor Bahru",
+        "ips": {
+            "confirm": "192.192.192.192"
+        },
+        "backToSource": true,
+        "inclusion": [
+            "uniqueids3bucket",
+            "2344"
+        ],
+        "transactionChargeTrueValue": 0.0,
+        "primaryBoardingTime": "2025-08-30T17:45:00",
+        "isRescheduleAllowed": false,
+        "confirmationTime": "2025-07-10T12:31:15",
+        "isRZoneBooking": false,
+        "cancellationReason": "This is for testing",
+        "boardingTime": "2025-08-01T02:00:00",
+        "startingLocationId": "192997",
+        "boardingGridPoint": "Stulang Laut Ferry Terminal",
+        "destinationLocationId": "297414",
+        "bookingCustomerDetails": {
+            "title": "Ms",
+            "rbUserId": 42801447,
+            "name": "test1",
+            "mobileNo": "123456789",
+            "email": "credstore@redbus.com",
+            "alternateMobileNo": null
+        },
+        "serviceProviderId": "some random no",
+        "offerRetained": {},
+        "vendorCancellationResponse": null,
+        "dpIdentifier": "297415",
+        "rescheduleCharge": 0.0,
+        "subOrderItemsToBeCancelled": [],
+        "tnc": [
+            "124234"
+        ],
+        "isForceCancelled": false,
+        "isVendorIntegration": false,
+        "gstPercent": 0,
+        "isAggregator": 0,
+        "currencyConversion": [],
+        "orderItemReferenceNo": "U8795327",
+        "cancellationCharges": 5.25,
+        "dstLocationName": "Batam Centre",
+        "dstLocationId": "297414",
+        "boardingPoint": "Stulang Laut (Berjaya Waterfront/ The Zon Ferry Terminal)",
+        "destinationLocation": "Batam",
+        "isAddonAllowed": true,
+        "dateOfRealization": "2025-08-01T02:00:00",
+        "cancellationReferenceTime": "2025-07-24T02:45:00"
+    }
+}
+
+Refund status :
+
+curl --location 'http://neon-rails-oms-stage-1.redbus.in:8000/v4/orders/477fee0c3992e0068fc8999901020400'
+
+{
+    "status": "SUCCESS",
+    "errors": [],
+    "data": {
+        "uuid": "4777860e3992e0068fc8999901010400",
+        "tags": [],
+        "selectedPaymentCurrency": "USD",
+        "salesChannel": "MOBILEAPP",
+        "refDomain": "",
+        "pi_service_uuid": "58eb7c993992f0067eb9e58701010400",
+        "paymentSession": {
+            "uuid": "4777860e3992e0068fc8999901010400",
+            "refundableSurplus": {
+                "currencyType": "USD",
+                "amount": 0.0
+            },
+            "paymentItemList": [
+                {
+                    "uuid": "5aee75993992e0069ad0cec801030400",
+                    "updatedBy": "test",
+                    "refunds": [
+                        {
+                            "refundedBy": "",
+                            "refundType": "ONLINE",
+                            "refundTime": 1752151293849567,
+                            "refundStatus": "REFUND_CREATED",
+                            "refundCreationTime": "2025-07-10T12:41:33",
+                            "refundCategory": "USER_CANCELLATION",
+                            "refundAmount": {
+                                "currencyType": "USD",
+                                "amount": 47.25
+                            },
+                            "reason": "This is for testing",
+                            "order_item_uuid": "477fee0c3992e0068fc8999901020400",
+                            "index": 1,
+                            "channel": ""
+                        }
+                    ],
+                    "pgType": "Test",
+                    "pgName2": "Test",
+                    "pgName": "Test",
+                    "paymentSystemRefNo": "Test1298175120",
+                    "paymentSystem": "ONLINE",
+                    "paymentStatus": "COMPLETED",
+                    "paymentSessionId": 14017202298302577,
+                    "paymentItemValue": {
+                        "currencyType": "USD",
+                        "amount": 52.5
+                    },
+                    "orderId": 14017202298302577,
+                    "id": 14017204910795977,
+                    "creationTime": "2025-07-10T12:30:13",
+                    "businessUnitValue": {
+                        "currencyType": "USD",
+                        "amount": 52.5
+                    }
+                }
+            ],
+            "orderValue": {
+                "currencyType": "USD",
+                "amount": 5.25
+            },
+            "orderId": 14017202298302577,
+            "minAmountReceivable": {
+                "currencyType": "USD",
+                "amount": 0.0
+            },
+            "id": 14017202298302577,
+            "creationTime": "2025-07-10T12:24:47",
+            "businessUnit": "REDBUS_KH",
+            "amountReceivable": {
+                "currencyType": "USD",
+                "amount": 0.0
+            },
+            "amountPaid": {
+                "currencyType": "USD",
+                "amount": 5.25
+            }
+        },
+        "otherItems": {
+            "GENERIC_ITEM": [
+                {
+                    "transactionCharge": 0.0,
+                    "salesChannel": "WEBDIRECT",
+                    "amenities": [
+                        1,
+                        2,
+                        3
+                    ],
+                    "title": "Cambodia Ferry",
+                    "operatorCancellationStatus": "OPERATOR_CANCELLATION_SUCCESS",
+                    "subItemsCount": 1,
+                    "cancellationPolicy": "0:8:100:0;8:14:50:0;14:24:25:0;24:-1:10:0",
+                    "id": 14017202302709857,
+                    "tentativeExpiresAt": 1754824783,
+                    "RefundAmountBasedOnOperator": 47.25,
+                    "userCancellationReferenceTime": "2025-07-24T02:45:00",
+                    "isPartialCancellationAllowed": false,
+                    "nonRefundableCharge": 0.0,
+                    "status": "CANCELLATION_SUCCESSFUL",
+                    "transportMode": "FERRY",
+                    "category": "FERRY",
+                    "staticDataRef": [
+                        "124234"
+                    ],
+                    "OperatorCancellationCharge": 5.25,
+                    "purchaseItemCurrency": "USD",
+                    "seatsToBeRefunded": [],
+                    "deviceDetails": {},
+                    "subCategory": "FERRY_1",
+                    "cancellationType": "CANCELLATION",
+                    "cnr": "",
+                    "dateOfPurchase": "2025-07-10T12:24:47",
+                    "behaviour": {
+                        "reschedule": 1,
+                        "partialCancellation": 1,
+                        "fullCancellation": 1
+                    },
+                    "inventoryType": "KHFerry",
+                    "refundAmount": 47.25,
+                    "routeId": "12164814",
+                    "droppingPoint": "Batam Centre",
+                    "isZeroRefundAllowed": false,
+                    "isLastMinute": false,
+                    "confirmIp": null,
+                    "isPartialPaymentAllowed": false,
+                    "amountAvailable": 5.25,
+                    "subOrderItems": [
+                        {
+                            "quantity": 1,
+                            "name": "SeatName1",
+                            "isPrimaryPassenger": true,
+                            "isPartiallyCancellable": true,
+                            "customerPriceBreakUp": [
+                                {
+                                    "value": 52.5,
+                                    "refundableValue": 52.5,
+                                    "isCancellationPolicyApplicable": true,
+                                    "componentName": "BASIC_FARE"
+                                }
+                            ],
+                            "custInfo": {
+                                "name": "Test",
+                                "gender": "Female"
+                            }
+                        }
+                    ],
+                    "linkType": "LIFECYCLE",
+                    "cancelIp": "",
+                    "sourceLocationId": "192997",
+                    "boardingGridPointId": "311255",
+                    "pnr": "",
+                    "isNoSeatLayout": true,
+                    "isRapAllowedTransaction": false,
+                    "ferryType": "Ferry1",
+                    "bpIdentifier": "311255",
+                    "itemType": "GENERIC_ITEM",
+                    "srcLocationId": "192997",
+                    "ispartialpaidbooking": false,
+                    "subTitle": "Ferry Ride",
+                    "isReturnTrip": false,
+                    "extraDetails": {},
+                    "isLMB": 0,
+                    "ticketDetails": {
+                        "droppingPointDetails": {
+                            "time": "2025-08-01T02:00:00",
+                            "location": {
+                                "lon": 78.11508,
+                                "lat": 13.126222
+                            },
+                            "landMark": "TestDPLand",
+                            "contactNos": [
+                                "9019411236",
+                                "9880685145"
+                            ],
+                            "address": {
+                                "state": "Karnataka",
+                                "pincode": "560008",
+                                "country": "India",
+                                "city": "Bangalore",
+                                "addressLine2": "CaddressLine2",
+                                "addressLine1": "CaddressLine1"
+                            }
+                        },
+                        "boardingPointDetails": {
+                            "time": "2025-08-30T17:45:00",
+                            "location": {
+                                "lon": 78.11508,
+                                "lat": 13.126222
+                            },
+                            "landMark": "TestBPLand",
+                            "contactNos": [
+                                "9019411236",
+                                "9880685145"
+                            ],
+                            "address": {
+                                "state": "Karnataka",
+                                "pincode": "560008",
+                                "country": "India",
+                                "city": "Bangalore",
+                                "addressLine2": "CaddressLine2",
+                                "addressLine1": "CaddressLine1"
+                            }
+                        }
+                    },
+                    "customerPriceBreakUp": [
+                        {
+                            "value": 52.5,
+                            "refundableValue": 52.5,
+                            "isCancellationPolicyApplicable": true,
+                            "componentName": "BASIC_FARE"
+                        }
+                    ],
+                    "isMIMBooking": false,
+                    "offerSplit": {},
+                    "serviceProviderName": "ferryTravels",
+                    "tags": [],
+                    "isAutoTentative": false,
+                    "sourceLocation": "Johor Bahru",
+                    "isInFunnel": true,
+                    "uuid": "477fee0c3992e0068fc8999901020400",
+                    "isReturnOffer": 0,
+                    "creationTime": "2025-07-10T12:24:47",
+                    "rescheduleChargeTrueValue": 0.0,
+                    "addOns": [],
+                    "businessUnit": "REDBUS_KH",
+                    "totalCustomerPayable": 52.5,
+                    "cancellationInitiatedTime": "2025-07-10T12:41:33",
+                    "cancellationId": null,
+                    "orderId": 14017202298302577,
+                    "droppingGridPointId": "297415",
+                    "serviceId": "65",
+                    "spotCancellationMinutes": 0,
+                    "rescheduleExcessTrueValue": 0.0,
+                    "discount": 0.0,
+                    "orderUuid": "4777860e3992e0068fc8999901010400",
+                    "exclusion": [
+                        "1234",
+                        "2344"
+                    ],
+                    "returnDetails": {
+                        "routeId": "12164830",
+                        "primaryBoardingTime": "2025-08-03T05:30:00",
+                        "droppingTz": "UTC+08:00",
+                        "droppingTime": "2025-08-03T07:00:00",
+                        "boardingTime": "2025-08-03T05:30:00"
+                    },
+                    "startingLocation": "Johor Bahru",
+                    "backToSource": true,
+                    "inclusion": [
+                        "uniqueids3bucket",
+                        "2344"
+                    ],
+                    "transactionChargeTrueValue": 0.0,
+                    "primaryBoardingTime": "2025-08-30T17:45:00",
+                    "isRescheduleAllowed": false,
+                    "isRZoneBooking": false,
+                    "cancellationReason": "This is for testing",
+                    "boardingTime": "2025-08-01T02:00:00",
+                    "startingLocationId": "192997",
+                    "boardingGridPoint": "Stulang Laut Ferry Terminal",
+                    "destinationLocationId": "297414",
+                    "serviceProviderId": "some random no",
+                    "offerRetained": {},
+                    "vendorCancellationResponse": null,
+                    "dpIdentifier": "297415",
+                    "rescheduleCharge": 0.0,
+                    "subOrderItemsToBeCancelled": [],
+                    "tnc": [
+                        "124234"
+                    ],
+                    "isForceCancelled": false,
+                    "isVendorIntegration": false,
+                    "gstPercent": 0,
+                    "isAggregator": 0,
+                    "currencyConversion": [],
+                    "orderItemReferenceNo": "U8795327",
+                    "cancellationCharges": 5.25,
+                    "dstLocationName": "Batam Centre",
+                    "dstLocationId": "297414",
+                    "boardingPoint": "Stulang Laut (Berjaya Waterfront/ The Zon Ferry Terminal)",
+                    "destinationLocation": "Batam",
+                    "isAddonAllowed": true,
+                    "dateOfRealization": "2025-08-01T02:00:00",
+                    "cancellationReferenceTime": "2025-07-24T02:45:00"
+                }
+            ]
+        },
+        "orderItems": [],
+        "journeys": [],
+        "id": 14017202298302577,
+        "currencyConversion": [],
+        "creationTime": "2025-07-10T12:24:47",
+        "businessUnit": "REDBUS_KH",
+        "bookingCustomerDetails": {
+            "title": "Ms",
+            "rbUserId": 42801447,
+            "name": "test1",
+            "mobileNo": "b724b5211dfd18cea510e4f305030341aa7f592522f8b23ba0af2023",
+            "email": "61b74668423b920777a59f959e35ef0c1a028c1b94863ae413cc3441",
+            "alternateMobileNo": null
+        },
+        "additionalDetails": ""
+    }
+}
+
+
+
+
+
+
+
+
+

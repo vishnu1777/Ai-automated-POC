@@ -1,0 +1,30 @@
+{
+  "codebases": {
+    "omega": [
+      "ferry_search",
+      "ferry_details",
+      "ferry_seatlayout",
+      "ferry_booking"
+    ],
+    "ferry_search": [
+      "ferry_routes",
+      "ferry_search"
+    ],
+    "ferry_booking": [
+      "ferry_seatlayout",
+      "ferry_mpaxattribute",
+      "ferry_create",
+      "ferry_info",
+      "ferry_payment"
+    ],
+    "core": [
+      "payment",
+      "v1cancel",
+      "refundstatus"
+    ],
+    "neon": [
+      "neon_users_pi_mapping",
+      "neon-prod"
+    ]
+  }
+}
