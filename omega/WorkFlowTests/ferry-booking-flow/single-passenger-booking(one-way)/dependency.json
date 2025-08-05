@@ -107,7 +107,14 @@
             "replace_fare_data": {
                 "json_paths": {
                     "fare_data.amount": "BookedAmount",
-                    "booking_data.pnr": "PNR"
+                    "booking_data.pnr": "PNR",
+                    "doj": "doj",
+                    "ferry_inventory_data.routeId": "routeID"
+                }
+            },
+            "replace_fare_info": {
+                "json_paths": {
+                    "fare_data.amount": "TotalTicketFare.amount"
                 }
             },
             "location": [
