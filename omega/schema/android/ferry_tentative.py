@@ -1,64 +1,63 @@
-from pydantic import BaseModel
-from typing import List, Optional, Dict, Any
-
-
-class CustomerPriceBreakUpItem(BaseModel):
-    value: Optional[float] = None
-    type: Optional[str] = None
-    refundableValue: Optional[float] = None
-    componentName: Optional[str] = None
-    displayName: Optional[str] = None
-    cancellationHandling: Optional[str] = None
-
-
-class CustomerPriceBreakUp(BaseModel):
-    customerPriceBreakUp: Optional[List[CustomerPriceBreakUpItem]] = None
-
-
-class PaxArrItem(BaseModel):
-    paxStNo: Optional[str] = None
-    paxName: Optional[str] = None
-    paxAge: Optional[int] = None
-    customerPriceBreakUp: Optional[CustomerPriceBreakUp] = None
-
-
-class PaxArr(BaseModel):
-    paxArr: Optional[List[PaxArrItem]] = None
-
+from pydantic import BaseModel, Field
+from typing import List, Optional, Dict, Any, Union
+from datetime import datetime
 
 class RtInformation(BaseModel):
-    serviceNo: Optional[str] = None
-    noOfchilds: Optional[int] = None
-    noOfadults: Optional[int] = None
-    journeyDateStr: Optional[str] = None
-    bookingId: Optional[str] = None
-    boardingPoint: Optional[str] = None
+    serviceNo: str
+    noOfchilds: int
+    noOfadults: int
+    journeyDateStr: str
+    bookingId: str
+    boardingPoint: str
 
+class CustomerPriceBreakUpItem(BaseModel):
+    value: float
+    type: str
+    refundableValue: float
+    componentName: str
+    displayName: str
+    cancellationHandling: str
+
+class CustomerPriceBreakUp(BaseModel):
+    customerPriceBreakUp: List[CustomerPriceBreakUpItem]
+
+class PaxArrItem(BaseModel):
+    paxStNo: str
+    paxName: str
+    paxAge: int
+    customerPriceBreakUp: CustomerPriceBreakUp
+
+class PaxArr(BaseModel):
+    paxArr: List[PaxArrItem]
 
 class CommonFrBreakUp(BaseModel):
-    rtInformation: Optional[RtInformation] = None
-    paxArr: Optional[PaxArr] = None
-
+    rtInformation: RtInformation
+    paxArr: PaxArr
 
 class CommonFrBrkUp(BaseModel):
-    totalFare: Optional[float] = None
-    respCode: Optional[str] = None
-    commonFrBreakUp: Optional[CommonFrBreakUp] = None
-
+    totalFare: float
+    respCode: str
+    commonFrBreakUp: CommonFrBreakUp
 
 class FerryBookingResponse(BaseModel):
-    txnID: Optional[str] = None
-    totalFare: Optional[float] = None
-    tentativeExpiresAt: Optional[int] = None
-    tempBookingKey: Optional[str] = None
-    routeId: Optional[int] = None
-    respCode: Optional[str] = None
-    integrationType: Optional[str] = None
-    errorCode: Optional[str] = None
-    commonFrBrkUp: Optional[CommonFrBrkUp] = None
-    commission: Optional[float] = None
-    commPerCentage: Optional[float] = None
-    blockTime: Optional[int] = None
-    SourceId: Optional[int] = None
-    Param42: Optional[Dict[str, Any]] = None
-    DestId: Optional[int]
+    txnID: str
+    totalFare: float
+    tentativeExpiresAt: int
+    tempBookingKey: str
+    routeId: int
+    respCode: str
+    integrationType: str
+    errorCode: str
+    commonFrBrkUp: CommonFrBrkUp
+    commission: float
+    commPerCentage: float
+    blockTime: int
+    SourceId: int
+    Param42: Dict[str, Any]
+    DestId: int
+
+    class Config:
+        # Allow extra fields that might be present in the response
+        extra = "allow"
+        # Use enum values for serialization
+        use_enum_values = True

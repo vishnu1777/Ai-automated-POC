@@ -1,164 +1,150 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any, Union
+from datetime import datetime
 
-
-class AgeParams(BaseModel):
-    min_child_age: Optional[int] = None
-    max_child_age: Optional[int] = None
-
+class RestStopItem(BaseModel):
+    # Define fields as needed when rest stops are present
+    pass
 
 class MandateFields(BaseModel):
-    OR: Optional[List[Dict[str, List[int]]]] = None
-    AND: Optional[List[int]] = None
+    OR: List[Dict[str, List[int]]]
+    AND: List[int]
 
+class AgeParams(BaseModel):
+    min_child_age: int
+    max_child_age: int
 
 class ServiceNotes(BaseModel):
-    TAXPOL: Optional[str] = None
-    CHILD: Optional[str] = None
-    CBTP: Optional[str] = None
+    TAXPOL: str
+    CHILD: str
+    CBTP: str
 
+class Param42Extended(BaseModel):
+    restStopList: List[RestStopItem]
+    persuasion: str
+    min_senior_age: int
+    mim: bool
+    max_child_age: int
+    mandateFields: MandateFields
+    isRestStop: int
+    ageParams: AgeParams
+    ServiceNotes: ServiceNotes
 
-class Param42(BaseModel):
-    restStopList: Optional[List] = None
-    persuasion: Optional[str] = None
-    min_senior_age: Optional[int] = None
-    mim: Optional[bool] = None
-    max_child_age: Optional[int] = None
-    mandateFields: Optional[MandateFields] = None
-    isRestStop: Optional[int] = None
-    ageParams: Optional[AgeParams] = None
-    ServiceNotes: Optional[ServiceNotes] = None
-
-
-class DroppingPoint(BaseModel):
-    vBpName: Optional[str] = None
-    time: Optional[str] = None
-    name: Optional[str] = None
-    longitude: Optional[str] = None
-    latitude: Optional[str] = None
-    landmark: Optional[str] = None
-    contactNumber: Optional[str] = None
-    caddress: Optional[str] = None
-    bpKey: Optional[str] = None
-    bpIdentifier: Optional[str] = None
-    bpId: Optional[int] = None
-    bpAmenities: Optional[str] = None
-    address: Optional[str] = None
-
-
-class FareList(BaseModel):
-    vendorDiscount: Optional[float] = None
-    tax: Optional[float] = None
-    surCharge: Optional[float] = None
-    srtFee: Optional[float] = None
-    serviceCharge: Optional[float] = None
-    seatType: Optional[str] = None
-    roundTripInfantFare: Optional[float] = None
-    roundTripChildFare: Optional[float] = None
-    roundTripAdultFare: Optional[float] = None
-    passengerDepartureFee: Optional[float] = None
-    net: Optional[float] = None
-    markUp: Optional[float] = None
-    infantFare: Optional[float] = None
-    ferryClass: Optional[str] = None
-    currencyType: Optional[str] = None
-    confirmationFee: Optional[float] = None
-    childFare: Optional[float] = None
-    batamTerminalFee: Optional[float] = None
-    basicFare: Optional[float] = None
-    baseInfantPrice: Optional[float] = None
-    baseChildPrice: Optional[float] = None
-    amount: Optional[float] = None
-
-
-class Jprm(BaseModel):
-    journeyId: Optional[str] = None
-    ClParam3: Optional[str] = None
-    ClParam2: Optional[str] = None
-    ClParam1: Optional[str] = None
-
-
-class BoardingPoint(BaseModel):
-    vBpName: Optional[str] = None
-    time: Optional[str] = None
-    name: Optional[str] = None
-    longitude: Optional[str] = None
-    latitude: Optional[str] = None
-    landmark: Optional[str] = None
-    contactNumber: Optional[str] = None
-    caddress: Optional[str] = None
+class FerryTerminalExtended(BaseModel):
+    vBpName: str
+    time: str
+    name: str
+    longitude: str
+    latitude: str
+    landmark: str
+    contactNumber: str
+    caddress: str
+    bpKey: Optional[str] = ""
+    bpIdentifier: str
+    bpId: int
+    bpAmenities: Optional[str] = ""
+    address: str
     bpdptime: Optional[int] = None
-    bpKey: Optional[str] = None
-    bpIdentifier: Optional[str] = None
-    bpId: Optional[int] = None
-    bpAmenities: Optional[str] = None
     boardingPassEnabled: Optional[bool] = None
-    address: Optional[str] = None
 
+class FareDetailsExtended(BaseModel):
+    vendorDiscount: float
+    tax: float
+    surCharge: float
+    srtFee: float
+    serviceCharge: float
+    seatType: str
+    roundTripInfantFare: float
+    roundTripChildFare: float
+    roundTripAdultFare: float
+    passengerDepartureFee: float
+    net: float
+    markUp: float
+    infantFare: float
+    ferryClass: str
+    currencyType: str
+    confirmationFee: float
+    childFare: float
+    batamTerminalFee: float
+    basicFare: float
+    baseInfantPrice: float
+    baseChildPrice: float
+    amount: float
 
-class OperatorDetails(BaseModel):
-    contact: Optional[List[int]] = None
-    Email: Optional[List[str]] = None
+class JourneyParams(BaseModel):
+    journeyId: str
+    ClParam3: str
+    ClParam2: str
+    ClParam1: str
 
+class OperatorContact(BaseModel):
+    contact: List[int]
+    Email: List[str]
 
-class FerryDetailsResponse(BaseModel):
-    isRescheduleableFromApi: Optional[bool] = None
-    cancellationPolicy: Optional[str] = None
-    reschedulePolicy: Optional[str] = None
-    param42: Optional[Param42] = None
-    dpList: Optional[List[DroppingPoint]] = None
-    lastUpdated: Optional[str] = None
-    avSeats: Optional[int] = None
-    rp: Optional[float] = None
-    journeyDurationInMin: Optional[int] = None
-    totalSeats: Optional[int] = None
-    isSeater: Optional[bool] = None
-    amenties: Optional[str] = None
-    arrTime: Optional[str] = None
-    maxSeatsPerTransaction: Optional[int] = None
-    ferryType: Optional[str] = None
-    timeZone: Optional[str] = None
-    isMpaxEnabled: Optional[bool] = None
-    routeId: Optional[int] = None
-    isAc: Optional[bool] = None
-    isCancellableFromApi: Optional[bool] = None
-    gds: Optional[str] = None
-    vendorAvailableSeats: Optional[int] = None
-    arrLocalTime: Optional[str] = None
-    slId: Optional[int] = None
-    sourceId: Optional[int] = None
-    vendorId: Optional[int] = None
-    sourceState: Optional[str] = None
-    fareList: Optional[List[FareList]] = None
-    destinationId: Optional[int] = None
-    jprm: Optional[Jprm] = None
-    noReview: Optional[str] = None
-    seatStatus: Optional[List] = None
-    depTimeZone: Optional[str] = None
-    firstBpTime: Optional[str] = None
-    arrTimeZone: Optional[str] = None
-    destCountry: Optional[str] = None
-    serviceId: Optional[str] = None
-    vendorAutoSeatLayout: Optional[bool] = None
-    serviceName: Optional[str] = None
-    isSoldout: Optional[bool] = None
-    notes: Optional[str] = None
-    destinationState: Optional[str] = None
-    busTypeId: Optional[int] = None
-    isSleeper: Optional[bool] = None
-    busTag: Optional[str] = None
-    bpList: Optional[List[BoardingPoint]] = None
-    depTime: Optional[str] = None
-    travelsName: Optional[str] = None
-    isBoardingPass: Optional[bool] = None
-    subbustype: Optional[str] = None
-    isAggregator: Optional[int] = None
-    srcCountry: Optional[str] = None
-    destinationName: Optional[str] = None
-    vehicleType: Optional[str] = None
-    rbPrefCode: Optional[str] = None
-    avWindowSeats: Optional[int] = None
-    sourceName: Optional[str] = None
-    isOfferBus: Optional[bool] = None
-    rating: Optional[float] = None
-    operatorDetails: Optional[OperatorDetails]
+class FerryRouteDetailResponse(BaseModel):
+    isRescheduleableFromApi: bool
+    cancellationPolicy: str
+    reschedulePolicy: str
+    param42: Param42Extended
+    dpList: List[FerryTerminalExtended]
+    lastUpdated: str
+    avSeats: int
+    rp: float
+    journeyDurationInMin: int
+    totalSeats: int
+    isSeater: bool
+    amenties: str
+    arrTime: str
+    maxSeatsPerTransaction: int
+    ferryType: str
+    timeZone: str
+    isMpaxEnabled: bool
+    routeId: int
+    isAc: bool
+    isCancellableFromApi: bool
+    gds: str
+    vendorAvailableSeats: int
+    arrLocalTime: str
+    slId: int
+    sourceId: int
+    vendorId: int
+    sourceState: str
+    fareList: List[FareDetailsExtended]
+    destinationId: int
+    jprm: JourneyParams
+    noReview: str
+    seatStatus: List[Any]
+    depTimeZone: str
+    firstBpTime: str
+    arrTimeZone: str
+    destCountry: str
+    serviceId: str
+    vendorAutoSeatLayout: bool
+    serviceName: str
+    isSoldout: bool
+    notes: str
+    destinationState: str
+    ferryTypeId: int
+    isSleeper: bool
+    busTag: str
+    bpList: List[FerryTerminalExtended]
+    depTime: str
+    travelsName: str
+    isBoardingPass: bool
+    subbustype: str
+    isAggregator: int
+    srcCountry: str
+    destinationName: str
+    vehicleType: str
+    rbPrefCode: str
+    avWindowSeats: int
+    sourceName: str
+    isOfferBus: bool
+    rating: float
+    operatorDetails: OperatorContact
+
+    class Config:
+        # Allow extra fields that might be present in the response
+        extra = "allow"
+        # Use enum values for serialization
+        use_enum_values = True

@@ -1,36 +1,39 @@
-from pydantic import BaseModel
-from typing import Optional, Dict, Any
-
+from pydantic import BaseModel, Field
+from typing import List, Optional, Dict, Any, Union
+from datetime import datetime
 
 class TicketQRCode(BaseModel):
-    QRCode: Optional[str] = None
-    PNR: Optional[str] = None
-
+    QRCode: str
+    PNR: str
 
 class Param42Obj(BaseModel):
-    ticketQRCode: Optional[TicketQRCode] = None
+    ticketQRCode: TicketQRCode
 
-
-class Param42(BaseModel):
-    param42Obj: Optional[Param42Obj] = None
-
+class Param42Confirmation(BaseModel):
+    param42Obj: Param42Obj
 
 class FerryConfirmationResponse(BaseModel):
-    vendorPnr: Optional[str] = None
-    seatnames: Optional[str] = None
-    routeId: Optional[int] = None
-    rndTrpFrBrkUpJsn: Optional[str] = None
-    returnSeatNumbers: Optional[str] = None
-    returnRouteId: Optional[str] = None
-    returnPnr: Optional[str] = None
-    returnDoj: Optional[str] = None
-    respCode: Optional[str] = None
-    reschdeRefPnr: Optional[str] = None
-    pnr: Optional[str] = None
-    param42: Optional[Param42] = None
-    lisErrorCode: Optional[str] = None
-    fareBreakUp: Optional[str] = None
-    errorCode: Optional[int] = None
-    doj: Optional[str] = None
-    contactNo: Optional[str] = None
-    cancellationPolicy: Optional[str]
+    vendorPnr: str
+    seatnames: str
+    routeId: int
+    rndTrpFrBrkUpJsn: str
+    returnSeatNumbers: str
+    returnRouteId: str
+    returnPnr: str
+    returnDoj: str
+    respCode: str
+    reschdeRefPnr: str
+    pnr: str
+    param42: Param42Confirmation
+    lisErrorCode: str
+    fareBreakUp: str
+    errorCode: int
+    doj: str
+    contactNo: str
+    cancellationPolicy: str
+
+    class Config:
+        # Allow extra fields that might be present in the response
+        extra = "allow"
+        # Use enum values for serialization
+        use_enum_values = True

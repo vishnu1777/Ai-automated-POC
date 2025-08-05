@@ -1,16 +1,22 @@
-from pydantic import BaseModel
-from typing import Optional
+from pydantic import BaseModel, Field
+from typing import List, Optional, Dict, Any, Union
+from datetime import datetime
 
+class FerryCancellationResponse(BaseModel):
+    vendorPnr: str
+    routeId: int
+    responseCode: str
+    respCode: str
+    refundAmount: float
+    pnr: str
+    errorDesc: str
+    errorCode: str
+    cancellationCharges: float
+    cancelTktJson: str
+    CNR: str
 
-class FerryCancelResponse(BaseModel):
-    vendorPnr: Optional[str] = None
-    routeId: Optional[int] = None
-    responseCode: Optional[str] = None
-    respCode: Optional[str] = None
-    refundAmount: Optional[float] = None
-    pnr: Optional[str] = None
-    errorDesc: Optional[str] = None
-    errorCode: Optional[str] = None
-    cancellationCharges: Optional[float] = None
-    cancelTktJson: Optional[str] = None
-    CNR: Optional[str]
+    class Config:
+        # Allow extra fields that might be present in the response
+        extra = "allow"
+        # Use enum values for serialization
+        use_enum_values = True

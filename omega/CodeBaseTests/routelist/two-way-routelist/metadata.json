@@ -1,0 +1,26 @@
+{
+  "testCaseId": "OMEGA_FERRY_001",
+  "testCaseName": "Single Passenger Ferry Booking Flow",
+  "description": "End-to-end ferry booking flow for a single passenger including search, seat selection, and payment",
+  "category": "booking-flow",
+  "priority": "high",
+  "platforms": ["android", "ios", "web", "mweb"],
+  "expectedDuration": "120s",
+  "prerequisites": [
+    "Valid ferry routes available",
+    "Payment gateway configured",
+    "User authentication setup"
+  ],
+  "testFlow": [
+    "Search for ferry routes",
+    "Get seat layout for selected ferry",
+    "Retrieve passenger attributes",
+    "Create booking order",
+    "Get booking information",
+    "Process payment"
+  ],
+  "author": "Automation Framework",
+  "createdDate": "2025-07-17",
+  "lastModified": "2025-07-17",
+  "tags": ["ferry", "booking", "single-passenger", "e2e"]
+}
