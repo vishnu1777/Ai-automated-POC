@@ -1,0 +1,9 @@
+curl --location 'http://10.5.30.215:8001/ferry/checkpnr' \
+--header 'Content-Type: application/json' \
+--data '{
+    "blockKey": "RB_MOBILE_APP::14014577503277058|10348791|2025-07-08",
+    "channel": "",
+    "countryDomain": "",
+    "dateOfIssue": "2025-07-06",
+    "loggedInUserId": "feae1b70-464f-4417-b072-30f7bb339177"
+}'

@@ -1,0 +1,87 @@
+curl --location 'http://10.5.30.215:8001/ferry/tentativebooking?type=ferry&isroundtrip=false%0A' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "type": 1,
+    "bookingcType": "RB_WEB_DIRECT",
+    "userName": "RBTST",
+    "passWord": "rb123",
+    "noofPassengers": 1,
+    "clientIp": "10.5.30.215",
+    "isAdTxn": false,
+    "doesSeatBlock": true,
+    "txnDetails": [
+        {
+            "UuId": "eabdcc533937e006d3b2c8ba02020200",
+            "routeID": 12508515,
+            "returnrouteID": 0,
+            "OperatorId": "33143",
+            "bP": "297239",
+            "dP": "221468",
+            "doj": "2025-07-28",
+            "returndoj": "",
+            "tempPNR": null,
+            "totalFare": {
+                "opeartorOffer": 0,
+                "basicFare": 0,
+                "srtFee": 0,
+                "currencyType": null,
+                "seatType": null,
+                "count": 0,
+                "childFare": 0,
+                "amount": 20.8,
+                "ferryClass": null,
+                "convenienceFee": 0,
+                "roundTripAdultFare": 0,
+                "surCharge": 0,
+                "baseChildPrice": 0,
+                "confirmationFee": 0,
+                "sType": null,
+                "seasonalMarkUp": 0,
+                "roundTripChildFare": 0,
+                "markUp": 0,
+                "net": 20.8,
+                "passengerDepartureFee": 0,
+                "cabinType": null,
+                "batamTerminalFee": 0,
+                "tax": 0,
+                "serviceCharge": 0
+            },
+            "passengerDetails": [
+                {
+                    "state": null,
+                    "name": "Hayden Elizabeth Brennen",
+                    "srCitiZen": "",
+                    "email": "noemail@redbus.com",
+                    "country": null,
+                    "isPrimary": true,
+                    "issuingAuthority": "Passport No",
+                    "mobileNo": "0123456789",
+                    "redDeals": "",
+                    "alternateNumber": "0123456789",
+                    "seatName": "1",
+                    "dateOfBirth": "1999-12-31",
+                    "age": 25,
+                    "sType": null,
+                    "idProof": "XOXOXO",
+                    "seatFare": 68.59,
+                    "idProofType": "Passport No",
+                    "passengerBookingParams": [
+                        {
+                            "10": "RB12345"
+                        },
+                        {
+                            "7": "Cambodia"
+                        },
+                        {
+                            "4": "Hayden Elizabeth Brennen"
+                        }
+                    ],
+                    "title": "Ms",
+                    "gender": 0
+                }
+            ],
+            "journeytype": "return",
+            "isStreakOptin": false
+        }
+    ]
+}'

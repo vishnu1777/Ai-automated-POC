@@ -1,0 +1,1 @@
+curl --location 'http://10.5.30.215:8001IASPublic/getRouteLists/25692/297239/221468/2025-07-10?type=ferry&isroundtrip=true&returndoj=2025-08-01'

@@ -1,0 +1,12 @@
+FieldPath,IsNull,IsNotNull,GreaterThanZero,checkBoolTrue,checkBoolFalse,CheckNegative,InBetweenValue,IsInstance,Valuematch,checkLength,ReadRow
+vendorPnr,,Yes,,,,,,,,,Yes
+routeId,,Yes,Yes,,,,,int,,,Yes
+responseCode,,Yes,,,,,,,"SUCCESS",,Yes
+respCode,,Yes,,,,,,,"SUCCESS",,Yes
+refundAmount,,Yes,,,,,,float,,,Yes
+pnr,,Yes,,,,,,,,,Yes
+errorDesc,,Yes,,,,,,,,,Yes
+errorCode,,Yes,,,,,,,,,Yes
+cancellationCharges,,Yes,,,,,,float,,,Yes
+cancelTktJson,,Yes,,,,,,,,,Yes
+CNR,,Yes,,,,,,,,,Yes

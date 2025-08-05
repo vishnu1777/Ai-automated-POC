@@ -1,0 +1,45 @@
+curl --location 'http://10.5.30.215:8001/ferry/cancelticket
+' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "BookedAmount": "45.29",
+    "PNR": "U6R2H#SNI25070014654|PKB58.",
+    "TotalTicketFare": {
+        "amount": 45.29,
+        "net": 0,
+        "tax": 0
+    },
+    "bookingcType": "REDBUS",
+    "doj": "2025-07-10",
+    "loggedInUserId": "iOSM62149075-A3EE-4C0E-A391-68420F2C986E",
+    "orderId": "14013681329766722",
+    "orderItemId": "14013681329797156",
+    "orderItemUuid": "ce350f04392be006716c9c3804020200",
+    "orderUuid": "ce350028392be006716c9c3802010200",
+    "passWord": "rb123",
+    "passengerDetails": [
+        {
+            "age": 29,
+            "email": "noemail@redbus.com",
+            "gender": 0,
+            "idProof": [
+                88,
+                79,
+                88,
+                79,
+                88,
+                79
+            ],
+            "isPrimary": true,
+            "mobileNo": "0123456789",
+            "name": "Haris",
+            "seatFare": 45.29,
+            "seatName": "03",
+            "title": ""
+        }
+    ],
+    "routeID": 12432928,
+    "tempPNR": "SNI25070014654",
+    "tin": "MYU8217389392",
+    "userName": "RBTST"
+}'
