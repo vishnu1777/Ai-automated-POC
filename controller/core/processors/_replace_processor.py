@@ -558,7 +558,10 @@ class ReplaceOperationHandler(OperationHandler, BaseOperationUtil):
                 elif store_key not in visited_keys:
                     # Only update once for unique fields
                     visited_keys.add(store_key)
-                    obj[field_name] = value
+                    if isinstance(obj[field_name], str):
+                        obj[field_name] = str(value)
+                    else:
+                        obj[field_name] = value
                     
                     # For unique strategies, we might want to stop after first match
                     if isinstance(strategy, UniqueValuesStrategy):
@@ -618,7 +621,10 @@ class ReplaceOperationHandler(OperationHandler, BaseOperationUtil):
                 elif store_key not in visited_keys:
                     # Only update once for unique fields
                     visited_keys.add(store_key)
-                    obj[field_name] = value
+                    if isinstance(obj[field_name], str):
+                        obj[field_name] = str(value)
+                    else:
+                        obj[field_name] = value
                     return  # Stop after first match for unique strategy
             
             # Apply collected multi-select values in batch
@@ -664,8 +670,12 @@ class ReplaceOperationHandler(OperationHandler, BaseOperationUtil):
                     
                 value: Any = self.local_store.get_value(store_key)
                 
-                # Default strategy: direct update with type preservation
-                obj[field_name] = [value] if isinstance(obj[field_name], list) else value
+                if isinstance(obj[field_name],str):
+                    obj[field_name] = str(value)
+                elif isinstance(obj[field_name],list):
+                    obj[field_name] = [value]
+                else:
+                    obj[field_name] = value
                 
         except KeyError as e:
             self.logger.log_error(f"KeyError in _apply_standard_strategy: {str(e)}")

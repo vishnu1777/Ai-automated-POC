@@ -1,1 +1,137 @@
-{}
+{
+    "ferry_search": {
+        "store": {
+            "root_level_data": {
+                "json_paths": {
+                    "srcCountry": "SrcCountry",
+                    "desCountry": "DesCountry",
+                    "oopsMsg": "oopsMsg"
+                }
+            },
+            "ferry_inventory_data": {
+                "json_paths": {
+                    "routeId": "SearchResponse[*].routeId",
+                    "serviceId": "SearchResponse[*].serviceId",
+                    "vendorId": "SearchResponse[*].vendorId",
+                    "sourceId": "SearchResponse[*].sourceId",
+                    "destinationId": "SearchResponse[*].destinationId",
+                    "depTime": "SearchResponse[*].depTime",
+                    "arrTime": "SearchResponse[*].arrTime",
+                    "ferryType": "SearchResponse[*].ferryType",
+                    "serviceName": "SearchResponse[*].serviceName",
+                    "travelsName": "SearchResponse[*].travelsName",
+                    "avSeats": "SearchResponse[*].avSeats",
+                    "journeyDuration": "SearchResponse[*].journeyDuration"
+                }
+            }
+        }
+    },
+    "ferry_seatlayout": {
+        "replace_path_params": true,
+        "store": {
+            "bp_data": {
+                "json_paths": {
+                    "bpId": "bpList.bpId"
+                }
+            },
+            "dp_data": {
+                "json_paths": {
+                    "dpId": "dpList.bpId"
+                }
+            },
+            "fare_data": {
+                "json_paths": {
+                    "basicFare": "fareList[*].basicFare",
+                    "amount": "fareList[*].amount"
+                }
+            }
+        }
+    },
+    "ferry_tentative": {
+        "replace": {
+            "replace_txn_details": {
+                "json_paths": {
+                    "ferry_inventory_data.routeId": "txnDetails[*].routeId",
+                    "ferry_inventory_data.vendorId": "txnDetails[*].OperatorId",
+                    "bp_data.bpId": "txnDetails[*].bP",
+                    "dp_data.dpId": "txnDetails[*].dP",
+                    "doj": "txnDetails[*].doj"
+                }
+            },
+            "replace_fare_data": {
+                "json_paths": {
+                    "fare_data.basicFare": "txnDetails[*].totalFare.basicFare",
+                    "fare_data.amount": "txnDetails[*].totalFare.amount"
+                }
+            },
+            "replace_net": {
+                "json_paths": {
+                    "fare_data.amount": "txnDetails[*].totalFare.net"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        },
+        "store": {
+            "txn_details": {
+                "json_paths": {
+                    "txnID": "txnID",
+                    "totalFare": "totalFare",
+                    "tempBookingKey": "tempBookingKey"
+                }
+            }
+        }
+    },
+    "ferry_confirm": {
+        "replace": {
+            "replace_txn_details": {
+                "json_paths": {
+                    "txn_details.txnID": "txnID"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        },
+        "store": {
+            "booking_data": {
+                "json_paths": {
+                    "pnr": "pnr"
+                }
+            }
+        }
+    },
+    "ferry_cancel": {
+        "replace": {
+            "replace_fare_data": {
+                "json_paths": {
+                    "fare_data.amount": "BookedAmount",
+                    "booking_data.pnr": "PNR",
+                    "doj": "doj",
+                    "ferry_inventory_data.routeId": "routeID"
+                }
+            },
+            "replace_fare_info": {
+                "json_paths": {
+                    "fare_data.amount": "TotalTicketFare.amount"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        }
+    },
+    "ferry_checkPnr": {
+        "replace": {
+            "replace_booking_key": {
+                "json_paths": {
+                    "txn_details.tempBookingKey": "blockKey"
+                }
+            },
+            "location": [
+                "payload"
+            ]
+        }
+    }
+}

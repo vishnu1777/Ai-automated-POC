@@ -31,12 +31,12 @@
         "store": {
             "bp_data": {
                 "json_paths": {
-                    "bpId": "bpList.bpIdentifier"
+                    "bpId": "bpList.bpId"
                 }
             },
             "dp_data": {
                 "json_paths": {
-                    "dpId": "dpList.bpIdentifier"
+                    "dpId": "dpList.bpId"
                 }
             },
             "fare_data": {
