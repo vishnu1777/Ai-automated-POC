@@ -87,7 +87,7 @@
         "replace": {
             "replace_txn_details": {
                 "json_paths": {
-                    "txn_details.txnID": "txnID"
+                    "txn_details.tempBookingKey": "txnID"
                 }
             },
             "location": [
@@ -97,7 +97,8 @@
         "store": {
             "booking_data": {
                 "json_paths": {
-                    "pnr": "pnr"
+                    "pnr": "pnr",
+                    "vendorPnr": "vendorPnr"
                 }
             }
         }
