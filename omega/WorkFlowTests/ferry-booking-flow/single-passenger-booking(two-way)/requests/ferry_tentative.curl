@@ -1,4 +1,4 @@
-curl --location 'http://10.5.30.215:8001/ferry/tentativebooking?type=ferry&isroundtrip=true&returndoj=2025-08-01' \
+curl --location 'http://10.5.30.215:8001/ferry/tentativebooking?type=ferry&isroundtrip=true&returndoj=2025-08-31' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "type": 1,
@@ -18,7 +18,7 @@ curl --location 'http://10.5.30.215:8001/ferry/tentativebooking?type=ferry&isrou
             "bP": "297239",
             "dP": "221468",
             "doj": "2025-07-28",
-            "returndoj": "",
+            "returndoj": "2025-08-31",
             "tempPNR": null,
             "totalFare": {
                 "opeartorOffer": 0,

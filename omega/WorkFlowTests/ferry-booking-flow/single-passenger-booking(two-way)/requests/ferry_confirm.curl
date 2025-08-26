@@ -1,6 +1,9 @@
-curl --location 'http://10.5.30.215:8001/ferry/confirmbooking?type=ferry&isroundtrip=true&returndoj=2025-08-01' \
+curl --location 'http://10.5.30.215:8001/ferry/confirmbooking?type=ferry&isroundtrip=true&returndoj=2025-08-31' \
 --header 'Content-Type: application/json' \
 --data '{
+    "RequestTime": {
+      "$numberLong": "1751851921602"
+    },
    "UuId": "cac111a4394ce006c4cac56701020200",
    "bookingcType": "RB_MOBILE_WEB",
    "channel": "",
@@ -8,6 +11,12 @@ curl --location 'http://10.5.30.215:8001/ferry/confirmbooking?type=ferry&isround
    "countryDomain": "",
    "loggedInUserId": "MWdc16bc30-32f1-11f0-bc24-5b7bb9522ee",
    "passWord": "",
+   "rtype": [
+     67,
+     111,
+     110
+    ],
+
    "txnID": "RB_MOBILE_WEB::14014814739397354|12751446|2025-08-20",
    "userName": "PWSCRBS013"
  }

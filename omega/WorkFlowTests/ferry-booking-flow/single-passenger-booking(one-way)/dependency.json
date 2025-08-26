@@ -51,7 +51,7 @@
         "replace": {
             "replace_txn_details": {
                 "json_paths": {
-                    "ferry_inventory_data.routeId": "txnDetails[*].routeId",
+                    "ferry_inventory_data.routeId": "txnDetails[*].routeID",
                     "ferry_inventory_data.vendorId": "txnDetails[*].OperatorId",
                     "bp_data.bpId": "txnDetails[*].bP",
                     "dp_data.dpId": "txnDetails[*].dP",

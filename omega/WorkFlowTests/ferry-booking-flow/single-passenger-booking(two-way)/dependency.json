@@ -1,5 +1,5 @@
 {
-    "ferry_search": {
+    "ferry_search_twoway": {
         "store": {
             "root_level_data": {
                 "json_paths": {
@@ -10,7 +10,6 @@
             },
             "ferry_inventory_data": {
                 "json_paths": {
-                    "routeId": "SearchResponse[*].routeId",
                     "serviceId": "SearchResponse[*].serviceId",
                     "vendorId": "SearchResponse[*].vendorId",
                     "sourceId": "SearchResponse[*].sourceId",
@@ -23,116 +22,131 @@
                     "avSeats": "SearchResponse[*].avSeats",
                     "journeyDuration": "SearchResponse[*].journeyDuration"
                 }
-            }
-        }
-    },
-    "ferry_seatlayout": {
-        "replace_path_params": true,
-        "store": {
-            "bp_data": {
-                "json_paths": {
-                    "bpId": "bpList.bpId"
-                }
             },
-            "dp_data": {
+            "ferry_routeId": {
                 "json_paths": {
-                    "dpId": "dpList.bpId"
-                }
-            },
-            "fare_data": {
-                "json_paths": {
-                    "basicFare": "fareList[*].basicFare",
-                    "amount": "fareList[*].amount"
+                    "onwardRouteId": "SearchResponse[*].routeList[*].routeId",
+                    "returnRouteId": "SearchResponse[*].routeListRet[*].routeId"
                 }
             }
-        }
-    },
-    "ferry_tentative": {
-        "replace": {
-            "replace_txn_details": {
-                "json_paths": {
-                    "ferry_inventory_data.routeId": "txnDetails[*].routeId",
-                    "ferry_inventory_data.vendorId": "txnDetails[*].OperatorId",
-                    "bp_data.bpId": "txnDetails[*].bP",
-                    "dp_data.dpId": "txnDetails[*].dP",
-                    "doj": "txnDetails[*].doj"
-                }
-            },
-            "replace_fare_data": {
-                "json_paths": {
-                    "fare_data.basicFare": "txnDetails[*].totalFare.basicFare",
-                    "fare_data.amount": "txnDetails[*].totalFare.amount"
-                }
-            },
-            "replace_net": {
-                "json_paths": {
-                    "fare_data.amount": "txnDetails[*].totalFare.net"
-                }
-            },
-            "location": [
-                "payload"
-            ]
         },
-        "store": {
-            "txn_details": {
-                "json_paths": {
-                    "txnID": "txnID",
-                    "totalFare": "totalFare",
-                    "tempBookingKey": "tempBookingKey"
+        "ferry_seatlayout_twoway": {
+            "replace_path_params": true,
+            "store": {
+                "bp_data": {
+                    "json_paths": {
+                        "bpId": "bpList.bpId",
+                        "returnbpId": "returnBpList.bpId"
+                    }
+                },
+                "dp_data": {
+                    "json_paths": {
+                        "dpId": "dpList.bpId",
+                        "returndpId": "returnDpList.bpId"
+                    }
+                },
+                "fare_data_onward": {
+                    "json_paths": {
+                        "basicFare": "fareList[*].basicFare",
+                        "amount": "fareList[*].amount"
+                    }
+                },
+                "fare_data_return": {
+                    "json_paths": {
+                        "return_basicFare": "returnfareList[*].basicFare",
+                        "return_amount": "returnfareList[*].amount"
+                    }
                 }
             }
-        }
-    },
-    "ferry_confirm": {
-        "replace": {
-            "replace_txn_details": {
-                "json_paths": {
-                    "txn_details.tempBookingKey": "txnID"
-                }
-            },
-            "location": [
-                "payload"
-            ]
         },
-        "store": {
-            "booking_data": {
-                "json_paths": {
-                    "pnr": "pnr",
-                    "vendorPnr": "vendorPnr"
+        "ferry_tentative": {
+            "replace": {
+                "replace_txn_details": {
+                    "json_paths": {
+                        "ferry_routeId.onwardRouteId": "txnDetails[*].routeID",
+                        "ferry_routeId.returnRouteId": "txnDetails[*].returnrouteID",
+                        "ferry_inventory_data.vendorId": "txnDetails[*].OperatorId",
+                        "bp_data.bpId": "txnDetails[*].bP",
+                        "dp_data.dpId": "txnDetails[*].dP",
+                        "doj": "txnDetails[*].doj"
+                    }
+                },
+                "replace_fare_data": {
+                    "json_paths": {
+                        "fare_data.basicFare": "txnDetails[*].totalFare.basicFare",
+                        "fare_data.amount": "txnDetails[*].totalFare.amount"
+                    }
+                },
+                "replace_net": {
+                    "json_paths": {
+                        "fare_data.amount": "txnDetails[*].totalFare.net"
+                    }
+                },
+                "location": [
+                    "payload"
+                ]
+            },
+            "store": {
+                "txn_details": {
+                    "json_paths": {
+                        "txnID": "txnID",
+                        "totalFare": "totalFare",
+                        "tempBookingKey": "tempBookingKey"
+                    }
                 }
             }
-        }
-    },
-    "ferry_cancel": {
-        "replace": {
-            "replace_fare_data": {
-                "json_paths": {
-                    "fare_data.amount": "BookedAmount",
-                    "booking_data.pnr": "PNR",
-                    "doj": "doj",
-                    "ferry_inventory_data.routeId": "routeID"
-                }
+        },
+        "ferry_confirm": {
+            "replace": {
+                "replace_txn_details": {
+                    "json_paths": {
+                        "txn_details.tempBookingKey": "txnID"
+                    }
+                },
+                "location": [
+                    "payload"
+                ]
             },
-            "replace_fare_info": {
-                "json_paths": {
-                    "fare_data.amount": "TotalTicketFare.amount"
+            "store": {
+                "booking_data": {
+                    "json_paths": {
+                        "pnr": "pnr",
+                        "vendorPnr": "vendorPnr"
+                    }
                 }
-            },
-            "location": [
-                "payload"
-            ]
-        }
-    },
-    "ferry_checkPnr": {
-        "replace": {
-            "replace_booking_key": {
-                "json_paths": {
-                    "txn_details.tempBookingKey": "blockKey"
-                }
-            },
-            "location": [
-                "payload"
-            ]
+            }
+        },
+        "ferry_cancel": {
+            "replace": {
+                "replace_fare_data": {
+                    "json_paths": {
+                        "fare_data.amount": "BookedAmount",
+                        "booking_data.pnr": "PNR",
+                        "doj": "doj",
+                        "ferry_routeId.onwardRouteId": "routeID"
+                    }
+                },
+                "replace_fare_info": {
+                    "json_paths": {
+                        "fare_data.amount": "TotalTicketFare.amount"
+                    }
+                },
+                "location": [
+                    "payload"
+                ]
+            }
+        },
+        "ferry_checkPnr": {
+            "replace": {
+                "replace_booking_key": {
+                    "json_paths": {
+                        "txn_details.tempBookingKey": "blockKey"
+                    }
+                },
+                "location": [
+                    "payload"
+                ]
+            }
         }
     }
 }
