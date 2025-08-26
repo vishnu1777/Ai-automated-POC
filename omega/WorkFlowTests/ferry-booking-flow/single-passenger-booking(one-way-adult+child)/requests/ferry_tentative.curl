@@ -12,12 +12,12 @@ curl --location 'http://10.5.30.215:8001/ferry/tentativebooking?type=ferry&isrou
     "txnDetails": [
         {
             "UuId": "eabdcc533937e006d3b2c8ba02020200",
-            "routeID": 12508515,
+            "routeID": 12939457,
             "returnrouteID": 0,
-            "OperatorId": "33143",
-            "bP": "297239",
-            "dP": "221468",
-            "doj": "2025-07-28",
+            "OperatorId": "34653",
+            "bP": "12558956",
+            "dP": "12558957",
+            "doj": "2025-08-29",
             "returndoj": "",
             "tempPNR": null,
             "totalFare": {

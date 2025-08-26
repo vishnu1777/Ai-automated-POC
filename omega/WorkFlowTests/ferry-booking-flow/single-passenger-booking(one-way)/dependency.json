@@ -110,6 +110,8 @@
                     "fare_data.amount": "BookedAmount",
                     "booking_data.pnr": "PNR",
                     "doj": "doj",
+                    "booking_data.vendorPnr": "tempPNR",
+                    "booking_data.vendorPnr": "tin",
                     "ferry_inventory_data.routeId": "routeID"
                 }
             },

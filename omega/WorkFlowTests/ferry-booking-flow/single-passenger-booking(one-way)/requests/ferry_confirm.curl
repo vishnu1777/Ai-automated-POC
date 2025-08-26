@@ -7,8 +7,8 @@ curl --location 'http://10.5.30.215:8001/ferry/confirmbooking?type=ferry&isround
    "clientcType": "RB_MOBILE_WEB",
    "countryDomain": "",
    "loggedInUserId": "MWdc16bc30-32f1-11f0-bc24-5b7bb9522ee",
-   "passWord": "",
-   "txnID": "RB_MOBILE_WEB::14014814739397354|12751446|2025-08-20",
-   "userName": "PWSCRBS013"
+   "passWord": "rb123",
+   "txnID": "RB_WEB_DIRECT::14049483726743130|12939457|2025-08-30",
+   "userName": "RBTST"
  }
 '

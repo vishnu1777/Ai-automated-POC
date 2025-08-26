@@ -1,16 +1,16 @@
-curl --location 'http://10.5.30.215:8001/ferry/cancelticket
-' \
+curl --location 'http://10.5.30.215:8001/ferry/cancelticket' \
+--header 'Content-Type: application/json' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-    "BookedAmount": "45.29",
-    "PNR": "U6R2H#SNI25070014654|PKB58.",
+    "BookedAmount": "100.0",
+    "PNR": "TS250826051745918768EEOI/10034/KR- KRS - SVL - 18:00#10034-1",
     "TotalTicketFare": {
-        "amount": 45.29,
+        "amount": 100,
         "net": 0,
         "tax": 0
     },
     "bookingcType": "REDBUS",
-    "doj": "2025-07-10",
+    "doj": "2025-08-30",
     "loggedInUserId": "iOSM62149075-A3EE-4C0E-A391-68420F2C986E",
     "orderId": "14013681329766722",
     "orderItemId": "14013681329797156",
@@ -33,13 +33,13 @@ curl --location 'http://10.5.30.215:8001/ferry/cancelticket
             "isPrimary": true,
             "mobileNo": "0123456789",
             "name": "Haris",
-            "seatFare": 45.29,
-            "seatName": "03",
+            "seatFare": 100,
+            "seatName": "1",
             "title": ""
         }
     ],
-    "routeID": 12432928,
-    "tempPNR": "SNI25070014654",
-    "tin": "MYU8217389392",
+    "routeID": 12939457,
+    "tempPNR": "TS250826051745918768EEOI",
+    "tin": "TS250826051745918768EEOI",
     "userName": "RBTST"
 }'

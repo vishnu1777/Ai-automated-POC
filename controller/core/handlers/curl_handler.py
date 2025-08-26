@@ -144,7 +144,7 @@ class CurlHandler:
                 self.pi_online_booking_handler.process_online_booking_request(response["data"], payload)
             else:  # For other requests
                 self.extract_all_dependencies(response=response, request_name=request_name)
-            # print("store->",self.local_store.get_all_values())
+            print("store->",self.local_store.get_all_values())
             self.logger.log_info(f"response for {request_name} -> {response}")
             # Validate the response
             self.test_obj.test(response["data"], request_name)
