@@ -51,7 +51,7 @@
         "replace": {
             "replace_txn_details": {
                 "json_paths": {
-                    "ferry_inventory_data.routeId": "txnDetails[*].routeId",
+                    "ferry_inventory_data.routeId": "txnDetails[*].routeID",
                     "ferry_inventory_data.vendorId": "txnDetails[*].OperatorId",
                     "bp_data.bpId": "txnDetails[*].bP",
                     "dp_data.dpId": "txnDetails[*].dP",
@@ -110,6 +110,8 @@
                     "fare_data.amount": "BookedAmount",
                     "booking_data.pnr": "PNR",
                     "doj": "doj",
+                    "booking_data.vendorPnr": "tempPNR",
+                    "booking_data.vendorPnr": "tin",
                     "ferry_inventory_data.routeId": "routeID"
                 }
             },
