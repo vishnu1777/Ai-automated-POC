@@ -1,5 +1,4 @@
-curl --location 'http://10.5.30.215:8001/ferry/cancelticket
-' \
+curl --location 'http://10.5.30.215:8001/ferry/cancelticket' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "BookedAmount": "45.29",

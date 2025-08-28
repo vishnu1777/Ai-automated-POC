@@ -25,7 +25,11 @@
             },
             "ferry_routeId": {
                 "json_paths": {
-                    "onwardRouteId": "SearchResponse[*].routeList[*].routeId",
+                    "onwardRouteId": "SearchResponse[*].routeList[*].routeId"
+                }
+            },
+            "ferry_return_routeId": {
+                "json_paths": {
                     "returnRouteId": "SearchResponse[*].routeListRet[*].routeId"
                 }
             }
@@ -54,7 +58,7 @@
             },
             "fare_data_return": {
                 "json_paths": {
-                    "return_basicFare": "returnfareList[*].basicFare",
+                    "return_basicFare": "returnfareList[*].roundTripAdultFare",
                     "return_amount": "returnfareList[*].amount"
                 }
             }
@@ -65,7 +69,7 @@
             "replace_txn_details": {
                 "json_paths": {
                     "ferry_routeId.onwardRouteId": "txnDetails[*].routeID",
-                    "ferry_routeId.returnRouteId": "txnDetails[*].returnrouteID",
+                    "ferry_return_routeId.returnRouteId": "txnDetails[*].returnrouteID",
                     "ferry_inventory_data.vendorId": "txnDetails[*].OperatorId",
                     "bp_data.bpId": "txnDetails[*].bP",
                     "dp_data.dpId": "txnDetails[*].dP",
