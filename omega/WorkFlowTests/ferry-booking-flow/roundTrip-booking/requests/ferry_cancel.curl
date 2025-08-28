@@ -33,7 +33,7 @@ curl --location 'http://10.5.30.215:8001/ferry/cancelticket' \
             "mobileNo": "0123456789",
             "name": "Haris",
             "seatFare": 45.29,
-            "seatName": "03",
+            "seatName": "01",
             "title": ""
         }
     ],

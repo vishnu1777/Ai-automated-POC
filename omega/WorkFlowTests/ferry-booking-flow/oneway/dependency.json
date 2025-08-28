@@ -1,5 +1,5 @@
 {
-    "ferry_search_twoway": {
+    "ferry_search": {
         "store": {
             "root_level_data": {
                 "json_paths": {
@@ -30,7 +30,7 @@
             }
         }
     },
-    "ferry_seatlayout_twoway": {
+    "ferry_seatlayout": {
         "replace_path_params": true,
         "store": {
             "bp_data": {
@@ -49,12 +49,6 @@
                 "json_paths": {
                     "basicFare": "fareList[*].basicFare",
                     "amount": "fareList[*].amount"
-                }
-            },
-            "fare_data_return": {
-                "json_paths": {
-                    "return_basicFare": "returnfareList[*].roundTripAdultFare",
-                    "return_amount": "returnfareList[*].amount"
                 }
             }
         }

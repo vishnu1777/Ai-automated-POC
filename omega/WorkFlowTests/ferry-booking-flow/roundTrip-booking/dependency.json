@@ -128,7 +128,7 @@
                     "fare_data.amount": "BookedAmount",
                     "booking_data.pnr": "PNR",
                     "doj": "doj",
-                    "ferry_routeId.ferry_return_routeId": "routeID"
+                    "ferry_routeId.onwardRouteId": "routeID"
                 }
             },
             "replace_fare_info": {
