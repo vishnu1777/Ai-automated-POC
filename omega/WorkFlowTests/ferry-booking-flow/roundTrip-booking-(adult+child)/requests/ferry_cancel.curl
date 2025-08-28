@@ -1,5 +1,4 @@
-curl --location 'http://10.5.30.215:8001/ferry/cancelticket
-' \
+curl --location 'http://10.5.30.215:8001/ferry/cancelticket' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "BookedAmount": "45.29",
@@ -34,7 +33,26 @@ curl --location 'http://10.5.30.215:8001/ferry/cancelticket
             "mobileNo": "0123456789",
             "name": "Haris",
             "seatFare": 45.29,
-            "seatName": "03",
+            "seatName": "01",
+            "title": ""
+        },
+         {
+            "age": 29,
+            "email": "noemails@redbus.com",
+            "gender": 0,
+            "idProof": [
+                88,
+                79,
+                88,
+                79,
+                88,
+                79
+            ],
+            "isPrimary": true,
+            "mobileNo": "0123456789",
+            "name": "Hari",
+            "seatFare": 45.29,
+            "seatName": "02",
             "title": ""
         }
     ],

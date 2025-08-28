@@ -1,4 +1,4 @@
-curl --location 'http://10.5.30.215:8001/ferry/tentativebooking?type=ferry&isroundtrip=true&returndoj=2025-08-01' \
+curl --location 'http://10.5.30.215:8001/ferry/tentativebooking?type=ferry&isroundtrip=false%0A' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "type": 1,
@@ -12,12 +12,12 @@ curl --location 'http://10.5.30.215:8001/ferry/tentativebooking?type=ferry&isrou
     "txnDetails": [
         {
             "UuId": "eabdcc533937e006d3b2c8ba02020200",
-            "routeID": 12508515,
+            "routeID": 12939457,
             "returnrouteID": 0,
-            "OperatorId": "33143",
-            "bP": "297239",
-            "dP": "221468",
-            "doj": "2025-07-28",
+            "OperatorId": "34653",
+            "bP": "12558956",
+            "dP": "12558957",
+            "doj": "2025-08-29",
             "returndoj": "",
             "tempPNR": null,
             "totalFare": {
@@ -74,6 +74,38 @@ curl --location 'http://10.5.30.215:8001/ferry/tentativebooking?type=ferry&isrou
                         },
                         {
                             "4": "Hayden Elizabeth Brennen"
+                        }
+                    ],
+                    "title": "Ms",
+                    "gender": 0
+                },
+                {
+                    "state": null,
+                    "name": "Hayden Elizabeth",
+                    "srCitiZen": "",
+                    "email": "noemails@redbus.com",
+                    "country": null,
+                    "isPrimary": true,
+                    "issuingAuthority": "Passport No",
+                    "mobileNo": "0123456789",
+                    "redDeals": "",
+                    "alternateNumber": "0123456789",
+                    "seatName": "2",
+                    "dateOfBirth": "1999-12-31",
+                    "age": 25,
+                    "sType": null,
+                    "idProof": "XOXOXF",
+                    "seatFare": 68.59,
+                    "idProofType": "Passport No",
+                    "passengerBookingParams": [
+                        {
+                            "10": "RB12346"
+                        },
+                        {
+                            "7": "Cambodia"
+                        },
+                        {
+                            "4": "Hayden Elizabeth"
                         }
                     ],
                     "title": "Ms",

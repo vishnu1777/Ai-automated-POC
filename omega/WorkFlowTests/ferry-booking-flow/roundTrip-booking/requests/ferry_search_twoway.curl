@@ -1,0 +1,1 @@
+curl --location 'http://10.5.30.215:8001/ferry/search/253226/253217/2025-08-29?type=ferry&isroundtrip=true&returndoj=2025-08-31'

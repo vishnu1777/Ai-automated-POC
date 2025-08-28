@@ -1,8 +1,0 @@
-[
-  "ferry_search:get",
-  "ferry_seatlayout:get",
-  "ferry_tentative:post",
-  "ferry_confirm:post",
-  "ferry_cancel:post",
-  "ferry_checkPnr:post"
-]

@@ -3,6 +3,6 @@
   "ferry_seatlayout:get",
   "ferry_tentative:post",
   "ferry_confirm:post",
-  "ferry_cancel:post",
-  "ferry_checkPnr:post"
+  "ferry_checkPnr:post",
+  "ferry_cancel:post"
 ]
