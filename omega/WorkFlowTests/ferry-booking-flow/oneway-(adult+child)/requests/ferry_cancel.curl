@@ -37,7 +37,7 @@ curl --location 'http://10.5.30.215:8001/ferry/cancelticket' \
             "title": ""
         },
          {
-            "age": 29,
+            "age": 10,
             "email": "noemails@redbus.com",
             "gender": 0,
             "idProof": [

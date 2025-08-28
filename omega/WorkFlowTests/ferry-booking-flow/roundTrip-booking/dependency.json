@@ -78,13 +78,17 @@
             },
             "replace_fare_data": {
                 "json_paths": {
-                    "fare_data.basicFare": "txnDetails[*].totalFare.basicFare",
-                    "fare_data.amount": "txnDetails[*].totalFare.amount"
+                    "fare_data.basicFare": "txnDetails[*].totalFare.basicFare"
+                }
+            },
+            "replace_amount": {
+                "json_paths": {
+                    "fare_data.basicFare": "txnDetails[*].totalFare.amount"
                 }
             },
             "replace_net": {
                 "json_paths": {
-                    "fare_data.amount": "txnDetails[*].totalFare.net"
+                    "fare_data.basicFare": "txnDetails[*].totalFare.net"
                 }
             },
             "location": [
@@ -127,8 +131,14 @@
                 "json_paths": {
                     "fare_data.amount": "BookedAmount",
                     "booking_data.pnr": "PNR",
+                    "booking_data.vendorPnr": "tempPNR",
                     "doj": "doj",
-                    "ferry_routeId.onwardRouteId": "routeID"
+                    "ferry_return_routeId.returnRouteId": "routeID"
+                }
+            },
+            "replace_tin": {
+                "json_paths": {
+                    "booking_data.vendorPnr": "tin"
                 }
             },
             "replace_fare_info": {

@@ -1,5 +1,5 @@
 {
-    "ferry_search_twoway": {
+    "ferry_search": {
         "store": {
             "root_level_data": {
                 "json_paths": {
@@ -27,15 +27,10 @@
                 "json_paths": {
                     "onwardRouteId": "SearchResponse[*].routeList[*].routeId"
                 }
-            },
-            "ferry_return_routeId": {
-                "json_paths": {
-                    "returnRouteId": "SearchResponse[*].routeListRet[*].routeId"
-                }
             }
         }
     },
-    "ferry_seatlayout_twoway": {
+    "ferry_seatlayout": {
         "replace_path_params": true,
         "store": {
             "bp_data": {
@@ -55,12 +50,6 @@
                     "basicFare": "fareList[*].basicFare",
                     "amount": "fareList[*].amount"
                 }
-            },
-            "fare_data_return": {
-                "json_paths": {
-                    "return_basicFare": "returnfareList[*].roundTripAdultFare",
-                    "return_amount": "returnfareList[*].amount"
-                }
             }
         }
     },
@@ -69,7 +58,6 @@
             "replace_txn_details": {
                 "json_paths": {
                     "ferry_routeId.onwardRouteId": "txnDetails[*].routeID",
-                    "ferry_return_routeId.returnRouteId": "txnDetails[*].returnrouteID",
                     "ferry_inventory_data.vendorId": "txnDetails[*].OperatorId",
                     "bp_data.bpId": "txnDetails[*].bP",
                     "dp_data.dpId": "txnDetails[*].dP",
@@ -128,12 +116,18 @@
                     "fare_data.amount": "BookedAmount",
                     "booking_data.pnr": "PNR",
                     "doj": "doj",
-                    "ferry_routeId.ferry_return_routeId": "routeID"
+                    "ferry_routeId.onwardRouteId": "routeID",
+                    "booking_data.vendorPnr": "tempPNR"
                 }
             },
             "replace_fare_info": {
                 "json_paths": {
                     "fare_data.amount": "TotalTicketFare.amount"
+                }
+            },
+            "replace_tin": {
+                "json_paths": {
+                    "booking_data.vendorPnr": "tin"
                 }
             },
             "location": [

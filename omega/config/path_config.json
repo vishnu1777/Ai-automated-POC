@@ -1,4 +1,4 @@
 {
-  "ferry_seatlayout": "/ferry/sl/{ferry_inventory_data.routeId}/2025-07-10",
+  "ferry_seatlayout": "/ferry/sl/{ferry_routeId.onwardRouteId}/2025-07-10",
   "ferry_seatlayout_twoway": "/ferry/sl/{ferry_routeId.onwardRouteId}/2025-08-29"
 }
